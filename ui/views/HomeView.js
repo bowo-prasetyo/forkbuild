@@ -6,6 +6,10 @@ import InstallAppButton from '../components/pwa/InstallAppButton.js';
 import ChallengeCard from '../components/challenge/ChallengeCard.js';
 
 const SOURCE_URL = 'https://github.com/bowo-prasetyo/forkbuild';
+// Instruments, the page that lists all of Bowo Prasetyo's apps. A plain link
+// from the footer, with no tracking or language parameters (the page is in
+// English only). The dial is Instruments' mark, hidden from screen readers.
+const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
 
 // The 3D showcase and the ready-made builds' thumbnails need Three.js and
 // the brick libraries, which the first load leaves out
@@ -39,7 +43,8 @@ export default {
             reasons: REASONS,
             starterRoute: { path: '/editor', query: { start: STARTER_STRUCTURE_ID, job: STARTER_JOB_ID } },
             guideUrl: userGuideUrl(currentLocale().code),
-            sourceUrl: SOURCE_URL
+            sourceUrl: SOURCE_URL,
+            instrumentsUrl: INSTRUMENTS_URL
         };
     },
     template: `
@@ -92,6 +97,7 @@ export default {
                     <p class="home-footer-links">
                         <a :href="guideUrl" target="_blank" rel="noopener">{{ t('homeView.userGuide') }}</a>
                         <a :href="sourceUrl" target="_blank" rel="noopener">{{ t('homeView.sourceCode') }}</a>
+                        <a class="home-instruments" :href="instrumentsUrl" target="_blank" rel="noopener"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ t('homeView.instruments', { name: 'Instruments' }) }}</a>
                     </p>
                 </footer>
             </div>

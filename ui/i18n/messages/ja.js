@@ -3349,6 +3349,7 @@ export default Object.freeze({
     'homeView.openSource': 'ForkBuildは、Mozilla Public License 2.0 の無料のオープンソースソフトウェアです。',
     'homeView.userGuide': 'ユーザーガイド',
     'homeView.sourceCode': 'ソースコード',
+    'homeView.instruments': '{name}：Bowo Prasetyo のアプリ一覧',
     'builderStamps.title': 'あなたのスタンプ',
     'builderStamps.lead': '自分の作品についての事実です。このデバイスに記録されます。点数ではなく、ほまれです。',
     'builderStamps.published.title': 'ビルダー',

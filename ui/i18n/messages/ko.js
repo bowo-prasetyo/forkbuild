@@ -3352,6 +3352,7 @@ export default Object.freeze({
     'homeView.openSource': 'ForkBuild는 Mozilla Public License 2.0에 따른 무료 오픈 소스입니다.',
     'homeView.userGuide': '사용자 안내서',
     'homeView.sourceCode': '소스 코드',
+    'homeView.instruments': '{name}: Bowo Prasetyo의 모든 앱',
     'builderStamps.title': '내 스탬프',
     'builderStamps.lead': '내 작품에 관한 사실로, 이 기기에 기록됩니다. 점수가 아니라 인정입니다.',
     'builderStamps.published.title': '건축가',

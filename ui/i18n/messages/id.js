@@ -3349,6 +3349,7 @@ export default Object.freeze({
     'homeView.openSource': 'ForkBuild gratis dan bersumber terbuka, di bawah Mozilla Public License 2.0.',
     'homeView.userGuide': 'Panduan pengguna',
     'homeView.sourceCode': 'Kode sumber',
+    'homeView.instruments': '{name}, semua aplikasi Bowo Prasetyo',
     'builderStamps.title': 'Cap Anda',
     'builderStamps.lead': 'Fakta tentang bangunan Anda sendiri, disimpan di perangkat ini. Ini penghargaan, bukan skor.',
     'builderStamps.published.title': 'Pembangun',

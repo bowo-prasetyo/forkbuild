@@ -3352,6 +3352,7 @@ export default Object.freeze({
     'homeView.openSource': 'ForkBuild 是免费的开源软件，采用 Mozilla 公共许可证 2.0。',
     'homeView.userGuide': '用户指南',
     'homeView.sourceCode': '源代码',
+    'homeView.instruments': '{name}：Bowo Prasetyo 的全部应用',
     'builderStamps.title': '你的印章',
     'builderStamps.lead': '关于你自己作品的事实，保存在此设备上。它们是认可，而不是分数。',
     'builderStamps.published.title': '搭建者',
