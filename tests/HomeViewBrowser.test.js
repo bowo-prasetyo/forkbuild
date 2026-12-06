@@ -61,9 +61,15 @@ await nextTick();
     assert(secondary.join() === '#/editor,#/repository', `and the others an empty plot and the Repository (${secondary.join()})`);
     assert(host.querySelector('.home-reassurance').textContent.trim() === t('homeView.noAccountNeeded'), 'it says no account is needed');
     assert(host.querySelectorAll('.home-reason').length === 4, 'four reasons to try it');
-    const external = [...host.querySelectorAll('.home-footer a')];
+    const external = [...host.querySelectorAll('.home-footer a:not(.home-instruments)')];
     assert(external.length === 2 && external.every((link) => link.target === '_blank' && link.rel === 'noopener' && link.href.startsWith('https://github.com/bowo-prasetyo/forkbuild')),
         'the footer links to the guide and the source, in a new tab');
+    // And to Instruments, the page of all Bowo Prasetyo's apps: a plain address, its dial hidden from screen readers.
+    const instruments = host.querySelector('.home-footer a.home-instruments');
+    assert(instruments && instruments.getAttribute('href') === 'https://bowo-prasetyo.github.io/projects/' && instruments.target === '_blank' && instruments.rel === 'noopener',
+        `the footer links to Instruments, in a new tab (${instruments && instruments.getAttribute('href')})`);
+    assert(instruments.textContent.trim() === t('homeView.instruments', { name: 'Instruments' }) && instruments.querySelector('svg').getAttribute('aria-hidden') === 'true',
+        'its label is translated and its dial hidden from screen readers');
     console.log('✓ the headline, the buttons and the reasons render with the page');
 }
 

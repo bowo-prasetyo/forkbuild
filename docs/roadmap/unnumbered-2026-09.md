@@ -10433,3 +10433,23 @@ their sites was on `?ref=`'s list.
   (the six channels; `X`, `twitter` and `note.com` aren't).
 - Not done: no Chinese or Vietnamese translation of the app, though 19% and 8% of the week's visitors browse in
   those languages; that is a bigger piece of work of its own.
+
+## A link to Instruments (unnumbered, 2026-12-06)
+
+**Home's footer links to [Instruments](https://bowo-prasetyo.github.io/projects/), the page that lists all of Bowo
+Prasetyo's apps** (the owner's yes, 2026-12-06: "Next, please design and implement a link back to this website from
+all apps."). Every app made by the same hands now links back to that page, from one quiet place.
+
+**The filter.**
+1. **Pillar:** none directly; a player who looks at the footer finds the owner's other apps. It changes nothing about
+   building, sharing or exploring.
+2. **First ten minutes:** unchanged. The link sits in Home's footer, after the guide and the source, below everything
+   a first visit uses.
+3. **Building first:** yes; it takes nothing from building: one link, no new screen or step.
+4. **Counts:** none yet; it moves no first step or target, and no count looks at it.
+
+- **The link** (ui/views/HomeView.js): "Instruments, all apps by Bowo Prasetyo", with a small dial (Instruments'
+  mark, hidden from screen readers) in the link colour, opening in a new tab like the footer's other links. A plain
+  address, with no tracking or language parameters; nothing is counted or sent. In all nine languages
+  (`homeView.instruments`); the translations were written without a native speaker's review.
+- Tests: tests/HomeViewBrowser.test.js (the address, the new tab, the translated label and the hidden dial).

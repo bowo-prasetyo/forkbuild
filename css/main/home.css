@@ -258,6 +258,16 @@
     text-decoration: underline;
 }
 
+.home-instruments {
+    white-space: nowrap;
+}
+
+.home-instruments .instruments-mark {
+    display: inline-block;
+    vertical-align: -0.15em;
+    margin-right: 0.3em;
+}
+
 @media (max-width: 720px) {
     .home-inner {
         padding: 1.25rem 1rem 2rem;
