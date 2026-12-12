@@ -14,6 +14,6 @@ export default {
         }
     },
     template: `
-        <span class="built-with-names"><template v-for="(part, index) in parts" :key="index"><router-link v-if="part.to" :to="part.to" class="built-with-name">{{ part.text }}</router-link><template v-else>{{ part.text }}</template></template></span>
+        <span class="built-with-names"><template v-for="(part, index) in parts" :key="index"><router-link v-if="part.to" :to="part.to" class="built-with-name"><bdi>{{ part.text }}</bdi></router-link><template v-else>{{ part.text }}</template></template></span>
     `
 };

@@ -151,7 +151,7 @@ export default {
                     <ul class="world-search-list">
                         <li v-for="r in results" :key="r.documentId" class="world-search-item">
                             <div class="world-search-item-info">
-                                <span class="world-search-item-title">{{ r.title }}</span>
+                                <span class="world-search-item-title"><bdi>{{ r.title }}</bdi></span>
                                 <span class="world-search-item-author">{{ t('worldLocationBrowser.by', { author: r.author || t('worldLocationBrowser.anonymous') }) }}</span>
                                 <span v-if="r.position" class="world-search-item-position">
                                     📍 {{ t('units.coordinates', { x: one(r.position.x), y: one(r.position.y), z: one(r.position.z) }) }}

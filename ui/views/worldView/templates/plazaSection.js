@@ -17,7 +17,7 @@ export const plazaSectionTemplate = `<section v-if="plaza" class="world-view-pla
                             :key="exhibit.key"
                             class="world-view-nearby-row world-view-plaza-exhibit"
                         >
-                            <span class="world-view-nearby-row-label">{{ exhibit.title }}</span>
+                            <span class="world-view-nearby-row-label"><bdi>{{ exhibit.title }}</bdi></span>
                             <span v-if="exhibit.author" class="world-view-plaza-author">{{ t('worldLocationBrowser.by', { author: exhibit.author }) }}</span>
                             <button class="action-btn world-view-nearby-row-go world-view-plaza-focus" @click="focusExhibit(exhibit)">{{ t('worldView.navigate') }}</button>
                             <button class="action-btn world-view-nearby-row-go world-view-plaza-open" @click="openExhibit(exhibit)">{{ t('plaza.open') }}</button>
@@ -30,7 +30,7 @@ export const plazaSectionTemplate = `<section v-if="plaza" class="world-view-pla
                                 :key="exhibit.key"
                                 class="world-view-nearby-row world-view-plaza-exhibit world-view-plaza-ready-made"
                             >
-                                <span class="world-view-nearby-row-label">{{ exhibit.title }}</span>
+                                <span class="world-view-nearby-row-label"><bdi>{{ exhibit.title }}</bdi></span>
                                 <button class="action-btn world-view-nearby-row-go world-view-plaza-focus" @click="focusExhibit(exhibit)">{{ t('worldView.navigate') }}</button>
                                 <button class="action-btn world-view-nearby-row-go world-view-plaza-remix" @click="remixExhibit(exhibit)">{{ t('plaza.remixReadyMade') }}</button>
                             </div>

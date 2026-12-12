@@ -24,11 +24,15 @@
     display: none;
 }
 
-/* World View touch pad (ui/components/TouchMovementPad.js) */
+/* World View touch pad (ui/components/TouchMovementPad.js). Laid out left to
+   right in every language: the joystick stays under the left thumb and the
+   buttons under the right, as in other games, rather than swapping sides on
+   a right-to-left page. Each button's label keeps its own direction. */
 
 .touch-pad {
     position: absolute;
     inset-inline: 0;
+    direction: ltr; /* physical: the joystick stays under the left thumb */
     bottom: 0;
     z-index: 30;
     display: flex;
@@ -92,6 +96,7 @@
     font-weight: 600;
     font-family: inherit;
     white-space: nowrap;
+    unicode-bidi: plaintext;
 }
 
 .touch-pad-group {
@@ -126,7 +131,8 @@
     background: rgba(76, 175, 125, 0.45);
 }
 
-/* Sits above the joystick, clear of the vehicle and animal prompts. */
+/* Sits above the joystick, clear of the vehicle and animal prompts: on the
+   left in every language, as the joystick is (.touch-pad above). */
 .world-view-walk-toggle {
     position: absolute;
     inset-inline-start: 1rem;
@@ -135,6 +141,11 @@
     background: rgba(var(--overlay-rgb), 0.78);
     color: var(--ink);
     border: 1px solid var(--line-strong);
+}
+
+:root[dir="rtl"] .world-view-walk-toggle {
+    inset-inline-start: auto;
+    inset-inline-end: 1rem;
 }
 
 /* Editor touch action bar (ui/components/EditorTouchActionBar.js) */
@@ -492,8 +503,21 @@
         max-width: calc(100% - 1rem);
     }
 
+    /* Above the touch pad's buttons, which stay on the right in every
+       language, clear of the Walk toggle over the joystick. */
+    :root[dir="rtl"] .world-view-sound {
+        inset-inline-end: auto;
+        inset-inline-start: 1.5rem;
+    }
+
     .world-view-sound-volume {
         display: none;
+    }
+}
+
+@media (pointer: coarse) and (max-width: 720px) {
+    :root[dir="rtl"] .world-view-sound {
+        inset-inline-start: 0.5rem;
     }
 }
 

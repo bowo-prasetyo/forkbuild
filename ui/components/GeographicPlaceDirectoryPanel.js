@@ -106,7 +106,7 @@ export default {
                     <ul class="naming-panel-list">
                         <li v-for="place in nearby" :key="place.fingerprintKey" class="naming-panel-item">
                             <div class="naming-panel-item-info">
-                                <span class="naming-panel-item-name">● {{ place.displayName }}</span>
+                                <span class="naming-panel-item-name">● <bdi>{{ place.displayName }}</bdi></span>
                                 <span class="naming-panel-item-meta">{{ t('units.metersSpaced', { distance: place.distance }) }}<span v-if="place.direction"> · {{ compassText(place.direction) }}</span></span>
                             </div>
                             <div class="naming-panel-item-actions">
@@ -143,7 +143,7 @@ export default {
                         @keydown.enter="$emit('open-place', place.fingerprintKey)"
                     >
                         <div class="locations-panel-item-info">
-                            <span class="locations-panel-item-title">⬢ {{ place.displayName }}</span>
+                            <span class="locations-panel-item-title">⬢ <bdi>{{ place.displayName }}</bdi></span>
                             <span class="locations-panel-item-position">{{ formatSummary(place) }}</span>
                         </div>
                         <button class="action-btn" @click.stop="$emit('open-place', place.fingerprintKey)">{{ t('geographicPlaceDirectoryPanel.open') }}</button>

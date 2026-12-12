@@ -10,7 +10,7 @@ export const encounterInspectionPanelTemplate = `<div v-if="selectedEncounter" c
                     <dt>{{ t('worldEncounterCanvas.source') }}</dt>
                     <dd class="world-encounter-inspection-source" :class="'world-encounter-inspection-source--' + selectedEncounterPresentationSourceLabel.toLowerCase()">{{ selectedEncounterPresentationSourceLabel }}</dd>
                     <dt>{{ t('worldEncounterCanvas.title') }}</dt>
-                    <dd>{{ selectedEncounterInspection.title }}</dd>
+                    <dd><bdi>{{ selectedEncounterInspection.title }}</bdi></dd>
                     <dt>{{ t('worldEncounterCanvas.publisher') }}</dt>
                     <dd>{{ selectedEncounterInspectionPublisherIdentityLabel }}</dd>
                     <dt>{{ t('worldEncounterCanvas.signed') }}</dt>
@@ -33,7 +33,7 @@ export const encounterInspectionPanelTemplate = `<div v-if="selectedEncounter" c
                     <dt>{{ t('worldEncounterCanvas.source') }}</dt>
                     <dd class="world-encounter-inspection-source" :class="'world-encounter-inspection-source--' + selectedEncounterPresentationSourceLabel.toLowerCase()">{{ selectedEncounterPresentationSourceLabel }}</dd>
                     <dt>{{ t('worldEncounterCanvas.name') }}</dt>
-                    <dd>{{ selectedEncounterInspection.displayName }}</dd>
+                    <dd><bdi>{{ selectedEncounterInspection.displayName }}</bdi></dd>
                     <dt>{{ t('worldEncounterCanvas.owner') }}</dt>
                     <dd>{{ selectedEncounterInspection.ownerIdentity }}</dd>
                     <dt>{{ t('worldEncounterCanvas.position') }}</dt>

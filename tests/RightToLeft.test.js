@@ -1,7 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { LOCALES, PSEUDO_RTL_LOCALE, findLocale, negotiateLocale } from '../ui/i18n/locales.js';
 import { pseudoMirror } from '../ui/i18n/pseudoLocalize.js';
-import { applyDocumentLanguage, inlineGlyph, isRightToLeft, readingArrowKey, setAppLocale, t } from '../ui/i18n/i18n.js';
+import { applyDocumentLanguage, inlineGlyph, isRightToLeft, plainDisplayText, plainText, readingArrowKey, setAppLocale, t } from '../ui/i18n/i18n.js';
+import { Translator } from '../ui/i18n/Translator.js';
+import { runsAgainst } from '../core/app/TextDirection.js';
+import { message } from '../core/app/Message.js';
+import { videoDescription } from '../ui/components/buildVideo/buildVideoText.js';
 import { endEdge, startEdge, textDirection } from '../renderer/canvasText.js';
 import { gridNeighbor } from '../ui/components/BuildLibraryPanel.js';
 import { assert } from './support/Assert.js';
@@ -143,4 +147,75 @@ const filesIn = (dir, extension) => readdirSync(new URL(dir, root), { recursive:
     assert(textDirection(pseudoMirror('Hello')) === 'rtl', 'a right-to-left override counts as right to left');
     assert(startEdge('rtl') === 'right' && endEdge('rtl') === 'left' && startEdge('ltr') === 'left' && endEdge('ltr') === 'right', 'a line starts on the right right to left');
     console.log('✓ 6. Text drawn into a canvas takes its own direction');
+}
+
+// 7. A name or title filled into a sentence that runs the other way from the
+// language is isolated (U+2068 … U+2069), so it can't pull the sentence out
+// of order; one that runs the same way gets no extra characters.
+{
+    const FSI = '\u2068';
+    const PDI = '\u2069';
+    const messages = { by: 'By {author}', count: 'By {author}, {count} bricks', remix: 'Remix of {title}', names: 'With {names}', nested: 'Seen: {what}' };
+    const english = new Translator({ locale: 'en', messages });
+    const arabic = new Translator({ locale: 'ar', intlLocale: 'en', direction: 'rtl', messages });
+    assert(english.translate('by', { author: 'Sam' }) === 'By Sam', 'an English name in English stays as it is');
+    assert(english.translate('by', { author: 'سامي' }) === `By ${FSI}سامي${PDI}`, 'an Arabic name in English is isolated');
+    assert(arabic.translate('remix', { title: 'My house!' }) === `Remix of ${FSI}My house!${PDI}`, 'an English title in a right-to-left language is isolated');
+    assert(arabic.translate('by', { author: 'سامي' }) === 'By سامي', 'an Arabic name in Arabic stays as it is');
+    assert(arabic.translate('count', { author: 'سامي', count: 3 }) === 'By سامي, 3 bricks', 'numbers are never isolated');
+    assert(arabic.translate('names', { names: ['Sam', 'سامي'] }) === `With ${FSI}Sam${PDI}, سامي`, 'each name in a list on its own');
+    assert(english.translate('nested', { what: message('remix', { title: 'بيتي' }) }) === `Seen: Remix of ${FSI}بيتي${PDI}`, 'a message filled in is the language\'s own; only what it fills in is isolated');
+    assert(arabic.translate('remix', { title: 'My house!' }, { isolate: false }) === 'Remix of My house!', '{ isolate: false } leaves the marks out');
+    assert(runsAgainst('Hello', 'rtl') && runsAgainst('مرحبا', 'ltr') && !runsAgainst('Hello 3', 'ltr') && !runsAgainst('42 !', 'rtl'), 'runsAgainst() goes by the letters');
+    console.log('✓ 7. Text filled in that runs against the language is isolated, and only then');
+}
+
+// 8. Text that is saved or leaves the app has no marks: plainText(), a
+// remix's title (ui/main.js) and a video's description to paste elsewhere.
+{
+    await setAppLocale(PSEUDO_RTL_LOCALE);
+    const shown = t('document.forkOf', { title: 'My house!' });
+    assert(shown.includes('\u2068My house!\u2069'), 'on screen, an English title in the right-to-left pseudo-locale is isolated');
+    assert(!/[\u2066-\u2069]/.test(plainText('document.forkOf', { title: 'My house!' })), 'plainText() leaves the marks out');
+    assert(!/[\u2066-\u2069]/.test(plainDisplayText(message('document.copyOf', { title: 'My house!' }))), 'and so does plainDisplayText()');
+    const main = read('ui/main.js');
+    assert(/forkOf: \(title\) => plainText\('document\.forkOf'/.test(main) && /copyOf: \(title\) => plainText\('document\.copyOf'/.test(main), 'a remix\'s and a copy\'s saved titles are plain');
+    const described = videoDescription({ author: 'Sam', builtWith: [{ name: 'Ana' }], license: { id: 'CC-BY-4.0' }, tags: [] }, { name: 'My house!', buildUrl: 'https://example.com/b', shape: 'wide' });
+    assert(!/[\u2066-\u2069]/.test(described.title + described.text), `a video's title and description to paste elsewhere are plain (${JSON.stringify(described.title)})`);
+    await setAppLocale('en');
+    console.log('✓ 8. Saved and pasted text has no direction marks');
+}
+
+// 9. Where the app shows a title or a name people wrote, it is in a <bdi>, so
+// it keeps its own direction (SVG text, which can't hold one, aside).
+{
+    const SVG_ONLY = new Set(['ui/components/WorldMapPanel.js']);
+    const shown = /\{\{\s*[a-zA-Z_.?]*\.(title|author|authorName|displayName|username|ownerName|placeName|worldTitle)\s*\}\}/g;
+    const problems = [];
+    for (const file of filesIn('ui', '.js').filter((name) => !SVG_ONLY.has(name) && !name.startsWith('ui/i18n/'))) {
+        read(file).split('\n').forEach((line, index) => {
+            for (const match of line.matchAll(shown)) {
+                const before = line.slice(0, match.index);
+                const after = line.slice(match.index + match[0].length);
+                if (!(before.endsWith('<bdi>') && after.startsWith('</bdi>'))) problems.push(`${file}:${index + 1}: ${match[0]}`);
+            }
+        });
+    }
+    assert(problems.length === 0, `titles and names people wrote are shown in a <bdi>:\n${problems.join('\n')}`);
+    const direction = read('css/main/direction.css');
+    assert(/input,\s*textarea,[^{]*\{\s*unicode-bidi: plaintext;/.test(direction), 'fields, descriptions, comments and chat take their own direction (css/main/direction.css)');
+    console.log('✓ 9. Titles and names are in a <bdi>; fields and longer text take their own direction');
+}
+
+// 10. The touch pad is laid out left to right in every language, and what
+// sits over its joystick and its buttons follows it on a right-to-left page.
+{
+    const touch = read('css/main/touch-and-compact.css');
+    assert(/\.touch-pad \{[^}]*direction: ltr; \/\* physical:/.test(touch), 'the touch pad is left to right, and says why');
+    assert(/\.touch-pad-btn \{[^}]*unicode-bidi: plaintext;/.test(touch), 'its buttons\' labels keep their own direction');
+    assert(/:root\[dir="rtl"\] \.world-view-walk-toggle \{\s*inset-inline-start: auto;\s*inset-inline-end: 1rem;/.test(touch), 'the Walk toggle stays over the joystick');
+    assert(/:root\[dir="rtl"\] \.world-view-sound \{\s*inset-inline-end: auto;\s*inset-inline-start: 1\.5rem;/.test(touch), 'the sound control stays over the buttons');
+    const pad = read('ui/components/TouchMovementPad.js');
+    assert(!pad.includes('inlineGlyph'), 'its glyphs aren\'t mirrored');
+    console.log('✓ 10. The touch pad keeps its joystick on the left');
 }

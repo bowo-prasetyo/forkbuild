@@ -29,7 +29,7 @@ const RemixFamilyMemberLabel = {
     template: `
         <I18nText :keypath="keypath()" class="remix-family-label">
             <template #title><strong v-if="self">{{ title() }}</strong><router-link v-else-if="routeFor(member)" :to="routeFor(member)" class="remix-family-link">{{ title() }}</router-link><template v-else>{{ title() }}</template></template>
-            <template #author><router-link v-if="authorRoute()" :to="authorRoute()" class="remix-family-author">{{ member.author }}</router-link><template v-else>{{ member.author }}</template></template>
+            <template #author><router-link v-if="authorRoute()" :to="authorRoute()" class="remix-family-author"><bdi>{{ member.author }}</bdi></router-link><template v-else><bdi>{{ member.author }}</bdi></template></template>
             <template #names><BuiltWithNames :list="member.builtWith || []" /></template>
         </I18nText>
     `

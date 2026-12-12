@@ -123,7 +123,7 @@ export default {
                         :class="'world-members-panel-item--' + row.access"
                     >
                         <div class="world-members-panel-item-info">
-                            <span class="world-members-panel-item-name">{{ row.displayName }}</span>
+                            <span class="world-members-panel-item-name"><bdi>{{ row.displayName }}</bdi></span>
                             <span class="world-members-panel-item-meta">
                                 {{ accessLabel(row.access) }}
                                 <template v-if="row.online"> · <span class="world-members-panel-online">{{ t('worldMembersPanel.online') }}</span></template>

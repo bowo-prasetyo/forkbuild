@@ -4,8 +4,8 @@ export const worldListsSectionTemplate = `<div v-if="advanced && failedWorlds.le
                     <h4>{{ t('worldView.unavailableWorlds', { count: failedWorlds.length }) }}</h4>
                     <ul class="world-list world-list--failed">
                         <li v-for="w in failedWorlds" :key="w.documentId" class="world-item world-item--failed">
-                            <span class="world-item-title">{{ w.title }}</span>
-                            <span class="world-item-author">{{ w.author }}</span>
+                            <span class="world-item-title"><bdi>{{ w.title }}</bdi></span>
+                            <span class="world-item-author"><bdi>{{ w.author }}</bdi></span>
                         </li>
                     </ul>
                 </div>
@@ -19,8 +19,8 @@ export const worldListsSectionTemplate = `<div v-if="advanced && failedWorlds.le
                             :key="w.documentId"
                             :class="['world-item', { 'world-item--current': w.documentId === $route.params.documentId }]"
                         >
-                            <span class="world-item-title">{{ w.title }}</span>
-                            <span class="world-item-author">{{ w.author }}</span>
+                            <span class="world-item-title"><bdi>{{ w.title }}</bdi></span>
+                            <span class="world-item-author"><bdi>{{ w.author }}</bdi></span>
                         </li>
                     </ul>
                 </div>
@@ -34,8 +34,8 @@ export const worldListsSectionTemplate = `<div v-if="advanced && failedWorlds.le
                             class="world-item world-item--clickable"
                             @click="focusWorld(w.documentId)"
                         >
-                            <span class="world-item-title">{{ w.title }}</span>
-                            <span class="world-item-author">{{ w.author }}</span>
+                            <span class="world-item-title"><bdi>{{ w.title }}</bdi></span>
+                            <span class="world-item-author"><bdi>{{ w.author }}</bdi></span>
                         </li>
                     </ul>
                 </div>`;

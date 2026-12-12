@@ -24,11 +24,24 @@ let translator = new Translator({ locale: SOURCE_LOCALE, messages: {}, onMissing
 
 // `t('app.nav.home')`, `t('language.current', { language })`, or a message
 // descriptor from core/ or application/ (core/app/Message.js): `t(message)`.
+// A name or title filled in that runs the other way from the language is
+// isolated with invisible marks (ui/i18n/Translator.js), so it can't scramble
+// the sentence around it on screen.
 export function t(keyOrMessage, params) {
     if (isMessage(keyOrMessage)) {
         return translator.translate(keyOrMessage.key, keyOrMessage.params);
     }
     return translator.translate(keyOrMessage, params);
+}
+
+// t() without those marks, for text that is saved or leaves the app: a
+// remix's title, a video's description to paste elsewhere. Elsewhere the
+// marks would be stray invisible characters.
+export function plainText(keyOrMessage, params) {
+    if (isMessage(keyOrMessage)) {
+        return translator.translate(keyOrMessage.key, keyOrMessage.params, { isolate: false });
+    }
+    return translator.translate(keyOrMessage, params, { isolate: false });
 }
 
 // For a value that may be a descriptor or text that is already final (a
@@ -39,6 +52,11 @@ export function displayText(value) {
         return t(value);
     }
     return value === null || value === undefined ? value : String(value);
+}
+
+// displayText() for text that is saved or leaves the app (see plainText()).
+export function plainDisplayText(value) {
+    return isMessage(value) ? plainText(value) : displayText(value);
 }
 
 // What to tell a person about `error`: its message in their language when it
@@ -106,7 +124,7 @@ export function preloadLocale(code) {
 
 async function useLocale(locale) {
     const messages = await locale.loadMessages();
-    translator = new Translator({ locale: locale.code, intlLocale: locale.intlLocale || locale.code, messages, onMissing: reportMissing });
+    translator = new Translator({ locale: locale.code, intlLocale: locale.intlLocale || locale.code, direction: locale.dir, messages, onMissing: reportMissing });
 }
 
 // Tells the browser (and screen readers, spell checkers and CSS) which

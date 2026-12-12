@@ -34,7 +34,7 @@ export default {
             <li v-for="build in builds" :key="build.structure.id" class="featured-build-card">
                 <router-link :to="build.to" class="featured-build-link" :aria-label="t('featuredBuilds.openCopyOf', { name: build.name })">
                     <BuildLibraryPreview kind="structure" :item="build.structure" :preview-service="previewService" />
-                    <span class="featured-build-name">{{ build.name }}</span>
+                    <span class="featured-build-name"><bdi>{{ build.name }}</bdi></span>
                     <span class="featured-build-description">{{ build.description }}</span>
                     <span class="featured-build-action">{{ t('featuredBuilds.remix') }}</span>
                 </router-link>

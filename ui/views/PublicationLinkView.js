@@ -341,9 +341,9 @@ export default {
                 </div>
                 <div class="shared-build-info">
                     <p class="shared-build-kicker">{{ t('publicationLink.title') }}</p>
-                    <h1 class="shared-build-title">{{ arrived.title }}</h1>
+                    <h1 class="shared-build-title"><bdi>{{ arrived.title }}</bdi></h1>
                     <p v-if="arrived.author && arrived.authorRoute" class="shared-build-author">
-                        <I18nText keypath="publicationLink.by"><template #author><router-link :to="arrived.authorRoute" class="shared-build-author-link">{{ arrived.author }}</router-link></template></I18nText>
+                        <I18nText keypath="publicationLink.by"><template #author><router-link :to="arrived.authorRoute" class="shared-build-author-link"><bdi>{{ arrived.author }}</bdi></router-link></template></I18nText>
                     </p>
                     <p v-else class="shared-build-author">{{ arrived.author ? t('publicationLink.by', { author: arrived.author }) : t('publicationLink.byUnknown') }}</p>
                     <p v-if="arrived.builtWith" class="shared-build-built-with">

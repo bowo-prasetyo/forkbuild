@@ -24,7 +24,7 @@ const CollectionFamilyMembers = {
     template: `
         <ul class="remix-family-remixes">
             <li v-for="member in members" :key="member.id" class="remix-family-member">
-                <router-link :to="member.to" class="remix-family-link">{{ member.name }}</router-link>
+                <router-link :to="member.to" class="remix-family-link"><bdi>{{ member.name }}</bdi></router-link>
                 <span v-if="changes.get(member.id)" class="remix-family-changes">{{ changes.get(member.id) }}</span>
                 <CollectionFamilyMembers v-if="member.remixes.length" :members="member.remixes" :changes="changes" />
             </li>
@@ -82,7 +82,7 @@ export default {
             <p class="collection-families-lead">{{ t('collectionFamilies.lead') }}</p>
             <div class="collection-families-list">
                 <div v-for="family in families" :key="family.id" class="remix-family collection-family">
-                    <router-link :to="family.to" class="remix-family-link collection-family-original">{{ family.name }}</router-link>
+                    <router-link :to="family.to" class="remix-family-link collection-family-original"><bdi>{{ family.name }}</bdi></router-link>
                     <CollectionFamilyMembers v-if="family.remixes.length" :members="family.remixes" :changes="changes" />
                 </div>
             </div>

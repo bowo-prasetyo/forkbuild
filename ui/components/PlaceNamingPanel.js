@@ -318,7 +318,7 @@ export default {
                     <ul v-else class="naming-panel-list">
                         <li v-for="entry in visibleNamingView" :key="entry.name" class="naming-panel-item">
                             <div class="naming-panel-item-info">
-                                <span class="naming-panel-item-name">{{ entry.name }}</span>
+                                <span class="naming-panel-item-name"><bdi>{{ entry.name }}</bdi></span>
                                 <span class="naming-panel-item-score">{{ t('placeNamingPanel.people', { count: entry.score }) }}</span>
                             </div>
                             <button
@@ -426,7 +426,7 @@ export default {
                             <ul class="naming-panel-list">
                                 <li v-for="entry in geographicNamingView" :key="entry.name" class="naming-panel-item">
                                     <div class="naming-panel-item-info">
-                                        <span class="naming-panel-item-name">{{ entry.name }}</span>
+                                        <span class="naming-panel-item-name"><bdi>{{ entry.name }}</bdi></span>
                                         <span class="naming-panel-item-score">{{ t('placeNamingPanel.people', { count: entry.score }) }}</span>
                                     </div>
                                 </li>
@@ -448,7 +448,7 @@ export default {
                         <ul class="naming-panel-list">
                             <li v-for="claim in claims" :key="claim.id" class="naming-panel-item">
                                 <div class="naming-panel-item-info">
-                                    <span class="naming-panel-item-name">{{ claim.name }}</span>
+                                    <span class="naming-panel-item-name"><bdi>{{ claim.name }}</bdi></span>
                                     <span class="naming-panel-item-meta">{{ formatAuthor(claim.authorIdentityId) }} · {{ formatWhen(claim.createdAt) }}</span>
                                 </div>
                                 <div class="naming-panel-item-actions">

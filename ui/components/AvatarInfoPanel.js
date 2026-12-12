@@ -92,7 +92,7 @@ export default {
     },
     template: `
         <div v-if="info" class="avatar-info-panel">
-            <h4>{{ info.displayName }}</h4>
+            <h4><bdi>{{ info.displayName }}</bdi></h4>
 
             <div class="info-row">
                 <span class="info-label">{{ t('avatarInfoPanel.avatar') }}</span>

@@ -136,7 +136,7 @@ export default {
                 class="world-collaborator-indicator-row"
             >
                 <span class="world-collaborator-indicator-dot" :style="{ background: dotColor(row.identityId) }" aria-hidden="true"></span>
-                <span class="world-collaborator-indicator-name">{{ row.displayName }}</span>
+                <span class="world-collaborator-indicator-name"><bdi>{{ row.displayName }}</bdi></span>
                 <span class="world-collaborator-indicator-activity">{{ row.activityLabel }}</span>
                 <span v-if="row.deviceCount > 1" class="world-collaborator-indicator-devices">· {{ t('units.devices', { count: row.deviceCount }) }}</span>
                 <button

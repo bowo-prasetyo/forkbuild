@@ -138,7 +138,7 @@ export default {
                         @click="menuOpen = !menuOpen"
                     >
                         <span class="user-chip-initial" aria-hidden="true">{{ lockedIdentityId ? '🔒' : initial }}</span>
-                        <span class="user-name">{{ user.displayName }}</span>
+                        <span class="user-name"><bdi>{{ user.displayName }}</bdi></span>
                         <span class="user-chip-caret" aria-hidden="true">▾</span>
                     </button>
                     <div class="user-menu-panel" role="menu">

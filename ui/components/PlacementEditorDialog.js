@@ -173,7 +173,7 @@ export default {
                     </p>
                     <ul class="placement-overlap-warning-list">
                         <li v-for="occupant in overlapWarning.occupants" :key="occupant.publicationId">
-                            {{ occupant.title }}<span v-if="occupant.owner"> — {{ occupant.owner }}</span>
+                            <bdi>{{ occupant.title }}</bdi><span v-if="occupant.owner"> — <bdi>{{ occupant.owner }}</bdi></span>
                         </li>
                     </ul>
                 </div>

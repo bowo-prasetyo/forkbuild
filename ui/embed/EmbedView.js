@@ -89,7 +89,7 @@ export default {
             </div>
             <div v-if="state === 'opened' && build" class="embed-bar">
                 <div class="embed-caption">
-                    <span class="embed-title">{{ build.title }}</span>
+                    <span class="embed-title"><bdi>{{ build.title }}</bdi></span>
                     <span class="embed-author">{{ build.author ? t('publicationLink.by', { author: build.author }) : t('publicationLink.byUnknown') }}</span>
                 </div>
                 <a class="embed-open" :href="appLink" target="_blank" rel="noopener" @click="openedInForkBuild">

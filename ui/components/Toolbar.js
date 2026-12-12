@@ -667,7 +667,7 @@ export default {
                                     class="toolbar-recent-dropdown-item"
                                     @click="load(doc.id)"
                                 >
-                                    <span class="toolbar-recent-dropdown-title">{{ doc.title }}</span>
+                                    <span class="toolbar-recent-dropdown-title"><bdi>{{ doc.title }}</bdi></span>
                                     <span class="toolbar-recent-dropdown-date">{{ formatModified(doc.modified) }}</span>
                                 </button>
                                 <button

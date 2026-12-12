@@ -82,7 +82,7 @@ export default {
                 aria-hidden="true"
             ><PublicationPreview :publication="world.preview" size="card" /></router-link>
             <div class="world-card-body">
-                <h3>{{ world.title }}</h3>
+                <h3><bdi>{{ world.title }}</bdi></h3>
                 <p v-if="world.author" class="publication-meta">{{ t('forkTree.byAuthor', { author: world.author }) }}</p>
                 <p v-if="world.description" class="publication-description">{{ world.description }}</p>
                 <p v-if="statsParts.length" class="publication-meta">{{ statsParts.join(' · ') }}</p>

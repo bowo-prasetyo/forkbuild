@@ -411,7 +411,7 @@ export default {
                         {{ t('yourDataView.chooseAFolderYourCloud') }}
                     </p>
                     <p v-if="destinationState.folder" class="your-data-folder">
-                        <I18nText keypath="yourDataView.folder"><template #folder><strong>{{ destinationState.folder.name }}</strong></template></I18nText>
+                        <I18nText keypath="yourDataView.folder"><template #folder><strong><bdi>{{ destinationState.folder.name }}</bdi></strong></template></I18nText>
                         <template v-if="destinationState.folder.permission !== 'granted'">{{ ' ' + t('yourDataView.theBrowserAsksAgainBefore') }}</template>
                     </p>
                     <div class="your-data-buttons">

@@ -104,7 +104,7 @@ export default {
                         <button type="button" class="following-person-name"
                                 :aria-pressed="selectedIdentityId === person.identityId ? 'true' : 'false'"
                                 :title="person.identityId"
-                                @click="select(person.identityId)">{{ person.name }}</button>
+                                @click="select(person.identityId)"><bdi>{{ person.name }}</bdi></button>
                         <span class="following-person-count">{{ t('followingView.here', { publicationCount: person.publicationCount }) }}</span>
                         <button type="button" class="action-btn action-btn--secondary" @click="unfollow(person.identityId)">{{ t('followingView.unfollow') }}</button>
                     </li>
