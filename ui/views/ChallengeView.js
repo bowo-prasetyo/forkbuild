@@ -196,7 +196,7 @@ export default {
                         <span aria-hidden="true">🏆</span> {{ view.isCurrent ? t('challenge.weekly') : t('challenge.pageTitle') }}
                         <span class="challenge-card-time">{{ view.time }}</span>
                     </p>
-                    <h1 class="challenge-title">{{ view.title }}</h1>
+                    <h1 class="challenge-title"><bdi>{{ view.title }}</bdi></h1>
                     <p class="challenge-dates">{{ view.dates }}</p>
                     <p class="challenge-brief">{{ view.brief }}</p>
                     <p v-if="view.twist" class="challenge-twist"><strong>{{ t('challenge.twistLabel') }}</strong> {{ view.twist }}</p>

@@ -20,7 +20,7 @@ export default {
                 <router-link v-if="build.route" :to="build.route" class="helped-build-title">{{ build.title || t('remixFamily.untitled') }}</router-link>
                 <span v-else class="helped-build-title">{{ build.title || t('remixFamily.untitled') }}</span>
                 <span v-if="build.authorName" class="helped-build-author">
-                    <I18nText keypath="helpedBuilds.withAuthor"><template #name><router-link v-if="build.authorRoute" :to="build.authorRoute">{{ build.authorName }}</router-link><template v-else>{{ build.authorName }}</template></template></I18nText>
+                    <I18nText keypath="helpedBuilds.withAuthor"><template #name><router-link v-if="build.authorRoute" :to="build.authorRoute"><bdi>{{ build.authorName }}</bdi></router-link><template v-else><bdi>{{ build.authorName }}</bdi></template></template></I18nText>
                 </span>
                 <span v-if="!build.publication" class="helped-build-note">{{ t('helpedBuilds.notPublished') }}</span>
             </li>

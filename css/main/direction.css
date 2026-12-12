@@ -18,3 +18,27 @@
     --forward-arrow: '←';
     --closed-marker: '◂';
 }
+
+/* Text people write runs the way its own language does, whatever the app's
+   language: an English title ending in "!" keeps its "!" at the end on an
+   Arabic page, and Arabic typed into the English app starts on the right.
+   Fields take the direction of what is typed in them (an empty one keeps the
+   page's), and descriptions, comments, chat and what people say take theirs
+   paragraph by paragraph, as dir="auto" would. Short titles and names are
+   wrapped in <bdi> where they are shown, so they keep their own direction
+   but line up with the page (docs/Translating.md, "Right to left"). */
+input,
+textarea,
+.formatted-description p,
+.formatted-description li,
+.publication-description,
+.featured-build-description,
+.new-document-option-description,
+.own-publication-commentary-content,
+.publication-commentary-content,
+.world-encounter-commentary-content,
+.world-encounter-observer-local-commentary-content,
+.chat-message-body,
+.world-say-text {
+    unicode-bidi: plaintext;
+}

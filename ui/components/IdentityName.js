@@ -31,5 +31,5 @@ export default {
         }
     },
     // A plain name where there is no router (a component mounted alone).
-    template: `<router-link v-if="$router" :to="to" class="identity-name" :title="title">{{ text }}</router-link><span v-else class="identity-name" :title="title">{{ text }}</span>`
+    template: `<router-link v-if="$router" :to="to" class="identity-name" :title="title"><bdi>{{ text }}</bdi></router-link><span v-else class="identity-name" :title="title"><bdi>{{ text }}</bdi></span>`
 };

@@ -49,18 +49,19 @@ import { ReadyMadeBricksStore } from '../application/document/ReadyMadeBricksSto
 import { browserPrivacySignals, sendCounterHit } from './counterHit.js';
 import { publishedBuildTags } from '../application/challenge/PublishedBuildTags.js';
 import { setDocumentTitles } from '../application/document/DocumentTitles.js';
-import { t } from './i18n/i18n.js';
+import { plainText } from './i18n/i18n.js';
 import { defineServiceGroup } from './serviceGroups.js';
 import { importWithRetry } from './importWithRetry.js';
 import { IdentityUseCase } from '../application/identity/IdentityUseCase.js';
 import { LocalIdentityProvider } from '../identity/LocalIdentityProvider.js';
 
 // A new World, a fork or a copy gets its title in the chosen language, saved
-// like any other title (application/document/DocumentTitles.js).
+// like any other title (application/document/DocumentTitles.js), with no
+// invisible direction marks in it (plainText()).
 setDocumentTitles({
-    untitledWorld: () => t('document.untitledWorld'),
-    forkOf: (title) => t('document.forkOf', { title }),
-    copyOf: (title) => t('document.copyOf', { title })
+    untitledWorld: () => plainText('document.untitledWorld'),
+    forkOf: (title) => plainText('document.forkOf', { title }),
+    copyOf: (title) => plainText('document.copyOf', { title })
 });
 
 // One app-wide instance: a per-view accumulator would lose admitted candidates

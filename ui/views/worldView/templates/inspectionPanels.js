@@ -39,7 +39,7 @@ export const inspectionPanelsTemplate = `<div v-if="spatialInspection" class="sp
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.world') }}</span>
-                            <span class="inspection-value">{{ spatialInspection.worldTitle }}</span>
+                            <span class="inspection-value"><bdi>{{ spatialInspection.worldTitle }}</bdi></span>
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.author') }}</span>
@@ -57,7 +57,7 @@ export const inspectionPanelsTemplate = `<div v-if="spatialInspection" class="sp
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.world') }}</span>
-                            <span class="inspection-value">{{ spatialInspection.worldTitle }}</span>
+                            <span class="inspection-value"><bdi>{{ spatialInspection.worldTitle }}</bdi></span>
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.author') }}</span>
@@ -96,7 +96,7 @@ export const inspectionPanelsTemplate = `<div v-if="spatialInspection" class="sp
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.world') }}</span>
-                            <span class="inspection-value">{{ spatialInspection.worldTitle }}</span>
+                            <span class="inspection-value"><bdi>{{ spatialInspection.worldTitle }}</bdi></span>
                         </div>
                         <div class="inspection-row">
                             <span class="inspection-label">{{ t('worldView.author') }}</span>

@@ -688,7 +688,8 @@ from the right.
   `border-inline-start`, `text-align: start`. A rule that must stay put
   whatever the language keeps `left` or `right` with a
   `/* physical: why */` comment on the same line: the compass (east is
-  always right), and the joystick, which follows the finger.
+  always right), the joystick, which follows the finger, and the touch pad,
+  which keeps the joystick under the left thumb in every language.
   `tests/RightToLeft.test.js` fails on any other left or right. A sideways
   move multiplies by `var(--inline-sign)` (`1`, or `-1` right to left), and
   the glyphs a stylesheet draws come from `--forward-arrow` and
@@ -723,11 +724,35 @@ translation turns it round: "→" becomes "←" and "←" becomes "→"; "›"
 becomes "‹". The Align buttons' "← Left" and "Right →" are the exception:
 they point along the 3D world's X axis, which isn't mirrored, so they stay.
 
-**Not done yet.** Text people write themselves (build titles,
-descriptions, names, chat) takes the page's direction, so an English title
-ending in "!" shows the "!" first on a right-to-left page. Giving it its own
-direction (`dir="auto"`) is the next step. No right-to-left language ships
-yet.
+**Text people write** (build titles, descriptions, names, places, comments,
+chat) runs the way its own language does, whatever the app's language: an
+English title ending in "!" keeps its "!" at the end on an Arabic page, and
+an Arabic name reads from the right in the English app.
+
+- **In a translated sentence.** A name or title filled into a message ("By
+  {author}", "Remix of {title}") that runs the other way from the language
+  is wrapped in two invisible marks, U+2068 … U+2069
+  (`ui/i18n/Translator.js`), so it can't pull the words and punctuation
+  around it out of order. Text in the same direction as the language gets
+  no marks. Text that is saved or leaves the app uses `plainText()` instead
+  of `t()` (`ui/i18n/i18n.js`), so it never carries them: a remix's or a
+  copy's title, a video's title and description to paste elsewhere.
+- **Shown on its own.** A title or a name in a template is wrapped in
+  `<bdi>`: `<span class="world-item-title"><bdi>{{ w.title }}</bdi></span>`.
+  It keeps its own direction and still lines up with the page.
+  `tests/RightToLeft.test.js` checks every `{{ x.title }}`, `.author`,
+  `.displayName` and the like.
+- **Longer text and fields.** Text fields, descriptions, comments, chat and
+  what people say in World View take their own direction paragraph by
+  paragraph (`unicode-bidi: plaintext` in `css/main/direction.css`), as
+  `dir="auto"` would. A new class that shows such text belongs in that
+  list.
+
+**The touch pad** keeps its joystick on the left and its buttons on the
+right in every language, as in other games, rather than swapping sides with
+the page (`direction: ltr` on `.touch-pad`). The Walk toggle over the
+joystick and, on a touch screen, the sound control over the buttons stay
+with them. No right-to-left language ships yet.
 
 ## For developers: making text translatable
 

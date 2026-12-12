@@ -61,7 +61,7 @@ export default {
             <ul class="builder-stamp-list">
                 <li v-for="stamp in stamps" :key="stamp.id" class="builder-stamp" :data-stamp="stamp.id">
                     <span class="builder-stamp-icon" aria-hidden="true">{{ stamp.icon }}</span>
-                    <span class="builder-stamp-title">{{ stamp.title }}</span>
+                    <span class="builder-stamp-title"><bdi>{{ stamp.title }}</bdi></span>
                     <span class="builder-stamp-fact">{{ stamp.fact }}</span>
                 </li>
             </ul>

@@ -166,7 +166,7 @@ export default {
                         <li v-for="r in documents" :key="r.documentId" class="world-location-browser-item">
                             <div class="world-location-browser-item-row">
                                 <div class="world-location-browser-item-info">
-                                    <span class="world-location-browser-item-title">📍 {{ r.title }}</span>
+                                    <span class="world-location-browser-item-title">📍 <bdi>{{ r.title }}</bdi></span>
                                     <span class="world-location-browser-item-author">{{ t('worldLocationBrowser.by', { author: r.author || t('worldLocationBrowser.anonymous') }) }}</span>
                                     <span v-if="r.distance !== null" class="world-location-browser-item-distance">
                                         {{ t('worldLocationBrowser.distance', { distance: round1(r.distance) }) }}
@@ -188,7 +188,7 @@ export default {
                                 <template v-if="inspected.documentInfo">
                                     <div class="inspection-row">
                                         <span class="inspection-label">{{ t('worldLocationBrowser.title') }}</span>
-                                        <span class="inspection-value">{{ inspected.documentInfo.title }}</span>
+                                        <span class="inspection-value"><bdi>{{ inspected.documentInfo.title }}</bdi></span>
                                     </div>
                                     <div class="inspection-row">
                                         <span class="inspection-label">{{ t('worldLocationBrowser.author') }}</span>

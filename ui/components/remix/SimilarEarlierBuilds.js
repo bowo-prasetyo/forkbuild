@@ -72,7 +72,7 @@ export default {
                 <li v-for="match in matches" :key="match.publication.id" class="similar-earlier-build">
                     <I18nText v-if="match.publication.author" keypath="similarEarlier.byAuthor" class="similar-earlier-name">
                         <template #title><router-link v-if="routeFor(match.publication)" :to="routeFor(match.publication)" class="similar-earlier-link">{{ title(match.publication) }}</router-link><template v-else>{{ title(match.publication) }}</template></template>
-                        <template #author><router-link v-if="authorRoute(match.publication)" :to="authorRoute(match.publication)" class="similar-earlier-author">{{ match.publication.author }}</router-link><template v-else>{{ match.publication.author }}</template></template>
+                        <template #author><router-link v-if="authorRoute(match.publication)" :to="authorRoute(match.publication)" class="similar-earlier-author"><bdi>{{ match.publication.author }}</bdi></router-link><template v-else><bdi>{{ match.publication.author }}</bdi></template></template>
                     </I18nText>
                     <span v-else class="similar-earlier-name"><router-link v-if="routeFor(match.publication)" :to="routeFor(match.publication)" class="similar-earlier-link">{{ title(match.publication) }}</router-link><template v-else>{{ title(match.publication) }}</template></span>
                     <span class="similar-earlier-detail">{{ detail(match) }}</span>

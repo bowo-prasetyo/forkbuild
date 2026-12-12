@@ -4,23 +4,9 @@
 // direction (an English title stays "My house!", an Arabic one reads from
 // the right), as dir="auto" would on the page.
 
-// Scripts written right to left.
-const RIGHT_TO_LEFT_SCRIPT = /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Mandaic}\p{Script=Adlam}]/u;
-// Marks that start a run in a direction: RLE, RLO, RLI and LRE, LRO, LRI.
-const RIGHT_TO_LEFT_MARK = /[\u202B\u202E\u2067]/;
-const LEFT_TO_RIGHT_MARK = /[\u202A\u202D\u2066]/;
-const LETTER = /\p{L}/u;
+import { textDirection } from '../core/app/TextDirection.js';
 
-// 'rtl' or 'ltr': the direction of `text`'s first letter (or of a mark
-// before it that sets one), else `fallback`, for text with no letters at all.
-export function textDirection(text, fallback = 'ltr') {
-    for (const character of String(text ?? '')) {
-        if (RIGHT_TO_LEFT_MARK.test(character)) return 'rtl';
-        if (LEFT_TO_RIGHT_MARK.test(character)) return 'ltr';
-        if (LETTER.test(character)) return RIGHT_TO_LEFT_SCRIPT.test(character) ? 'rtl' : 'ltr';
-    }
-    return fallback;
-}
+export { textDirection };
 
 // Which edge, 'left' or 'right', a line's start hangs from on a page read in
 // `direction`, and which edge its end does.

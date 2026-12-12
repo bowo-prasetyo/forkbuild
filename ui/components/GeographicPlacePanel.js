@@ -72,7 +72,7 @@ export default {
             @keydown="onKeydown"
         >
             <div class="modal-panel geographic-place-panel">
-                <h3>{{ place.displayName }}</h3>
+                <h3><bdi>{{ place.displayName }}</bdi></h3>
                 <p class="locations-panel-hint">{{ formatSummary() }}</p>
 
                 <section class="naming-panel-section">
@@ -83,7 +83,7 @@ export default {
                     <ul v-else class="naming-panel-list">
                         <li v-for="entry in place.names" :key="entry.name" class="naming-panel-item">
                             <div class="naming-panel-item-info">
-                                <span class="naming-panel-item-name">{{ entry.name }}</span>
+                                <span class="naming-panel-item-name"><bdi>{{ entry.name }}</bdi></span>
                                 <span class="naming-panel-item-score">{{ entry.score }} {{ entry.score === 1 ? 'author' : 'authors' }}</span>
                             </div>
                         </li>

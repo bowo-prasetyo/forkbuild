@@ -121,14 +121,14 @@ export default {
     template: `
         <li class="publication-card">
             <PublicationPreview :publication="publication" size="card" />
-            <h3>{{ publication.title }}</h3>
+            <h3><bdi>{{ publication.title }}</bdi></h3>
             <p v-if="remixedFrom" class="publication-fork-of">{{ remixedFrom }}</p>
             <p v-if="description" class="publication-description">{{ description }}</p>
             <p class="publication-meta">
                 <span class="publication-badge">{{ t('publicationCard.published') }}</span>
                 <I18nText keypath="publicationCard.by">
                     <template #author>
-                        <a v-if="publication.author" @click.prevent="$emit('view-author', publication.author)" class="publication-author-link">{{ publication.author }}</a>
+                        <a v-if="publication.author" @click.prevent="$emit('view-author', publication.author)" class="publication-author-link"><bdi>{{ publication.author }}</bdi></a>
                         <template v-else>{{ t('publicationCard.anonymous') }}</template>
                     </template>
                 </I18nText>

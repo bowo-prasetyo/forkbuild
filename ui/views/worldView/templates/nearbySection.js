@@ -29,7 +29,7 @@ export const nearbySectionTemplate = `<div v-if="cameraPosition && primaryMode =
                     @toggle="setNearbySectionCollapsed('places', NEARBY_PLACES_SECTION, $event)"
                 >
                     <div v-for="place in nearbyGeographicPlaces" :key="place.fingerprintKey" class="world-view-nearby-row">
-                        <span class="world-view-nearby-row-label">⬢ {{ place.displayName }}</span>
+                        <span class="world-view-nearby-row-label">⬢ <bdi>{{ place.displayName }}</bdi></span>
                         <span class="world-view-nearby-row-distance">{{ t('units.metersToward', { distance: place.distance, direction: compassText(place.direction) }) }}</span>
                         <button class="action-btn world-view-nearby-row-go" @click="openFocusForGeographicPlace(place.fingerprintKey)">{{ t('worldView.info') }}</button>
                         <button class="action-btn world-view-nearby-row-go" @click="goToGeographicPlace(place.fingerprintKey)">{{ t('worldView.go') }}</button>
@@ -43,7 +43,7 @@ export const nearbySectionTemplate = `<div v-if="cameraPosition && primaryMode =
                     @toggle="setNearbySectionCollapsed('landmarks', NEARBY_LANDMARKS_SECTION, $event)"
                 >
                     <div v-for="landmark in nearbyLandmarkRows" :key="landmark.id" class="world-view-nearby-row">
-                        <span class="world-view-nearby-row-label">★ {{ landmark.title }}</span>
+                        <span class="world-view-nearby-row-label">★ <bdi>{{ landmark.title }}</bdi></span>
                         <span class="world-view-nearby-row-distance">{{ t('units.metersToward', { distance: landmark.distance, direction: compassText(landmark.direction) }) }}</span>
                         <button class="action-btn world-view-nearby-row-go" @click="openFocusForLocation(landmark.id)">{{ t('worldView.info') }}</button>
                         <button class="action-btn world-view-nearby-row-go" @click="focusLocation(landmark.id)">{{ t('worldView.go') }}</button>
@@ -57,7 +57,7 @@ export const nearbySectionTemplate = `<div v-if="cameraPosition && primaryMode =
                     @toggle="setNearbySectionCollapsed('people', NEARBY_PEOPLE_SECTION, $event)"
                 >
                     <div v-for="person in nearbyPeopleRows" :key="person.identityId" class="world-view-nearby-row">
-                        <span class="world-view-nearby-row-label">{{ person.displayName }}</span>
+                        <span class="world-view-nearby-row-label"><bdi>{{ person.displayName }}</bdi></span>
                         <span class="world-view-nearby-row-distance">{{ t('units.metersToward', { distance: person.distance, direction: compassText(person.direction) }) }}</span>
                         <button
                             v-if="person.deviceId"
@@ -92,7 +92,7 @@ export const nearbySectionTemplate = `<div v-if="cameraPosition && primaryMode =
                         class="world-view-nearby-row world-view-place-naming-row"
                         :title="claim.claimId"
                     >
-                        <span class="world-view-nearby-row-label">✎ {{ claim.name }}</span>
+                        <span class="world-view-nearby-row-label">✎ <bdi>{{ claim.name }}</bdi></span>
                         <span class="world-view-nearby-row-distance" v-if="claim.position">{{ t('worldView.atPosition', { x: Math.round(claim.position.x), z: Math.round(claim.position.z) }) }}</span>
                         <span class="world-view-place-naming-author">{{ t('worldView.claimedBy', { author: claim.authorDisplayName }) }}</span>
                         <!-- No signature/verification indicator here (see nearbyPlaceNamingClaimRows). -->
@@ -134,7 +134,7 @@ export const nearbySectionTemplate = `<div v-if="cameraPosition && primaryMode =
                         class="world-view-nearby-row world-view-claimed-build-row"
                         :title="build.publicationId"
                     >
-                        <span class="world-view-nearby-row-label">◌ {{ build.title }}</span>
+                        <span class="world-view-nearby-row-label">◌ <bdi>{{ build.title }}</bdi></span>
                         <span class="world-view-nearby-row-distance">{{ t('worldView.distanceAt', { distance: build.distance, x: Math.round(build.position.x), z: Math.round(build.position.z) }) }}</span>
                         <span v-if="build.publisherKey" class="world-view-claimed-build-author">
                             {{ t('worldView.signedByUnverified', { publisher: build.signedBy || t('worldView.anUnnamedPublisher'), key: build.publisherKey }) }}

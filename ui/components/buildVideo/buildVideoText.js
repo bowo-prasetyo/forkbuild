@@ -3,7 +3,7 @@ import { FORKBUILD_APP_URL } from '../../../core/app/ForkBuildAppLinks.js';
 import { challengeOfTags } from '../../../core/challenge/BuildChallenge.js';
 import { describeLicense } from '../../../application/document/LicenseLabels.js';
 import { LicenseId } from '../../../core/document/License.js';
-import { currentLocale, displayText, t } from '../../i18n/i18n.js';
+import { currentLocale, plainDisplayText, plainText, t } from '../../i18n/i18n.js';
 
 // The words a video of a build carries, in the viewer's language, from the
 // build's metadata (core/document/DocumentMetadata.js): the overlay's
@@ -60,8 +60,9 @@ export function videoLicenseNoticeKey(metadata) {
     }
 }
 
-// `{ title, text, linkLeftOut }` to paste where the video is uploaded;
-// `linkLeftOut` when the build's link was too long for a description.
+// `{ title, text, linkLeftOut }` to paste where the video is uploaded, with no
+// invisible direction marks in it (plainText()); `linkLeftOut` when the
+// build's link was too long for a description.
 export function videoDescription(metadata, { name, buildUrl = null, shape }) {
     const license = metadata.license;
     const described = describeBuildVideo({
@@ -78,8 +79,8 @@ export function videoDescription(metadata, { name, buildUrl = null, shape }) {
         shape
     });
     return Object.freeze({
-        title: t(described.title),
-        text: described.lines.map((line) => (line === null ? '' : displayText(line))).join('\n'),
+        title: plainText(described.title),
+        text: described.lines.map((line) => (line === null ? '' : plainDisplayText(line))).join('\n'),
         linkLeftOut: described.linkLeftOut
     });
 }

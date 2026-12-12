@@ -2718,7 +2718,11 @@ imported right after theme.css, gives what start and end can't say:
 `--closed-marker`. The few rules that stay put whatever the language (the
 compass, the joystick) say why in a `/* physical: … */` comment;
 tests/RightToLeft.test.js checks the rest, and docs/Translating.md ("Right to
-left") covers glyphs, arrow keys and drawn text.
+left") covers glyphs, arrow keys and drawn text. Text people write takes its
+own direction: a name filled into a translated sentence is isolated by
+ui/i18n/Translator.js when it runs against the language (plainText() for
+text that is saved or leaves the app), titles and names are shown in
+`<bdi>`, and fields and longer text are `unicode-bidi: plaintext`.
 
 The dark look redefines every name, once under
 `@media (prefers-color-scheme: dark)` for `:root:not([data-look="light"])`

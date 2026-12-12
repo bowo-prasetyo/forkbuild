@@ -98,7 +98,7 @@ export default {
             <header class="description-reader-header">
                 <div class="description-reader-heading">
                     <p class="description-reader-kicker">{{ t('documentInfo.title') }}</p>
-                    <h3 id="description-reader-title" class="description-reader-title">{{ info.title }}</h3>
+                    <h3 id="description-reader-title" class="description-reader-title"><bdi>{{ info.title }}</bdi></h3>
                     <p class="description-reader-meta">{{ meta }}</p>
                     <BuildHeart v-if="publication" :publication-id="publication.id" class="description-reader-hearts" />
                 </div>

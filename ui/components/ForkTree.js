@@ -32,7 +32,7 @@ export default {
             <li v-for="child in getChildren(rootDocumentId)" :key="child.id" class="fork-tree-item">
                 <div class="fork-tree-node">
                     <span class="fork-connector">└─</span>
-                    <span class="fork-title">{{ child.title }}</span>
+                    <span class="fork-title"><bdi>{{ child.title }}</bdi></span>
                     <span v-if="child.author" class="fork-author">{{ t('forkTree.byAuthor', { author: child.author }) }}</span>
                     <span v-if="child.publishedAt" class="fork-date">{{ publishedAtLabel(child) }}</span>
                 </div>

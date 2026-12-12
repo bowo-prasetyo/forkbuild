@@ -127,7 +127,7 @@ export default {
                         <ul class="locations-panel-list">
                             <li v-for="loc in originLocations" :key="loc.id" class="locations-panel-item">
                                 <div class="locations-panel-item-info">
-                                    <span class="locations-panel-item-title">🏠 {{ loc.title }}</span>
+                                    <span class="locations-panel-item-title">🏠 <bdi>{{ loc.title }}</bdi></span>
                                     <span class="locations-panel-item-position">{{ formatPosition(loc) }}</span>
                                 </div>
                                 <button class="action-btn" @click="$emit('focus', loc.id)">{{ t('locationsPanel.focus') }}</button>
@@ -140,7 +140,7 @@ export default {
                         <ul class="locations-panel-list">
                             <li v-for="loc in structureLocations" :key="loc.id" class="locations-panel-item">
                                 <div class="locations-panel-item-info">
-                                    <span class="locations-panel-item-title">📍 {{ loc.title }}</span>
+                                    <span class="locations-panel-item-title">📍 <bdi>{{ loc.title }}</bdi></span>
                                     <span class="locations-panel-item-position">{{ formatPosition(loc) }}</span>
                                 </div>
                                 <div class="locations-panel-item-actions">
@@ -162,7 +162,7 @@ export default {
                         <ul v-else class="locations-panel-list">
                             <li v-for="loc in landmarkLocations" :key="loc.id" class="locations-panel-item">
                                 <div class="locations-panel-item-info">
-                                    <span class="locations-panel-item-title">★ {{ loc.title }}</span>
+                                    <span class="locations-panel-item-title">★ <bdi>{{ loc.title }}</bdi></span>
                                     <span class="locations-panel-item-position">{{ formatPosition(loc) }}</span>
                                 </div>
                                 <div class="locations-panel-item-actions">
@@ -186,7 +186,7 @@ export default {
                         <ul v-else class="locations-panel-list">
                             <li v-for="loc in regionLocations" :key="loc.id" class="locations-panel-item">
                                 <div class="locations-panel-item-info">
-                                    <span class="locations-panel-item-title">⬢ {{ loc.title }}</span>
+                                    <span class="locations-panel-item-title">⬢ <bdi>{{ loc.title }}</bdi></span>
                                     <span class="locations-panel-item-position">{{ formatPosition(loc) }}</span>
                                 </div>
                                 <div class="locations-panel-item-actions">

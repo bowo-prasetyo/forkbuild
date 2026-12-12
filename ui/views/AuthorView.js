@@ -128,7 +128,7 @@ export default {
                 <h2>{{ t('authorView.originalWorksForks') }}</h2>
                 <div v-for="root in forkTreeRoots" :key="root.id" class="fork-tree">
                     <div class="fork-node fork-node--root">
-                        <strong>{{ root.title }}</strong>
+                        <strong><bdi>{{ root.title }}</bdi></strong>
                         <span class="fork-node-date" v-if="root.publishedAt">
                             {{ publicationDateText(root.publishedAt, preciseDateIds.has(root.id)) }}
                         </span>

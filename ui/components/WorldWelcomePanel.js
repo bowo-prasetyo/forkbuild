@@ -169,7 +169,7 @@ export default {
 
                 <p v-if="returning && lastVisitedLabel" class="world-welcome-panel-stats">{{ t('worldWelcomePanel.lastVisited', { when: lastVisitedLabel }) }}</p>
                 <p v-if="arrivalNote" class="world-welcome-panel-arrival-note">{{ arrivalNote }}</p>
-                <p v-if="context.currentPlace" class="world-welcome-panel-place">★ {{ context.currentPlace.title }}</p>
+                <p v-if="context.currentPlace" class="world-welcome-panel-place">★ <bdi>{{ context.currentPlace.title }}</bdi></p>
                 <p v-if="statsParts.length" class="world-welcome-panel-stats">{{ statsParts.join(' · ') }}</p>
 
                 <section v-if="context.activitySummary && context.activitySummary.length" class="world-welcome-panel-section">
@@ -204,7 +204,7 @@ export default {
                     <ul class="world-welcome-panel-list">
                         <li v-for="place in nearbyGeographicPlaces" :key="place.fingerprintKey" class="world-welcome-panel-item">
                             <div class="world-welcome-panel-item-info">
-                                <span class="world-welcome-panel-item-title">● {{ place.displayName }}</span>
+                                <span class="world-welcome-panel-item-title">● <bdi>{{ place.displayName }}</bdi></span>
                                 <span class="world-welcome-panel-item-reason">{{ t('units.metersSpaced', { distance: place.distance }) }}<span v-if="place.direction"> · {{ compassText(place.direction) }}</span></span>
                             </div>
                             <button class="action-btn" @click="$emit('go-to-place', place.fingerprintKey)">{{ t('worldWelcomePanel.goToPlace') }}</button>

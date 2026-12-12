@@ -61,7 +61,7 @@ export default {
                 <ul class="location-documents-list">
                     <li v-for="doc in occupants" :key="doc.publicationId" class="location-documents-item">
                         <div class="location-documents-item-info">
-                            <span class="location-documents-item-title">{{ doc.title }}</span>
+                            <span class="location-documents-item-title"><bdi>{{ doc.title }}</bdi></span>
                             <span v-if="doc.owner" class="location-documents-item-owner">{{ doc.owner }}</span>
                         </div>
                         <button

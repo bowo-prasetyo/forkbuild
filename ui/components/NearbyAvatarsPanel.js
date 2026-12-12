@@ -72,7 +72,7 @@ export default {
                     <div class="nearby-avatars-item-info">
                         <span class="nearby-avatars-item-name">
                             <span :class="['avatar-info-status-dot', statusDotClass(entry)]"></span>
-                            {{ entry.displayName }}
+                            <bdi>{{ entry.displayName }}</bdi>
                         </span>
                         <span class="nearby-avatars-item-distance">{{ t('units.worldUnits', { value: formatNumber(entry.distance, { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false }) }) }}</span>
                         <span class="nearby-avatars-item-detail">{{ animationLabel(entry.animation) }} · {{ lifecycleLabel(entry.lifecycleState) }} · {{ trustLabel(entry.trustStatus) }}</span>

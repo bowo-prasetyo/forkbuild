@@ -116,7 +116,7 @@ export default {
                     @click="$emit('toggle')"
                 >
                     <span class="document-info-toggle-mark" aria-hidden="true">{{ inlineGlyph('▸') }}</span>
-                    <span class="document-info-compact-title">{{ info.title }}</span>
+                    <span class="document-info-compact-title"><bdi>{{ info.title }}</bdi></span>
                 </button>
                 <span v-if="isDraft(info)" class="document-info-compact-draft" :title="displayText(info.statusLabel)">{{ t('documentInfo.draft') }}</span>
                 <button
@@ -153,7 +153,7 @@ export default {
             </h4>
             <h4 v-else>{{ t('documentInfo.title') }}</h4>
 
-            <p class="document-info-name">{{ info.title }}</p>
+            <p class="document-info-name"><bdi>{{ info.title }}</bdi></p>
             <div v-if="info.description" class="document-info-description">
                 <formatted-description :text="info.description" preview />
                 <button
@@ -191,7 +191,7 @@ export default {
             </div>
             <div class="info-row" v-if="info.author">
                 <span class="info-label">{{ t('documentInfo.author') }}</span>
-                <span class="info-value">{{ info.author }}</span>
+                <span class="info-value"><bdi>{{ info.author }}</bdi></span>
             </div>
             <div class="info-row" v-if="builtWith(info)">
                 <span class="info-label">{{ t('documentInfo.builtWith') }}</span>

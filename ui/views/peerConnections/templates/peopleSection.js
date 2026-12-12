@@ -33,7 +33,7 @@ export const peopleSectionTemplate = `<section class="peers-section" aria-labell
                                   :title="person.isOnline ? t('peerConnections.online') : t('peerConnections.offline')"></span>
                             <div class="peers-person-text">
                                 <div class="peers-person-name-row">
-                                    <span class="peers-row-title">{{ person.name }}</span>
+                                    <span class="peers-row-title"><bdi>{{ person.name }}</bdi></span>
                                     <span v-if="person.isFriend" class="peers-tag peers-tag--friend">{{ t('peerConnections.friend') }}</span>
                                     <span v-else-if="person.isKnown" class="peers-tag">{{ t('peerConnections.remembered') }}</span>
                                     <span v-if="person.isFollowing" class="peers-tag peers-tag--following">{{ t('peerConnections.following') }}</span>

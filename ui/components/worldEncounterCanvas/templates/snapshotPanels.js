@@ -27,9 +27,9 @@ export const snapshotPanelsTemplate = `<!--
                         <dt>{{ t('worldEncounterCanvas.contentHash') }}</dt>
                         <dd>{{ selectedSnapshotContentView.contentHash || t('worldEncounterCanvas.unknown') }}</dd>
                         <dt>{{ t('worldEncounterCanvas.title') }}</dt>
-                        <dd>{{ selectedSnapshotContentView.material.title }}</dd>
+                        <dd><bdi>{{ selectedSnapshotContentView.material.title }}</bdi></dd>
                         <dt>{{ t('worldEncounterCanvas.author') }}</dt>
-                        <dd>{{ selectedSnapshotContentView.material.author }}</dd>
+                        <dd><bdi>{{ selectedSnapshotContentView.material.author }}</bdi></dd>
                         <dt>{{ t('worldEncounterCanvas.published') }}</dt>
                         <dd>{{ selectedSnapshotContentView.material.publishedAt ? formatDate(selectedSnapshotContentView.material.publishedAt) : t('worldEncounterCanvas.unknown') }}</dd>
                         <template v-if="selectedSnapshotContentView.material.contentReference">
@@ -125,9 +125,9 @@ export const snapshotPanelsTemplate = `<!--
                                     <dt>{{ t('worldEncounterCanvas.publicationId2') }}</dt>
                                     <dd>{{ worldSnapshotContentComparisonView.aMaterial.publicationId }}</dd>
                                     <dt>{{ t('worldEncounterCanvas.title') }}</dt>
-                                    <dd>{{ worldSnapshotContentComparisonView.aMaterial.material.title }}</dd>
+                                    <dd><bdi>{{ worldSnapshotContentComparisonView.aMaterial.material.title }}</bdi></dd>
                                     <dt>{{ t('worldEncounterCanvas.author') }}</dt>
-                                    <dd>{{ worldSnapshotContentComparisonView.aMaterial.material.author }}</dd>
+                                    <dd><bdi>{{ worldSnapshotContentComparisonView.aMaterial.material.author }}</bdi></dd>
                                     <dt>{{ t('worldEncounterCanvas.position') }}</dt>
                                     <dd>{{ worldSnapshotContentComparisonView.aMaterial.position.x }}, {{ worldSnapshotContentComparisonView.aMaterial.position.y }}, {{ worldSnapshotContentComparisonView.aMaterial.position.z }}</dd>
                                 </dl>
@@ -138,9 +138,9 @@ export const snapshotPanelsTemplate = `<!--
                                     <dt>{{ t('worldEncounterCanvas.publicationId2') }}</dt>
                                     <dd>{{ worldSnapshotContentComparisonView.bMaterial.publicationId }}</dd>
                                     <dt>{{ t('worldEncounterCanvas.title') }}</dt>
-                                    <dd>{{ worldSnapshotContentComparisonView.bMaterial.material.title }}</dd>
+                                    <dd><bdi>{{ worldSnapshotContentComparisonView.bMaterial.material.title }}</bdi></dd>
                                     <dt>{{ t('worldEncounterCanvas.author') }}</dt>
-                                    <dd>{{ worldSnapshotContentComparisonView.bMaterial.material.author }}</dd>
+                                    <dd><bdi>{{ worldSnapshotContentComparisonView.bMaterial.material.author }}</bdi></dd>
                                     <dt>{{ t('worldEncounterCanvas.position') }}</dt>
                                     <dd>{{ worldSnapshotContentComparisonView.bMaterial.position.x }}, {{ worldSnapshotContentComparisonView.bMaterial.position.y }}, {{ worldSnapshotContentComparisonView.bMaterial.position.z }}</dd>
                                 </dl>

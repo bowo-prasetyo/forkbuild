@@ -83,7 +83,7 @@ export default {
                         >
                             <BuildLibraryPreview kind="structure" :item="build.structure" :preview-service="previewService" />
                             <span class="new-document-option-text">
-                                <span class="new-document-option-name">{{ build.name }}</span>
+                                <span class="new-document-option-name"><bdi>{{ build.name }}</bdi></span>
                                 <span class="new-document-option-description">{{ build.description }}</span>
                             </span>
                         </button>

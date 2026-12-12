@@ -97,7 +97,7 @@ export default {
                                 <PublicationPreview :publication="pub" size="list" />
                             </td>
                             <td class="publication-table-title-col">
-                                <span class="publication-table-title">{{ pub.title }}</span>
+                                <span class="publication-table-title"><bdi>{{ pub.title }}</bdi></span>
                                 <span v-if="remixSources[pub.documentId]" class="publication-fork-of">
                                     {{ remixedFromText(remixSources[pub.documentId]) }}
                                 </span>
@@ -108,7 +108,7 @@ export default {
                             </td>
                             <td>
                                 <template v-if="pub.author">
-                                    <a @click.prevent="$emit('view-author', pub.author)" class="publication-author-link">{{ pub.author }}</a>
+                                    <a @click.prevent="$emit('view-author', pub.author)" class="publication-author-link"><bdi>{{ pub.author }}</bdi></a>
                                 </template>
                                 <template v-else>{{ t('publicationList.anonymous') }}</template>
                             </td>

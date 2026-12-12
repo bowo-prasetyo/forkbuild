@@ -4,7 +4,7 @@ import { AvatarContinuousMovementIntent } from '../../core/avatar/AvatarContinuo
 import { AvatarContinuousMovementMode } from '../../core/avatar/AvatarContinuousMovementMode.js';
 import { clampTouchJoystickOffset } from '../../core/avatar/TouchJoystickKeys.js';
 import { describeAnimalDecorationAction, describeVehicleStoreAction } from './avatarInteractionLabels.js';
-import { inlineGlyph, t } from '../i18n/i18n.js';
+import { t } from '../i18n/i18n.js';
 import { AvatarSwimMode } from '../../core/avatar/AvatarSwimming.js';
 
 // World View's on-screen controls for touch screens: a joystick for W/A/S/D
@@ -17,6 +17,11 @@ import { AvatarSwimMode } from '../../core/avatar/AvatarSwimming.js';
 // because the session's 'G' silently ignores a refusal (not signed in, no edit
 // access), and a button that does nothing when tapped leaves a player stuck.
 // The host runs the action itself and shows why it failed.
+//
+// It is laid out left to right in every language, the joystick on the left
+// and the buttons on the right (css/main/touch-and-compact.css, .touch-pad),
+// so its glyphs (‹ › for the stored vehicles, ↶ ↷ for steering) stay as they
+// are on a right-to-left page too.
 export default {
     name: 'TouchMovementPad',
     props: {
@@ -120,7 +125,6 @@ export default {
 
         return {
             t,
-            inlineGlyph,
             thumb, mounted, mountVisible, store, animalVisible, decoration, swimming,
             cruise, tapCruise,
             onStickDown, onStickMove, onStickUp, holdButton, releaseButton, tapButton
@@ -156,7 +160,7 @@ export default {
                         class="touch-pad-btn touch-pad-btn--small"
                         :aria-label="t('touchMovementPad.olderStoredVehicle')"
                         @click="tapButton('[')"
-                    >{{ inlineGlyph('‹') }}</button>
+                    >‹</button>
                     <button
                         type="button"
                         class="touch-pad-btn"
@@ -168,7 +172,7 @@ export default {
                         class="touch-pad-btn touch-pad-btn--small"
                         :aria-label="t('touchMovementPad.newerStoredVehicle')"
                         @click="tapButton(']')"
-                    >{{ inlineGlyph('›') }}</button>
+                    >›</button>
                 </div>
                 <button
                     v-if="animalVisible"
@@ -189,8 +193,6 @@ export default {
                     @click="$emit('decorate')"
                 >{{ decoration.action === 'decorate' ? t('touchMovementPad.decorate') : t('touchMovementPad.undoDecoration') }}</button>
                 <template v-if="mounted">
-                    <!-- Steering turns the vehicle's way in the world, so its
-                         glyphs stay as they are on a mirrored page. -->
                     <button
                         type="button"
                         class="touch-pad-btn"
