@@ -1,18 +1,21 @@
 import { computed, inject, ref } from 'vue';
 import { availableLocales, currentLocale, t } from '../i18n/i18n.js';
 import { findLocale, negotiateLocale } from '../i18n/locales.js';
+import { reloadApp } from '../i18n/languagePage.js';
 import { sortOptionsByLabel } from '../../utils/sortOptionsByLabel.js';
 
 // Chooses the language ForkBuild shows on this device. Saving reloads the
 // page rather than switching in place (see ui/i18n/i18n.js). Each language is
 // listed by its own name, so it can be found whatever is showing now.
+// "Match this browser" names the browser's language, not a language page's.
 const AUTOMATIC = '';
 
 export default {
     name: 'LanguageSettingsView',
     setup() {
         const languageSettingsStore = inject('languageSettingsStore', null);
-        const reload = inject('reloadPage', () => window.location.reload());
+        // On a language page, saving goes on to the site's root (ui/i18n/languagePage.js).
+        const reload = inject('reloadPage', () => reloadApp());
 
         const saved = languageSettingsStore ? languageSettingsStore.get().locale : null;
         const selected = ref(findLocale(saved) ? findLocale(saved).code : AUTOMATIC);

@@ -55,6 +55,14 @@ in.
   languages when nothing is chosen (see `negotiateLocale()` in
   `ui/i18n/locales.js`). It is kept on the device only. Changing it reloads
   the page.
+- The published site also has a page for each language, `de/`, `ja/` and
+  so on, for search engines (docs/Deployment.md, "Search engines and
+  languages"). Opened with nothing saved, it shows its own language before
+  the browser's. Its title, description and link previews are the Home
+  page's `homeView.heroTitle`, `homeView.heroLead` and
+  `homeView.noAccountNeeded`, so those three are what a search result shows
+  in your language: keep the title short (it follows "ForkBuild: ") and
+  the lead to a sentence or two.
 
 ## Messages
 
@@ -607,7 +615,11 @@ synthetic voice is cleaner than a person, so its numbers are a floor.
    `WHISPER_LANGUAGES` in `core/voice/Transcript.js`, its phrases to
    `scripts/voiceCommandPhrases.mjs` and its voices to
    `scripts/synthesize-voice-corpus.mjs` (see "Voice building" above).
-6. Choose the language on the **Language** page and look around the app.
+6. Add the language's `og:locale` (`language_TERRITORY`, like `ja_JP`) to
+   `OPEN_GRAPH_LOCALES` in `scripts/languagePages.mjs`. The build then gives
+   it its own page, `<code>/`, linked from every other language's page and
+   listed in the sitemap (`tests/LanguagePages.test.js` checks).
+7. Choose the language on the **Language** page and look around the app.
 
 Right-to-left languages also need the stylesheet moved to logical
 properties (`margin-inline-start` rather than `margin-left`), which isn't

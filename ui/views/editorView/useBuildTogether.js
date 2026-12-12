@@ -5,6 +5,7 @@ import { buildTogetherLink } from '../../../core/social/WalkTogetherCode.js';
 import { resolveSigningIdentityId } from '../../../identity/resolveSigningIdentityId.js';
 import { EditorEvent } from '../../../core/events/EditorEvent.js';
 import { displayText, t } from '../../i18n/i18n.js';
+import { appAddress } from '../../i18n/languagePage.js';
 
 // The Editor's "Build with me" (docs/reviews/CreativeDirection-2026-10-11.md,
 // finding 3). The host makes a link (application/walkTogether/WalkTogether.js,
@@ -36,7 +37,7 @@ export function useBuildTogether({ session, editorSession, editorContext, docume
     const walkTogether = inject('walkTogether', null);
     const identityUseCase = inject('identityUseCase', null);
     const funnel = inject('funnelEventCounter', null);
-    const appUrl = inject('appUrl', () => window.location.href);
+    const appUrl = inject('appUrl', () => appAddress());
 
     const buildAvailable = Boolean(walkTogether && walkTogether.available && session);
     const showBuildDialog = ref(false);

@@ -28,7 +28,8 @@ set to **GitHub Actions**. The workflow builds with `npm run build`
 ("Deploy to GitHub Pages", Run workflow).
 
 `dist/` is the app bundled by esbuild into `bundle/`, an `index.html` and
-`embed.html` that load it, and the few files of the repository a browser
+`embed.html` that load it, a page for each language with a sitemap (see
+"Search engines and languages"), and the few files of the repository a browser
 asks for: the manifest, the favicon, `assets/`, the licences (the
 vendored libraries' too, since their code is in the bundle), and the user
 guide's text, `docs/user/**/*.md` without its pictures, which Help reads
@@ -170,6 +171,57 @@ that sends `frame-ancestors` must leave `embed.html` out (see
 README) lets sites that embed links themselves turn a `/b/` link into the
 same `<iframe>`; it is part of the same worker deployment.
 
+## Search engines and languages
+
+The app is one page whose language is chosen in the browser, and its routes
+are after a `#`, which search engines ignore: on its own, the site would be
+one English page to them. So the build gives every shipped translation a
+page of its own (`scripts/languagePages.mjs`):
+
+- **`de/`, `es/`, `ja/`, `pt-BR/` …**, one folder for each language but
+  English, which is the root, `index.html` itself. Each is the app's page
+  with `<html lang>`, the title, the description and the link previews in
+  its language, taken from the Home page's own messages
+  (`homeView.heroTitle`, `homeView.heroLead`, `homeView.noAccountNeeded`).
+  A `<base href="../">` makes every address in it the root's, so the bundle,
+  the manifest, the user guide and the service worker are the same files;
+  the Content Security Policy allows it with `base-uri 'self'` on these
+  pages only (the root keeps `'none'`).
+- **On every page, the root's too:** a `canonical` link to itself, an
+  `alternate` link with `hreflang` to each language's page and to the root
+  as `x-default`, and `og:locale` with the others as `og:locale:alternate`.
+  Every page lists the same set, which is what search engines check.
+- **The page's text in its HTML.** `index.html`'s "intro" block, the Home
+  page's heading and lead, shows until the app has loaded and is what a
+  search engine that doesn't run JavaScript reads; the build writes it in
+  each page's language, with a link to every language's page. The app
+  replaces it once it starts.
+- **`sitemap.xml`**, every page with its alternates, and **`robots.txt`**
+  naming it.
+
+The addresses are absolute, made from `og:url` (see "Link previews and
+installing"): a copy hosted elsewhere changes that line and gets its own.
+
+In the app, a language page's language is used when nothing is saved on the
+device, before the browser's languages: someone arriving from a search in
+Japanese, and a search engine, sees Japanese (`ui/i18n/languagePage.js`).
+A language saved on the **Language** page still wins, and saving one on a
+language page goes on to the root. Links the app makes for other people
+(Walk together, Build with me, pairing a device) point at the root, so whoever
+opens one sees their own language. The service worker keeps each language
+page as itself, never in place of the app's page. Adding a language to
+`LOCALES` (docs/Translating.md, "Adding a language") gives it its page, its
+alternates and its place in the sitemap with no other change;
+`tests/LanguagePages.test.js` checks the pages, and `npm run test:bundle`
+opens each one.
+
+**Telling search engines.** `robots.txt` counts only at the root of a host,
+so on a project site like `bowo-prasetyo.github.io/forkbuild/` it is ignored:
+submit `https://bowo-prasetyo.github.io/forkbuild/sitemap.xml` in Google
+Search Console and Bing Webmaster Tools instead (Naver Search Advisor for
+Korean), after verifying the site there. A copy served at a host's root (a
+custom domain) gets its `robots.txt` read as well.
+
 ## Everything is served from your own origin
 
 The page loads no scripts, styles or fonts from anywhere else. The
@@ -229,7 +281,7 @@ the browser; the published site's (see "GitHub Pages") drops
 | `connect-src` | `'self' https: wss: http://127.0.0.1:* http://localhost:*` | Relays, gateways and APIs are user-configurable, so any HTTPS/WSS endpoint is allowed; plain HTTP only to a local IPFS node. |
 | `worker-src` | `'self'` | The built site's service worker, `sw.js` (see "Installing and working offline"), and voice building's speech worker (`application/voice/speechWorker.js`, bundled to `bundle/voice/`). `embed.html` has `'none'`, and `connect-src 'self'` (see "Embeds"). |
 | `object-src`, `frame-src` | `'none'` | Not used. |
-| `base-uri`, `form-action` | `'none'` | Every form is handled in script. |
+| `base-uri`, `form-action` | `'none'` | Every form is handled in script. A built language page (`de/`, `ja/` …) has `base-uri 'self'`, for its `<base href="../">` (see "Search engines and languages"). |
 
 **`'unsafe-eval'` is only for the unbundled repository.** Served as it is,
 the app has Vue compile the components' string templates in the browser,

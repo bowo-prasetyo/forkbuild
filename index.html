@@ -58,6 +58,7 @@
     <link rel="modulepreload" href="ui/i18n/i18n.js">
     <link rel="modulepreload" href="ui/look.js">
     <link rel="modulepreload" href="ui/i18n/locales.js">
+    <link rel="modulepreload" href="ui/i18n/languagePage.js">
     <link rel="modulepreload" href="ui/importWithRetry.js">
     <link rel="modulepreload" href="ui/counterHit.js">
     <link rel="modulepreload" href="ui/pwa/installPrompt.js">
@@ -296,7 +297,18 @@
     <!-- modulepreload:end -->
 </head>
 <body>
-    <div id="app"></div>
+    <div id="app">
+        <!-- intro:start The page's text until the app has loaded, and for search engines that don't run it.
+             The build writes it in each language page's language; tests/LanguagePages.test.js keeps it
+             the same as English's messages (scripts/languagePages.mjs). -->
+        <div class="boot-intro">
+            <p class="boot-intro-name">ForkBuild</p>
+            <h1 class="boot-intro-title">Build in 3D, right in your browser</h1>
+            <p class="boot-intro-lead">Snap bricks into houses, bridges and whole villages. Remix what others have made, then walk through it with friends.</p>
+            <p class="boot-intro-note">No account and no download. What you build stays on this device until you choose to share it.</p>
+        </div>
+        <!-- intro:end -->
+    </div>
 
     <script type="module" src="ui/boot.js"></script>
 </body>
