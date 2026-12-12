@@ -93,7 +93,7 @@ export default Object.freeze({
 
     // The daily visitor count on the Your Data page (ui/components/VisitorCountSetting.js).
     'visitorCount.title': '每日访客计数',
-    'visitorCount.intro': 'ForkBuild 每天会告诉 GoatCounter 一次“又有一个浏览器打开了它”，好让开发者大致了解有多少人在使用。它也以同样方式计数：复制或分享分享链接时、打开分享链接时，以及把从分享链接打开的作品复制到编辑器时。你第一次发布作品时，它会统计作品大约有多少块积木（五个区间之一）、这是否是你的第二个作品，以及它是否是对别人作品的改编。每次请求都是固定路径，不包含任何页面、作品或人的名称，不设置 Cookie，GoatCounter 只保存总数。',
+    'visitorCount.intro': 'ForkBuild 每天会向 GoatCounter 发送一次“有浏览器打开了 ForkBuild”的计数，帮助开发者了解大致的使用情况。以下操作也会按同样方式计数：复制或分享作品链接、打开分享链接，以及把通过分享链接打开的作品复制到编辑器。你首次发布作品时，系统还会记录积木数量所属的五个区间、这是否是你的第二个作品，以及作品是否改编自他人作品。每次请求都使用固定路径，不包含页面、作品或个人名称，也不会设置 Cookie。GoatCounter 只保存汇总数量。',
     'visitorCount.label': '统计此浏览器',
     'visitorCount.browserAsksNotToTrack': '此浏览器要求网站不要跟踪它（全球隐私控制或“请勿跟踪”），因此永远不会被统计。',
     'visitorCount.details': '任何人都可以在{dashboard}上查看总数。发送什么、何时发送，请见{privacy}。',
@@ -1624,7 +1624,7 @@ export default Object.freeze({
     'structureInfo.exportAttribution': '导出署名',
     'structureInfo.publishAttribution': '发布到网络',
     'structureInfo.distribute': '分发',
-    'structureInfo.distributeOffer': '已在此设备上发布，并与已连接的对等节点共享。把它分发到去中心化网络，没有与你连接的人也能找到它。',
+    'structureInfo.distributeOffer': '此作品已在本设备发布，并与已连接的对等节点共享。你也可以将它分发到去中心化网络，让未与你连接的人也能找到它。',
     'structureInfo.notNow': '暂不',
     'structureInfo.legacyAttribution': { other: '{count} 条旧的作者声明使用了其他设计也可能匹配的旧指纹，因此不计入。' },
     'structureInfo.legacyMine': '其中一条是你的：如果这是你的设计，请重新签名。',
@@ -1834,7 +1834,7 @@ export default Object.freeze({
     'geographicPlaceDirectoryPanel.geographicPlaces': '地理位置',
     'geographicPlaceDirectoryPanel.searchPlaces': '搜索地点…',
     'geographicPlaceDirectoryPanel.searchGeographicPlaces': '搜索地理位置',
-    'geographicPlaceDirectoryPanel.candidateGeographicIdentitiesAcrossEvery': '在你当前加载的所有世界中，可能属于同一地理位置的候选——几何形状相似到足以描述同一片土地的区域。这只是一份建议目录，从不断言任意两个区域真的是同一个地方。',
+    'geographicPlaceDirectoryPanel.candidateGeographicIdentitiesAcrossEvery': '这里列出你当前加载的各个世界中，可能对应同一地理位置的区域。它们的形状足够相似，可能描述的是同一片土地。这只是供参考的候选列表，并不表示其中任何两个区域一定是同一个地方。',
     'geographicPlaceDirectoryPanel.nearbyPlaces': '附近的地点',
     'geographicPlaceDirectoryPanel.go': '前往',
     'geographicPlaceDirectoryPanel.open': '打开',
@@ -1856,7 +1856,7 @@ export default Object.freeze({
 
     // World View: historyTimelinePanel.
     'historyTimelinePanel.history': '历史',
-    'historyTimelinePanel.readOnlyUntilYouChoose': '在你选择下方的“预览”或“恢复”之前都是只读的——选择某个条目本身不会改变作品。“预览”会在不影响当前状态的情况下重建过去的状态；“恢复”会把当前作品变基到那个状态，并标记为有未保存的更改。',
+    'historyTimelinePanel.readOnlyUntilYouChoose': '在你点击下方的“预览”或“恢复”之前，这里始终是只读的。仅选择历史条目不会改变作品。“预览”会重建过去的状态，但不会影响当前作品。“恢复”则会让当前作品回到该状态，并将其标记为有未保存的更改。',
     'historyTimelinePanel.noHistoryYetMakeAn': '还没有历史——编辑一下这个作品，历史就会显示在这里。',
     'historyTimelinePanel.undone': '· 已撤销',
     'historyTimelinePanel.previewing': '· 预览中',
@@ -2927,11 +2927,11 @@ export default Object.freeze({
 
     // Publications: publications.
     'publications.publications': '签名记录',
-    'publications.whatThisIs': '你作品的签名记录，可以在设备和网络之间流转：你通过“与对等节点共享”分享的作品、你设计的结构，以及你命名的地方。你的作品本身在{yourPage}和{explore}中。',
-    'publications.whatThisIsNoName': '作品的签名记录，可以在设备和网络之间流转：通过“与对等节点共享”分享的作品、某人设计的结构，以及某人命名的地方。作品本身在{explore}中。',
+    'publications.whatThisIs': '这里保存的是你作品的签名记录，可在不同设备和网络间传递，包括通过“与对等节点共享”分享的作品、你设计的结构，以及你命名的地点。作品本身仍可在{yourPage}和{explore}中找到。',
+    'publications.whatThisIsNoName': '这里保存的是作品的签名记录，可在不同设备和网络间传递，包括通过“与对等节点共享”分享的作品、他人设计的结构，以及他人命名的地点。作品本身可在{explore}中找到。',
     'publications.yourPage': '你的页面',
-    'publications.intro': '此设备见过的每一条签名记录——它自己的，或已连接的{peer}公告的。每次打开页面时都会重新检查每条记录的状态：被列出并不代表内容就在此设备上。钱包和存档工具在页面底部的{tools}中。',
-    'publications.introToolsHidden': '此设备见过的每一条签名记录——它自己的，或已连接的{peer}公告的。每次打开页面时都会重新检查每条记录的状态：被列出并不代表内容就在此设备上。实验性的钱包和存档工具已隐藏；在{settings}中打开“显示实验性工具”即可列出。',
+    'publications.intro': '这里列出此设备见过的所有签名记录：本设备发布的记录，以及已连接{peer}公告的记录。每次打开页面时，ForkBuild 都会重新检查记录状态。记录出现在列表中，并不表示其内容已保存在此设备上。钱包与存档工具位于页面底部的{tools}中。',
+    'publications.introToolsHidden': '这里列出此设备见过的所有签名记录：本设备发布的记录，以及已连接{peer}公告的记录。每次打开页面时，ForkBuild 都会重新检查记录状态。记录出现在列表中，并不表示其内容已保存在此设备上。实验性的钱包与存档工具目前已隐藏；在{settings}中打开“显示实验性工具”即可查看。',
     'publications.peer': '对等节点',
     'publications.walletArchiveTools': '钱包与存档工具',
     'publications.walletsSwitchedOn': '在{settings}中打开后，Bitcoin 和 Base 钱包会列在这里。',
