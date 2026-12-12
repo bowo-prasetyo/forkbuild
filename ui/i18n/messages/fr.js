@@ -3321,6 +3321,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Remixez tout. Vos créations vous appartiennent.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'Un petit village de maisons en briques construit dans ForkBuild, à côté de son logo et des mots : {title}',
     'homeView.heroTitle': 'Construisez en 3D, directement dans votre navigateur',
     'homeView.heroLead': 'Assemblez des briques pour faire des maisons, des ponts et des villages entiers. Remixez ce que d’autres ont créé, puis parcourez-le avec vos amis.',
     'homeView.tryStarter': 'Essayez maintenant : commencez par une maison',

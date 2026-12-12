@@ -3321,6 +3321,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': '改编一切。作品归你。',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': '用 ForkBuild 积木搭成的小村庄，旁边是它的标志和文字：{title}',
     'homeView.heroTitle': '在浏览器里搭建 3D 世界',
     'homeView.heroLead': '把积木拼成房屋、桥梁乃至整座村庄。改编别人的作品，然后和朋友一起走进去逛逛。',
     'homeView.tryStarter': '马上试试：从一座房子开始',

@@ -3322,6 +3322,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Remixe qualquer coisa. Seu trabalho é seu.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'Uma pequena vila de casas de blocos feita no ForkBuild, ao lado do logotipo e das palavras: {title}',
     'homeView.heroTitle': 'Construa em 3D, direto no navegador',
     'homeView.heroLead': 'Encaixe blocos para fazer casas, pontes e vilas inteiras. Remixe o que outras pessoas criaram e depois passeie por tudo com seus amigos.',
     'homeView.tryStarter': 'Experimente agora: comece com uma casa',

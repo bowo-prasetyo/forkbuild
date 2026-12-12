@@ -3321,6 +3321,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Alles remixen. Ihre Werke gehören Ihnen.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'Ein kleines Dorf aus Häusern, in ForkBuild aus Steinen gebaut, neben dem Logo und den Worten: {title}',
     'homeView.heroTitle': 'Bauen in 3D, direkt im Browser',
     'homeView.heroLead': 'Setzen Sie Steine zu Häusern, Brücken und ganzen Dörfern zusammen. Remixen Sie, was andere gebaut haben, und erkunden Sie es dann mit Freunden.',
     'homeView.tryStarter': 'Jetzt ausprobieren: mit einem Haus beginnen',

@@ -1,0 +1,38 @@
+{
+    "en": {
+        "file": "assets/social/forkbuild-card.png",
+        "text": "a43c61e3e9700fe3"
+    },
+    "de": {
+        "file": "assets/social/forkbuild-card-de.png",
+        "text": "f2a4227664f99dbe"
+    },
+    "es": {
+        "file": "assets/social/forkbuild-card-es.png",
+        "text": "22bc74dc43f62cfc"
+    },
+    "fr": {
+        "file": "assets/social/forkbuild-card-fr.png",
+        "text": "3fd6ad12167d784a"
+    },
+    "id": {
+        "file": "assets/social/forkbuild-card-id.png",
+        "text": "e58883b4bb03097f"
+    },
+    "ja": {
+        "file": "assets/social/forkbuild-card-ja.png",
+        "text": "b6062f404caa60a3"
+    },
+    "ko": {
+        "file": "assets/social/forkbuild-card-ko.png",
+        "text": "7afc5d84d892697b"
+    },
+    "pt-BR": {
+        "file": "assets/social/forkbuild-card-pt-BR.png",
+        "text": "80386c8996e47f95"
+    },
+    "zh": {
+        "file": "assets/social/forkbuild-card-zh.png",
+        "text": "9ffb6247f262d316"
+    }
+}

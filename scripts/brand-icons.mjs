@@ -1,21 +1,27 @@
-// Draws the app's PNG icons (assets/icons/) and the link-preview card
-// (assets/social/forkbuild-card.png) from the logo, in a real browser, with
-// no network. The logo is assets/icons/logo-mark.svg, a little house and a
-// remix of it behind; favicon.svg is its small version, one brick, and is
-// drawn by hand rather than here. The card's picture is Home's own turning
-// village, taken from this checkout.
+// Draws the app's PNG icons (assets/icons/) and the link-preview cards
+// (assets/social/, one for each language: scripts/socialCards.mjs) from the
+// logo, in a real browser, with no network. The logo is
+// assets/icons/logo-mark.svg, a little house and a remix of it behind;
+// favicon.svg is its small version, one brick, and is drawn by hand rather
+// than here. A card's picture is Home's own turning village, taken from this
+// checkout, and its words are Home's, in the card's language.
 //
 //   node scripts/brand-icons.mjs
 //
 // Needs Chromium as the tests do (`npx playwright-core install chromium`, or
-// set CHROMIUM_PATH). Run it again after changing the logo or Home's
-// showcase, and commit the pictures it writes.
+// set CHROMIUM_PATH), and fonts for every language's letters (Japanese,
+// Korean and Chinese among them). Run it again after changing the logo,
+// Home's showcase, or a language's Home heading, lead or tagline
+// (tests/SocialCards.test.js says when), and commit the pictures it writes
+// and assets/social/cards.json.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { searchLocales } from './languagePages.mjs';
+import { CARDS_MANIFEST, CARD_HEIGHT, CARD_WIDTH, cardText, cardTextHash, socialCardFile } from './socialCards.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MIME_TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -59,29 +65,47 @@ function iconPage({ width }) {
         <img src="${mark}" style="width:${width * 100}vw"></body></html>`;
 }
 
-// The same words as Home's top and the page's description, beside its village.
-function cardPage(showcase) {
-    return `<!doctype html><html><head><style>
-        body { margin: 0; width: 1200px; height: 630px; display: flex; align-items: center; gap: 56px;
+const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Home's words in `code`'s language, beside its village: its heading, its
+// lead and its tagline. The words shrink, a step at a time, until they fit
+// (fitWords()), so a longer translation still shows whole.
+function cardPage(showcase, code, text) {
+    return `<!doctype html><html lang="${code}"><head><style>
+        body { margin: 0; width: ${CARD_WIDTH}px; height: ${CARD_HEIGHT}px; display: flex; align-items: center; gap: 56px;
                padding: 0 64px; box-sizing: border-box; background: ${PAPER}; color: ${INK};
                font-family: Inter, system-ui, sans-serif; }
-        .words { flex: 1; }
+        .words { flex: 1; max-height: 540px; overflow: hidden; }
         .brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 700; letter-spacing: 0.01em; }
         .brand img { height: 52px; }
-        h1 { margin: 34px 0 18px; font-size: 54px; line-height: 1.08; letter-spacing: -0.01em; }
-        p { margin: 0; font-size: 23px; line-height: 1.4; color: #5f5040; }
+        h1 { margin: 34px 0 18px; font-size: 54px; line-height: 1.12; letter-spacing: -0.01em; word-break: auto-phrase; text-wrap: balance; }
+        p { margin: 0; font-size: 23px; line-height: 1.45; color: #5f5040; word-break: auto-phrase; }
         .line { margin-top: 26px; font-size: 22px; font-weight: 700; color: ${ACCENT_INK}; }
         .village { width: 540px; height: 405px; border-radius: 16px; object-fit: cover;
                    box-shadow: 0 12px 40px rgba(74, 52, 24, 0.2); }
     </style></head><body>
         <div class="words">
             <div class="brand"><img src="${mark}" alt="">ForkBuild</div>
-            <h1>Build in 3D, right in your browser</h1>
-            <p>Snap bricks into houses and villages, remix other people's builds, and walk through them with friends. No account needed.</p>
-            <div class="line">Remix anything. Own your work.</div>
+            <h1>${escapeHtml(text.title)}</h1>
+            <p>${escapeHtml(text.lead)}</p>
+            <div class="line">${escapeHtml(text.line)}</div>
         </div>
         <img class="village" src="${showcase}" alt="">
     </body></html>`;
+}
+
+// Shrinks the heading and the lead together until the words fit the card.
+function fitWords() {
+    const words = document.querySelector('.words');
+    const heading = words.querySelector('h1');
+    const lead = words.querySelector('p');
+    let scale = 1;
+    while (words.scrollHeight > words.clientHeight && scale > 0.6) {
+        scale -= 0.04;
+        heading.style.fontSize = `${54 * scale}px`;
+        lead.style.fontSize = `${23 * Math.max(scale, 0.8)}px`;
+    }
+    return { scale, fits: words.scrollHeight <= words.clientHeight };
 }
 
 const server = await serve(root);
@@ -103,14 +127,27 @@ try {
     await home.goto(base + '#/');
     await home.waitForSelector('.home-showcase canvas', { timeout: 60_000 });
     await home.waitForTimeout(2500);
+    // The village alone: Home's "Start building" chip over it is in one
+    // language, and the card is drawn in all of them.
+    await home.evaluate(() => { for (const chip of document.querySelectorAll('.home-showcase-start')) chip.style.display = 'none'; });
     const showcase = dataUrl('image/png', await home.locator('.home-showcase').screenshot());
     await context.close();
 
-    const card = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-    await card.setContent(cardPage(showcase));
-    await card.evaluate(() => document.fonts.ready);
-    await card.screenshot({ path: join(root, 'assets/social/forkbuild-card.png') });
-    console.log('✓ assets/social/forkbuild-card.png');
+    const manifest = {};
+    const card = await browser.newPage({ viewport: { width: CARD_WIDTH, height: CARD_HEIGHT } });
+    for (const locale of searchLocales()) {
+        const messages = await locale.loadMessages();
+        await card.setContent(cardPage(showcase, locale.code, cardText(messages)));
+        await card.evaluate(() => document.fonts.ready);
+        const fit = await card.evaluate(fitWords);
+        if (!fit.fits) throw new Error(`${locale.code}: the card's words don't fit, even at ${Math.round(fit.scale * 100)}%; shorten them`);
+        const file = socialCardFile(locale.code);
+        await card.screenshot({ path: join(root, file) });
+        manifest[locale.code] = { file, text: cardTextHash(messages) };
+        console.log(`✓ ${file}${fit.scale < 1 ? ` (words at ${Math.round(fit.scale * 100)}%)` : ''}`);
+    }
+    writeFileSync(join(root, CARDS_MANIFEST), `${JSON.stringify(manifest, null, 4)}\n`);
+    console.log(`✓ ${CARDS_MANIFEST}`);
 } finally {
     await browser.close();
     server.close();

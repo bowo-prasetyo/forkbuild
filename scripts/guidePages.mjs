@@ -35,6 +35,7 @@ import { LOCALES, SOURCE_LOCALE } from '../ui/i18n/locales.js';
 import { GUIDE_META, REPOSITORY_URL, guidePagePath } from '../ui/i18n/userGuide.js';
 import { guideChapterFiles, guideSections, headingSlug } from '../core/help/GuideSearch.js';
 import { openGraphLocale, pagePath, searchLocales } from './languagePages.mjs';
+import { CARD_HEIGHT, CARD_WIDTH, cardAlt, socialCardFile } from './socialCards.mjs';
 
 export { GUIDE_META };
 
@@ -203,7 +204,10 @@ function renderGuidePage(page, { siteUrl, stylesheet, messages, locale, contents
         `    <meta property="og:title" content="${escapeHtml(title)}">`,
         `    <meta property="og:description" content="${escapeHtml(description)}">`,
         `    <meta property="og:url" content="${escapeHtml(url)}">`,
-        `    <meta property="og:image" content="${escapeHtml(siteUrl)}assets/social/forkbuild-card.png">`,
+        `    <meta property="og:image" content="${escapeHtml(siteUrl + socialCardFile(page.code))}">`,
+        `    <meta property="og:image:width" content="${CARD_WIDTH}">`,
+        `    <meta property="og:image:height" content="${CARD_HEIGHT}">`,
+        `    <meta property="og:image:alt" content="${escapeHtml(cardAlt(messages))}">`,
         '    <meta name="twitter:card" content="summary_large_image">',
         `    <link rel="stylesheet" href="${escapeHtml(to(stylesheet))}">`,
         `    <link rel="icon" type="image/svg+xml" href="${escapeHtml(to('favicon.svg'))}">`,

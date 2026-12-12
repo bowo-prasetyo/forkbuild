@@ -3318,6 +3318,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Remix apa saja. Karya Anda milik Anda.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'Desa kecil berisi rumah dari balok yang dibuat di ForkBuild, di samping logonya dan tulisan: {title}',
     'homeView.heroTitle': 'Membangun dalam 3D, langsung di browser',
     'homeView.heroLead': 'Susun balok menjadi rumah, jembatan, hingga desa utuh. Remix karya orang lain, lalu jelajahi bersama teman Anda.',
     'homeView.tryStarter': 'Coba sekarang: mulai dengan sebuah rumah',

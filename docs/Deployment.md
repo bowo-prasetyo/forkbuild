@@ -97,7 +97,11 @@ page shows a message with a Reload button rather than a blank page.
 `description`, Open Graph tags (`og:title`, `og:description`, `og:image` and
 the rest) and a `twitter:card`. A pasted link to the site shows the picture
 in `assets/social/forkbuild-card.png` (1200 × 630, drawn from the Home
-page's own 3D showcase) with that title and description. Link previews need
+page's own 3D showcase) with that title and description. Each language has
+a card of its own, `forkbuild-card-<code>.png`, with the Home page's
+heading, lead and tagline in that language, and each language's page and
+user guide pages show theirs, described (`og:image:alt`) in that language
+(`scripts/socialCards.mjs`; see "Search engines and languages"). Link previews need
 absolute addresses, so `og:url` and `og:image` name the official site,
 `https://bowo-prasetyo.github.io/forkbuild/`; a copy hosted elsewhere can
 change those two lines to its own address. The app itself never fetches
@@ -108,7 +112,13 @@ and its icons (`assets/icons/logo.svg`, and PNGs in `assets/icons/` for
 browsers that want them, including a maskable one), so browsers that install
 web apps can install ForkBuild from the address bar. The page's own tab icon
 is `favicon.svg`, the logo's small version. `node scripts/brand-icons.mjs`
-draws the PNGs and the link-preview card from the logo. The manifest's
+draws the PNGs and the link-preview cards from the logo, one card for each
+language, and records the words each was drawn with in
+`assets/social/cards.json`: `tests/SocialCards.test.js` fails when a
+language's heading, lead or tagline changes until the cards are drawn again
+(it needs fonts for every language's letters, Japanese, Korean and Chinese
+among them). It also redraws the icons; commit those only if you meant to
+change them. The manifest's
 addresses are relative, so it works unchanged wherever the folder is
 served. The manifest is fetched from the page's own origin, which
 `default-src 'self'` already allows.
