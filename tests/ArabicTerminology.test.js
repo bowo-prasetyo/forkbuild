@@ -5,7 +5,7 @@ import ARABIC_MESSAGES from '../ui/i18n/messages/ar.js';
 import { assert } from './support/Assert.js';
 
 const canonicalTerms = [
-    ['World / worlds', 'app.nav.myWorlds', /عالم/],
+    ['World / worlds', 'app.nav.myWorlds', /عوالمي/],
     ['Builds', 'app.nav.myBuilds', /أبنيتي/],
     ['Editor', 'app.nav.editor', /ابنِ/],
     ['Peers', 'app.nav.peers', /النظراء/],
