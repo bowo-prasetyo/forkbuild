@@ -107,11 +107,18 @@ export function descriptionOf(markdown, file) {
 }
 
 // The Markdown a page shows: without its comments and the language links at
-// its top, which the page gives itself.
-function withoutComments(markdown) {
-    return String(markdown)
-        .replace(/<!--\s*languages\s*-->[\s\S]*?<!--\s*\/languages\s*-->/g, '')
-        .replace(/<!--[\s\S]*?-->/g, '');
+// its top, which the page gives itself. Taken out until none is left, so that
+// taking one out can't join the pieces around it into another ("<!<!-- -->--");
+// an unclosed one is left to the renderer, which shows HTML only as text.
+export function withoutComments(markdown) {
+    let text = String(markdown);
+    for (let previous = null; previous !== text;) {
+        previous = text;
+        text = text
+            .replace(/<!--\s*languages\s*-->[\s\S]*?<!--\s*\/languages\s*-->/g, '')
+            .replace(/<!--[\s\S]*?-->/g, '');
+    }
+    return text;
 }
 
 // A chapter's Markdown as HTML for `page`, its links resolved as the header

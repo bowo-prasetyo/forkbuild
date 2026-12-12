@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCE_LOCALE, findLocale } from '../ui/i18n/locales.js';
 import { GUIDE_META, guidePagePath, guideSlug, privacyPageUrl, userGuideSectionUrl, userGuideUrl } from '../ui/i18n/userGuide.js';
-import { buildGuidePages, descriptionOf, guideSources, relativeUrl, renderChapter, translationOf } from '../scripts/guidePages.mjs';
+import { buildGuidePages, descriptionOf, guideSources, relativeUrl, renderChapter, translationOf, withoutComments } from '../scripts/guidePages.mjs';
 import { buildSearchPages, searchLocales } from '../scripts/languagePages.mjs';
 import { assert } from './support/Assert.js';
 
@@ -73,6 +73,9 @@ const sources = guideSources({ files, read });
     const html = renderChapter(page, new Map());
     assert(!/<script|<img|<div|onerror=|onclick=/i.test(html.replace(/&lt;[^]*?&gt;/g, '')) && html.includes('&lt;script&gt;') && !html.includes('a comment'),
         `HTML in the guide is shown as text, comments left out:\n${html}`);
+    assert(!withoutComments('a <!<!-- x -->-- y --> b <!-- <!-- z --> --> c').includes('<!--'), 'taking comments out leaves none, even ones made of the pieces around another');
+    const nested = renderChapter({ ...page, markdown: '# T\n\nx <!<!-- -->-- <script>alert(1)</script> --> <!-- unclosed <img src=x onerror=alert(1)>' }, new Map());
+    assert(!/<script|<img/i.test(nested), `comments built to hide HTML leave none of it working:\n${nested}`);
     const links = renderChapter({ ...page, markdown: '# T\n\n## Same\n\n## Same\n\n[a](FAQ.md#x) [b](../Architecture.md) [c](https://example.org) ![d](img/en/home.jpg) [e](#same-1)' },
         new Map([['docs/user/FAQ.md', 'guide/faq/']]));
     assert(links.includes('id="same"') && links.includes('id="same-1"'), 'a repeated heading\'s anchor gets -1, as on GitHub');
