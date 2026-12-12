@@ -477,6 +477,15 @@ lives in `docs/user/<code>/` under the English page's file name
 is translated there as well (`docs/user/ja/Privacy.md`). The rest of
 `docs/` is for developers and stays in English.
 
+On the published site each translated page is also a web page,
+`<code>/guide/<chapter>/` (docs/Deployment.md, "Search engines and
+languages"), whose title is its first heading and whose description in search
+results is its first paragraph: keep that paragraph a sentence or two that
+says what the page is for. A translation is matched to its English page by
+its `translation-of` comment, so keep it; and links to sections must use the
+anchors of the translated headings, as on GitHub (`tests/GuidePages.test.js`
+fails on one that isn't there).
+
 Translated so far, in German, Spanish, French, Indonesian, Japanese, Korean,
 Brazilian Portuguese and Simplified Chinese: every page of the
 user guide, and `Privacy.md`.

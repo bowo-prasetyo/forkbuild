@@ -2,6 +2,7 @@ import { computed, inject, ref } from 'vue';
 import { availableLocales, currentLocale, t } from '../i18n/i18n.js';
 import { findLocale, negotiateLocale } from '../i18n/locales.js';
 import { reloadApp } from '../i18n/languagePage.js';
+import { flushLocalStorage } from '../../storage/LocalStorageProvider.js';
 import { sortOptionsByLabel } from '../../utils/sortOptionsByLabel.js';
 
 // Chooses the language ForkBuild shows on this device. Saving reloads the
@@ -16,6 +17,10 @@ export default {
         const languageSettingsStore = inject('languageSettingsStore', null);
         // On a language page, saving goes on to the site's root (ui/i18n/languagePage.js).
         const reload = inject('reloadPage', () => reloadApp());
+        // The choice is on disk before the page goes: storage reaches
+        // IndexedDB in the background (storage/IndexedDbStorageBackend.js),
+        // and a reload straight after saving could leave it behind.
+        const flushStorage = inject('flushStorage', flushLocalStorage);
 
         const saved = languageSettingsStore ? languageSettingsStore.get().locale : null;
         const selected = ref(findLocale(saved) ? findLocale(saved).code : AUTOMATIC);
@@ -30,11 +35,18 @@ export default {
         const showsPseudo = computed(() => Boolean(currentLocale().pseudo));
         const changed = computed(() => selected.value !== (findLocale(saved) ? findLocale(saved).code : AUTOMATIC));
 
-        function save() {
+        async function save() {
             if (!languageSettingsStore) {
                 return;
             }
             languageSettingsStore.save({ locale: selected.value === AUTOMATIC ? null : selected.value });
+            try {
+                await flushStorage();
+            } catch (error) {
+                // Reloaded all the same: the choice is in this page's copy, and
+                // storage that can't be written says so on its own.
+                console.warn('[language] Could not store the choice before reloading.', error);
+            }
             reload();
         }
 
