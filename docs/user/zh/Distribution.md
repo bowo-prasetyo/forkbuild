@@ -2,7 +2,7 @@
 # 分发你的作品
 
 <!-- languages -->
-[English](../Distribution.md) · [Deutsch](../de/Distribution.md) · [Español](../es/Distribution.md) · [Français](../fr/Distribution.md) · [Bahasa Indonesia](../id/Distribution.md) · [日本語](../ja/Distribution.md) · [한국어](../ko/Distribution.md) · [Português (Brasil)](../pt-BR/Distribution.md) · **中文（简体）**
+[English](../Distribution.md) · [العربية](../ar/Distribution.md) · [Deutsch](../de/Distribution.md) · [Español](../es/Distribution.md) · [Français](../fr/Distribution.md) · [Bahasa Indonesia](../id/Distribution.md) · [日本語](../ja/Distribution.md) · [한국어](../ko/Distribution.md) · [Português (Brasil)](../pt-BR/Distribution.md) · **中文（简体）**
 <!-- /languages -->
 
 你在 ForkBuild 中做的一切都从你自己的设备开始。**分发**会把它放到去中心化网络上，让没有与你连接的人也能找到它、获取它，

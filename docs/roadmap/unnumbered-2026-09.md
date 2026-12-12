@@ -10470,3 +10470,34 @@ other languages the English page, as before.
 - **The link** (ui/views/HomeView.js, `instrumentsUrl`): still a plain address, with no tracking or query
   parameters; only the folder changes.
 - Tests: tests/HomeViewBrowser.test.js (the address for each of the app's locales).
+
+## Arabic (unnumbered, 2026-12-12)
+
+**ForkBuild speaks Arabic, right to left** (the owner's yes, 2026-12-12: "Yes, please translate to Arabic."). Every
+message, the language page, the social card, the user guide and the Privacy page are in Modern Standard Arabic, and
+the app lays itself out right to left, on the work of the right-to-left changes before it.
+
+**The filter.**
+1. **Pillar:** all three, for players who read Arabic: they can build, share and explore in their own language, and
+   find the guide's answers in it.
+2. **First ten minutes:** easier for those players; unchanged for everyone else.
+3. **Building first:** yes; the editor, its guide chapter and its controls are translated with the rest, and nothing
+   is added to any screen.
+4. **Counts:** none yet; no first step or target looks at a language, and the visitor count's languages are what
+   would show whether Arabic readers come.
+
+- **Messages** (ui/i18n/messages/ar.js): every message, with Arabic plural forms, Western digits, Arabic
+  punctuation and «» quotation marks; keyboard keys stay as they are printed on the keys. The Voice button is
+  «أمر صوتي», so that it isn't the same word as the residents' Talk button («تحدّث»).
+- **The guide** (docs/user/ar/): all nineteen chapters, the contents page and Privacy, with screenshots taken in
+  Arabic (docs/user/img/ar/). Docs that are only in English are linked as such.
+- **Search**: Help's ignored words and the Build Library's words read Arabic; Help answers 13 of the 21 test
+  questions in its first two, like Chinese. It loses those whose verb or attached pronoun ("أدوّر", "بنائي")
+  doesn't match the guide's noun ("التدوير", "البناء").
+- The translations were written without a native speaker's review.
+- Not done: voice commands don't understand Arabic (the voice corpus has no Arabic phrases); achievement names, a
+  few statuses (Ambiguous, Decentralized, Unverifiable) and publishing errors are written in English in the code,
+  and stay in English; the guide glosses them in Arabic.
+- Tests: tests/ArabicLocale.test.js, tests/SearchRelevance.test.js (Arabic questions, floor 13),
+  tests/LanguagePages.test.js (the Arabic page is `dir="rtl"`), and the existing guide, message and page tests,
+  which cover every language.

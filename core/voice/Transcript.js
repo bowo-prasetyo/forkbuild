@@ -10,6 +10,7 @@ import { fold } from '../library/LibrarySearch.js';
 // The language the speech model is told to hear, by the app's locale.
 export const WHISPER_LANGUAGES = Object.freeze({
     en: 'english',
+    ar: 'arabic',
     de: 'german',
     es: 'spanish',
     fr: 'french',

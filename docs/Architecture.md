@@ -317,7 +317,9 @@ the detailed references; in short:
   splits it into sections by heading, as plain text with GitHub's anchors,
   and ranks them for a question: words matched with short endings, one
   letter off or the same first five letters, Japanese, Chinese and Korean by
-  pairs of letters; a rare word weighing far more than a common one, words
+  pairs of letters, Arabic without its short vowels or its article (البيت is
+  بيت, core/library/LibrarySearch.js `fold()` and `wordsOf()`, which the
+  Build Library and the palette share); a rare word weighing far more than a common one, words
   in more than a sixth of the sections dropped, the language's question
   words (`help.ignoredWords`) ignored. Each answer shows its most telling
   paragraph, the whole section, and a link to it on GitHub. The Editor's

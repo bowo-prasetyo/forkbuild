@@ -17,6 +17,7 @@ export const PSEUDO_RTL_LOCALE = 'ar-XB';
 
 export const LOCALES = Object.freeze([
     Object.freeze({ code: 'en', name: 'English', dir: 'ltr', loadMessages: loadSourceMessages }),
+    Object.freeze({ code: 'ar', name: 'العربية', dir: 'rtl', loadMessages: async () => (await import('./messages/ar.js')).default }),
     Object.freeze({ code: 'de', name: 'Deutsch', dir: 'ltr', loadMessages: async () => (await import('./messages/de.js')).default }),
     Object.freeze({ code: 'es', name: 'Español', dir: 'ltr', loadMessages: async () => (await import('./messages/es.js')).default }),
     Object.freeze({ code: 'fr', name: 'Français', dir: 'ltr', loadMessages: async () => (await import('./messages/fr.js')).default }),

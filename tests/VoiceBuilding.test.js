@@ -385,6 +385,7 @@ function workerPair(runtimeFor) {
         'near miss: two places equally near is no place');
 
     const cases = {
+        ar: [['خذني إلى الطاحونة القديمة', 'goTo:mill'], ['إلى البيت', 'home'], ['كتم الصوت', 'soundOff'], ['شغّل الصوت', 'soundOn'], ['منظور الشخص الأول', 'firstPerson'], ['تراجع', 'undo']],
         de: [['bring mich zur alten Mühle', 'goTo:mill'], ['nach Hause', 'home'], ['Ton aus', 'soundOff'], ['Ton an', 'soundOn'], ['Vogelperspektive', 'birdEye'], ['rückgängig', 'undo']],
         es: [['llévame al molino viejo', 'goTo:mill'], ['a casa', 'home'], ['silencio', 'soundOff'], ['activa el sonido', 'soundOn'], ['primera persona', 'firstPerson'], ['deshacer', 'undo']],
         fr: [['emmène-moi au vieux moulin', 'goTo:mill'], ['à la maison', 'home'], ['coupe le son', 'soundOff'], ['remets le son', 'soundOn'], ['troisième personne', 'thirdPerson'], ['annuler', 'undo']],
@@ -394,7 +395,7 @@ function workerPair(runtimeFor) {
         'pt-BR': [['me leve ao moinho velho', 'goTo:mill'], ['para casa', 'home'], ['sem som', 'soundOff'], ['liga o som', 'soundOn'], ['terceira pessoa', 'thirdPerson'], ['desfazer', 'undo']],
         zh: [['带我去老磨坊', 'goTo:mill'], ['回家', 'home'], ['静音', 'soundOff'], ['打开声音', 'soundOn'], ['第一人称', 'firstPerson'], ['鸟瞰', 'birdEye'], ['撤销', 'undo']]
     };
-    const translated = { de: 'Alte Mühle', es: 'Molino viejo', fr: 'Vieux moulin', id: 'Kincir tua', ja: '古い水車小屋', ko: '오래된 물레방아', 'pt-BR': 'Moinho velho', zh: '老磨坊' };
+    const translated = { ar: 'الطاحونة القديمة', de: 'Alte Mühle', es: 'Molino viejo', fr: 'Vieux moulin', id: 'Kincir tua', ja: '古い水車小屋', ko: '오래된 물레방아', 'pt-BR': 'Moinho velho', zh: '老磨坊' };
     for (const [code, list] of Object.entries(cases)) {
         await setAppLocale(code);
         const local = [{ id: 'origin', title: 'Origin' }, { id: 'mill', title: translated[code] }];

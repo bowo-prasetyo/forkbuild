@@ -69,9 +69,10 @@ const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '
 
 // Home's words in `code`'s language, beside its village: its heading, its
 // lead and its tagline. The words shrink, a step at a time, until they fit
-// (fitWords()), so a longer translation still shows whole.
-function cardPage(showcase, code, text) {
-    return `<!doctype html><html lang="${code}"><head><style>
+// (fitWords()), so a longer translation still shows whole. A right-to-left
+// language's card is mirrored: its words on the right, read from there.
+function cardPage(showcase, code, text, dir = 'ltr') {
+    return `<!doctype html><html lang="${code}" dir="${dir}"><head><style>
         body { margin: 0; width: ${CARD_WIDTH}px; height: ${CARD_HEIGHT}px; display: flex; align-items: center; gap: 56px;
                padding: 0 64px; box-sizing: border-box; background: ${PAPER}; color: ${INK};
                font-family: Inter, system-ui, sans-serif; }
@@ -81,6 +82,7 @@ function cardPage(showcase, code, text) {
         h1 { margin: 34px 0 18px; font-size: 54px; line-height: 1.12; letter-spacing: -0.01em; word-break: auto-phrase; text-wrap: balance; }
         p { margin: 0; font-size: 23px; line-height: 1.45; color: #5f5040; word-break: auto-phrase; }
         .line { margin-top: 26px; font-size: 22px; font-weight: 700; color: ${ACCENT_INK}; }
+        [dir="rtl"] h1, [dir="rtl"] .brand { letter-spacing: 0; }
         .village { width: 540px; height: 405px; border-radius: 16px; object-fit: cover;
                    box-shadow: 0 12px 40px rgba(74, 52, 24, 0.2); }
     </style></head><body>
@@ -137,7 +139,7 @@ try {
     const card = await browser.newPage({ viewport: { width: CARD_WIDTH, height: CARD_HEIGHT } });
     for (const locale of searchLocales()) {
         const messages = await locale.loadMessages();
-        await card.setContent(cardPage(showcase, locale.code, cardText(messages)));
+        await card.setContent(cardPage(showcase, locale.code, cardText(messages), locale.dir));
         await card.evaluate(() => document.fonts.ready);
         const fit = await card.evaluate(fitWords);
         if (!fit.fits) throw new Error(`${locale.code}: the card's words don't fit, even at ${Math.round(fit.scale * 100)}%; shorten them`);

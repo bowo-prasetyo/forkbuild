@@ -33,14 +33,25 @@ export function normalizeQuery(query) {
     return (query || '').trim().toLowerCase();
 }
 
-// Lowercased, accents taken off Latin letters (é → e), other scripts as
-// they are.
+// Arabic's short vowels and other marks above and below letters, and the
+// tatweel that stretches a word: written or not, the word is the same.
+const ARABIC_MARKS = /[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g;
+
+// Lowercased, accents taken off Latin letters (é → e), and Arabic written
+// one way however it was typed: without its marks, an alef with a hamza or
+// madda as أ, ى as ي and ة as ه (قطعةٌ → قطعه). Other scripts as they are.
 export function fold(text) {
-    return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+    return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC')
+        .replace(ARABIC_MARKS, '').replace(/[إآٱ]/g, 'أ').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
 
+// "the" in Arabic is part of its word, so is "and the", "with the" and
+// "for the": البيت, والبيت, بالبيت and للبيت are all بيت. The article's alef
+// never has a hamza, so ألوان keeps its first letters.
+const ARABIC_ARTICLE = /^(?:[وفبك]?ال|لل)(?=[\u0621-\u064a]{2})/;
+
 export function wordsOf(text) {
-    return fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((word) => word.replace(ARABIC_ARTICLE, ''));
 }
 
 // A list of player words as a message gives them: "river, cross, stream".
