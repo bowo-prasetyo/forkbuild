@@ -286,7 +286,8 @@ for ForkBuild's own ideas:
 | Shared World (a World's signed record) | Monde partagé |
 | Signed Claim | Déclaration signée |
 | remix (fork) | remix, remixer (« Remix de … ») ; a copy is copie |
-| peer | pair |
+| peer | pair (terme de réseau ; désigne une personne avec laquelle l’application est connectée, pas nécessairement un ami) |
+| following (the people whose work you follow) | personnes suivies ; le nom de la page et du menu est Abonnements |
 | identity / passphrase | identité / phrase secrète |
 | landmark / region / resident | point de repère / région / habitant |
 | placement / place | placement / placer |
