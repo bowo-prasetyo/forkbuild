@@ -4,7 +4,7 @@
 .first-build-guide,
 .first-build-guide-pill {
     position: absolute;
-    left: 1rem;
+    inset-inline-start: 1rem;
     bottom: 1rem;
     z-index: 15;
 }
@@ -46,7 +46,7 @@
 }
 
 .first-build-count {
-    margin-left: auto;
+    margin-inline-start: auto;
     color: var(--ink-subtle);
     font-size: 0.8rem;
 }
@@ -205,18 +205,18 @@
 .first-build-confetti-piece:nth-child(3n + 1) { background: #ffd54f; }
 .first-build-confetti-piece:nth-child(3n + 2) { background: #e57373; }
 
-.first-build-confetti-piece--1 { left: 6%; animation-delay: 0s; }
-.first-build-confetti-piece--2 { left: 14%; animation-delay: 0.25s; }
-.first-build-confetti-piece--3 { left: 23%; animation-delay: 0.1s; }
-.first-build-confetti-piece--4 { left: 31%; animation-delay: 0.4s; }
-.first-build-confetti-piece--5 { left: 40%; animation-delay: 0.15s; }
-.first-build-confetti-piece--6 { left: 48%; animation-delay: 0.5s; }
-.first-build-confetti-piece--7 { left: 57%; animation-delay: 0.05s; }
-.first-build-confetti-piece--8 { left: 65%; animation-delay: 0.35s; }
-.first-build-confetti-piece--9 { left: 73%; animation-delay: 0.2s; }
-.first-build-confetti-piece--10 { left: 81%; animation-delay: 0.45s; }
-.first-build-confetti-piece--11 { left: 88%; animation-delay: 0.3s; }
-.first-build-confetti-piece--12 { left: 94%; animation-delay: 0.55s; }
+.first-build-confetti-piece--1 { inset-inline-start: 6%; animation-delay: 0s; }
+.first-build-confetti-piece--2 { inset-inline-start: 14%; animation-delay: 0.25s; }
+.first-build-confetti-piece--3 { inset-inline-start: 23%; animation-delay: 0.1s; }
+.first-build-confetti-piece--4 { inset-inline-start: 31%; animation-delay: 0.4s; }
+.first-build-confetti-piece--5 { inset-inline-start: 40%; animation-delay: 0.15s; }
+.first-build-confetti-piece--6 { inset-inline-start: 48%; animation-delay: 0.5s; }
+.first-build-confetti-piece--7 { inset-inline-start: 57%; animation-delay: 0.05s; }
+.first-build-confetti-piece--8 { inset-inline-start: 65%; animation-delay: 0.35s; }
+.first-build-confetti-piece--9 { inset-inline-start: 73%; animation-delay: 0.2s; }
+.first-build-confetti-piece--10 { inset-inline-start: 81%; animation-delay: 0.45s; }
+.first-build-confetti-piece--11 { inset-inline-start: 88%; animation-delay: 0.3s; }
+.first-build-confetti-piece--12 { inset-inline-start: 94%; animation-delay: 0.55s; }
 
 @keyframes first-build-confetti-fall {
     0% { opacity: 1; transform: translateY(0) rotate(0deg); }
@@ -235,7 +235,7 @@
     .first-build-guide-pill {
         top: 0.5rem;
         bottom: auto;
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
     }
 
     .first-build-guide {
@@ -331,8 +331,7 @@
    height: while the card teaches, its words come first. */
 .starter-job--floating {
     position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
+    inset-inline: 0.5rem;
     bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     z-index: 21;
     margin: 0;

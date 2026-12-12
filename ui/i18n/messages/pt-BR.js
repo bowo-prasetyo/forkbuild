@@ -82,6 +82,7 @@ export default Object.freeze({
     'language.reloadNote': 'A página é recarregada para mostrar o novo idioma. Salve seu trabalho no Editor antes.',
     'language.current': 'Exibindo: {language}',
     'language.pseudoNote': 'O pseudoidioma é o inglês com letras acentuadas, alongado e entre colchetes. Um texto que ainda aparece sem alterações ainda não foi preparado para tradução.',
+    'language.pseudoRtlNote': 'O pseudoidioma da direita para a esquerda é o inglês com cada palavra espelhada, e as telas dispostas da direita para a esquerda como para o árabe ou o hebraico. Um texto que ainda aparece sem alterações ainda não foi preparado para tradução, e uma parte que não está espelhada ainda não está pronta para idiomas escritos da direita para a esquerda.',
     'language.helpTranslate': 'Para ajudar a traduzir o ForkBuild para outro idioma, veja docs/Translating.md no código-fonte.',
     'language.unavailable': 'A configuração de idioma não está disponível aqui.',
     'look.label': 'Aparência',

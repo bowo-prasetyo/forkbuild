@@ -104,13 +104,13 @@ export default {
             v-if="visible"
             :style="{
                 position: 'absolute',
-                left: '12px',
+                insetInlineStart: '12px',
                 bottom: '12px',
                 zIndex: 30,
                 pointerEvents: 'none',
                 background: 'rgba(18, 18, 18, 0.88)',
                 border: '1px solid var(--line-strong)',
-                borderLeft: invalid ? '3px solid #e05252' : '3px solid var(--accent)',
+                borderInlineStart: invalid ? '3px solid #e05252' : '3px solid var(--accent)',
                 borderRadius: '4px',
                 padding: '8px 12px',
                 fontFamily: 'monospace',

@@ -112,7 +112,7 @@ export default {
                 :style="{
                     background: 'rgba(18, 18, 18, 0.92)',
                     border: '1px solid var(--line-strong)',
-                    borderLeft: '3px solid var(--accent)',
+                    borderInlineStart: '3px solid var(--accent)',
                     borderRadius: '4px',
                     padding: '6px 14px',
                     fontFamily: 'monospace',
@@ -126,7 +126,7 @@ export default {
                 :style="{
                     background: 'rgba(18, 18, 18, 0.92)',
                     border: '1px solid var(--line-strong)',
-                    borderLeft: '3px solid #4c8caf',
+                    borderInlineStart: '3px solid #4c8caf',
                     borderRadius: '4px',
                     padding: '6px 14px',
                     fontFamily: 'monospace',
@@ -140,7 +140,7 @@ export default {
                 :style="{
                     background: 'rgba(18, 18, 18, 0.8)',
                     border: '1px solid var(--line-strong)',
-                    borderLeft: '3px solid var(--line-strong)',
+                    borderInlineStart: '3px solid var(--line-strong)',
                     borderRadius: '4px',
                     padding: '4px 12px',
                     fontFamily: 'monospace',

@@ -28,13 +28,34 @@ export function pseudoLocalize(text) {
     return `⟦${accented}${padding}⟧`;
 }
 
-// Every message, plural forms included, pseudo-localized.
-export function pseudoLocalizeMessages(messages) {
+// The right-to-left pseudo-locale: English with every word mirrored and the
+// message bracketed. Each word is wrapped in a right-to-left override (U+202E
+// before, U+202C after), so "Sound on" shows as "⟦no dnuoS⟧": the words are
+// right-to-left text, as Arabic or Hebrew would be, and the page (dir="rtl")
+// lays out as it would for them. Picking it shows which parts of a screen
+// don't mirror yet, and which text still bypasses t(): that stays plain,
+// reading left to right. `{placeholders}` are left as they are, so a name or
+// a number filled in reads normally.
+const RIGHT_TO_LEFT_OVERRIDE = '\u202E';
+const POP_DIRECTIONAL_FORMATTING = '\u202C';
+
+export function pseudoMirror(text) {
+    const mirrored = text.replace(PLACEHOLDER_OR_TEXT, (match, placeholder) => {
+        if (placeholder) {
+            return placeholder;
+        }
+        return match.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, (word) => `${RIGHT_TO_LEFT_OVERRIDE}${word}${POP_DIRECTIONAL_FORMATTING}`);
+    });
+    return `⟦${mirrored}⟧`;
+}
+
+// Every message, plural forms included, pseudo-localized by `transform`.
+export function pseudoLocalizeMessages(messages, transform = pseudoLocalize) {
     const result = {};
     for (const [key, message] of Object.entries(messages)) {
         result[key] = typeof message === 'string'
-            ? pseudoLocalize(message)
-            : Object.freeze(Object.fromEntries(Object.entries(message).map(([form, text]) => [form, pseudoLocalize(text)])));
+            ? transform(message)
+            : Object.freeze(Object.fromEntries(Object.entries(message).map(([form, text]) => [form, transform(text)])));
     }
     return Object.freeze(result);
 }

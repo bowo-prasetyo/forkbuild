@@ -52,7 +52,7 @@
 }
 
 .peers-count {
-    margin-left: 0.3rem;
+    margin-inline-start: 0.3rem;
     color: var(--ink-subtle);
     font-size: 0.85rem;
     font-weight: 400;
@@ -138,7 +138,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .peers-person--offline .peers-row-title {
@@ -218,7 +218,7 @@
 
 .peers-menu-list {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: calc(100% + 0.25rem);
     z-index: 20;
     display: flex;
@@ -238,7 +238,7 @@
     border-radius: 4px;
     color: var(--ink-soft);
     font-size: 0.85rem;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 

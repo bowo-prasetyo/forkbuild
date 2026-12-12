@@ -130,13 +130,15 @@ const declarations = (block) => [...block.matchAll(/(--[a-z-]+):\s*([^;]+);/g)].
 
 // The stylesheets draw through the names, so the dark look reaches them: no
 // dark coloured words, pale grounds or paper-coloured glass of their own,
-// and no name used that theme.css doesn't give.
+// and no name used that theme.css doesn't give (or direction.css, for the
+// writing direction's).
 {
     const dir = new URL('css/main/', root);
     const sheets = readdirSync(dir).filter((name) => name.endsWith('.css') && name !== 'theme.css')
         .map((name) => [`css/main/${name}`, readFileSync(new URL(name, dir), 'utf8')]);
     sheets.push(['css/embed.css', readFileSync(new URL('css/embed.css', root), 'utf8')]);
-    const defined = new Set([...theme.matchAll(/(--[a-z-]+):/g)].map(([, name]) => name));
+    const direction = readFileSync(new URL('css/main/direction.css', root), 'utf8');
+    const defined = new Set([...`${theme}${direction}`.matchAll(/(--[a-z-]+):/g)].map(([, name]) => name));
     const hsl = (hex) => {
         const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
         const max = Math.max(r, g, b);

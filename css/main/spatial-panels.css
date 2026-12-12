@@ -98,7 +98,7 @@
 
 .inspection-value {
     color: var(--ink-soft);
-    text-align: right;
+    text-align: end;
     word-break: break-all;
 }
 
@@ -198,7 +198,7 @@
 
 .editor-post-publish-dismiss-btn {
     order: 10;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .editor-post-publish-share {
@@ -247,7 +247,7 @@
 .protect-identity-note-link {
     color: var(--ink-amber);
     font-weight: 600;
-    margin-left: 0.25rem;
+    margin-inline-start: 0.25rem;
 }
 
 .editor-post-publish-message {
@@ -330,12 +330,12 @@
 
 .info-value {
     color: var(--ink-soft);
-    text-align: right;
+    text-align: end;
     word-break: break-word;
 }
 
 .info-value--wrap {
-    text-align: left;
+    text-align: start;
     white-space: pre-wrap;
 }
 
@@ -391,7 +391,7 @@
 }
 
 .document-info-read-more::after {
-    content: ' →';
+    content: ' ' var(--forward-arrow);
 }
 
 .document-info-read-more:hover {
@@ -413,7 +413,7 @@
 }
 
 .document-info-comments::after {
-    content: ' →';
+    content: ' ' var(--forward-arrow);
 }
 
 .document-info-comments:hover {
@@ -434,7 +434,7 @@
 .description-reader-sheet {
     position: absolute;
     top: 1rem;
-    left: calc(1rem + 280px + 0.75rem);
+    inset-inline-start: calc(1rem + 280px + 0.75rem);
     z-index: 15;
     width: clamp(20rem, calc(100% - 280px - 16.75rem), 38rem);
     /* Ends above the bar of actions at the foot of the view (.world-view-hud). */
@@ -453,13 +453,13 @@
 .description-reader-sheet--editor {
     z-index: 16;
     top: 0.75rem;
-    left: 0.75rem;
+    inset-inline-start: 0.75rem;
     width: clamp(20rem, calc(100% - 1.5rem), 38rem);
     max-height: calc(100% - 1.5rem);
 }
 
 @keyframes description-reader-in {
-    from { opacity: 0; transform: translateX(-8px); }
+    from { opacity: 0; transform: translateX(calc(-8px * var(--inline-sign))); }
     to { opacity: 1; transform: none; }
 }
 
@@ -823,7 +823,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    margin-right: 0.3rem;
+    margin-inline-end: 0.3rem;
     background: var(--accent);
 }
 
@@ -925,7 +925,7 @@
 }
 
 .structure-info-attribution-actions .inline-link-btn {
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 /* The "now distribute it" step offered after a claim or name is published on
@@ -1052,7 +1052,7 @@
 
 .placement-overlap-warning-list {
     margin: 0.4rem 0 0;
-    padding-left: 1.1rem;
+    padding-inline-start: 1.1rem;
     font-size: 0.78rem;
     color: var(--ink-soft);
 }
@@ -1265,7 +1265,7 @@
     border: none;
     font: inherit;
     color: var(--ink-subtle);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 
@@ -1307,7 +1307,7 @@
 }
 
 .build-heart-explain .action-btn + .action-btn {
-    margin-left: 0.4rem;
+    margin-inline-start: 0.4rem;
 }
 
 .build-heart-error {
@@ -1339,7 +1339,7 @@
    until closed. */
 .editor-build-description {
     position: absolute;
-    left: 16px;
+    inset-inline-start: 16px;
     top: 56px;
     z-index: 30;
     display: flex;

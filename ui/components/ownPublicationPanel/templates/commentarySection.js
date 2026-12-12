@@ -7,7 +7,7 @@ export const commentarySectionTemplate = `<div v-if="getPublicationCommentariesC
                         class="own-publication-commentary-toggle"
                         :aria-expanded="commentaryOpen ? 'true' : 'false'"
                         @click="commentaryOpen = !commentaryOpen"
-                    >{{ commentaryOpen ? '▾' : '▸' }} {{ t('ownPublicationPanel.commentaryCount', { count: publicationCommentaries.length }) }}</button>
+                    >{{ commentaryOpen ? '▾' : inlineGlyph('▸') }} {{ t('ownPublicationPanel.commentaryCount', { count: publicationCommentaries.length }) }}</button>
                 </h5>
 
                 <!--

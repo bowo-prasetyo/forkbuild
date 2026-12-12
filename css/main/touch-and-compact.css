@@ -28,8 +28,7 @@
 
 .touch-pad {
     position: absolute;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     bottom: 0;
     z-index: 30;
     display: flex;
@@ -61,11 +60,11 @@
 
 .touch-pad-joystick-thumb {
     position: absolute;
-    left: 50%;
+    left: 50%; /* physical: the joystick moves as the finger does */
     top: 50%;
     width: 56px;
     height: 56px;
-    margin: -28px 0 0 -28px;
+    margin: -28px 0 0 -28px; /* physical: the joystick moves as the finger does */
     border-radius: 50%;
     background: rgba(76, 175, 125, 0.75);
     border: 2px solid rgba(var(--edge-rgb), 0.6);
@@ -106,7 +105,7 @@
 }
 
 .touch-pad-btn-detail {
-    margin-left: 0.35rem;
+    margin-inline-start: 0.35rem;
     font-weight: 400;
     opacity: 0.8;
 }
@@ -130,7 +129,7 @@
 /* Sits above the joystick, clear of the vehicle and animal prompts. */
 .world-view-walk-toggle {
     position: absolute;
-    left: 1rem;
+    inset-inline-start: 1rem;
     bottom: calc(128px + 2rem + env(safe-area-inset-bottom, 0px));
     z-index: 30;
     background: rgba(var(--overlay-rgb), 0.78);
@@ -143,9 +142,9 @@
 /* Raised clear of ActionFeedback's toast, which sits at the very bottom. */
 .editor-touch-bar {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     z-index: 20;
     display: flex;
     gap: 0.2rem;
@@ -228,7 +227,7 @@
     .user-widget {
         order: 1;
         min-width: 0;
-        margin-left: auto;
+        margin-inline-start: auto;
         gap: 0.5rem;
     }
 
@@ -236,11 +235,11 @@
     .app-notifications-button {
         order: 1;
         min-height: 40px;
-        margin-left: auto;
+        margin-inline-start: auto;
     }
 
     .app-notifications-button + .user-widget {
-        margin-left: 0;
+        margin-inline-start: 0;
     }
 
     .user-name {
@@ -313,8 +312,7 @@
     /* Open, the panel sits above the touch pad; Hide Panel returns to it. */
     .world-view-overlay {
         top: 0.5rem;
-        left: 0.5rem;
-        right: 0.5rem;
+        inset-inline: 0.5rem;
         max-width: none;
         z-index: 40;
         padding: 0.75rem;
@@ -333,8 +331,7 @@
     .description-reader-sheet {
         position: fixed;
         top: auto;
-        left: 0;
-        right: 0;
+        inset-inline: 0;
         bottom: 0;
         z-index: 45;
         width: auto;
@@ -365,7 +362,7 @@
     }
 
     .world-view-overlay--collapsed {
-        right: auto;
+        inset-inline-end: auto;
         z-index: 20;
         padding: 0;
         background: transparent;
@@ -385,7 +382,7 @@
 
     .world-view-nav-hud {
         top: 0.5rem;
-        right: 0.5rem;
+        inset-inline-end: 0.5rem;
         padding: 0.4rem 0.6rem;
         gap: 0.25rem;
         max-width: 55%;
@@ -414,8 +411,7 @@
         position: absolute;
         top: auto;
         bottom: 0;
-        left: 0;
-        right: 0;
+        inset-inline: 0;
         z-index: 30;
         width: auto;
         height: 55%;
@@ -435,7 +431,7 @@
         display: inline-block;
         position: absolute;
         top: 0.5rem;
-        right: 0.5rem;
+        inset-inline-end: 0.5rem;
         z-index: 25;
         background: rgba(var(--overlay-rgb), 0.93);
         color: var(--ink);
@@ -480,7 +476,7 @@
 @media (max-width: 720px) {
     .world-view-sound {
         top: auto;
-        right: 0.5rem;
+        inset-inline-end: 0.5rem;
         bottom: 1rem;
         max-width: 10.5rem;
         flex-wrap: wrap;
@@ -506,7 +502,7 @@
    toggle and the raised sound control on a touch screen. */
 @media (max-width: 720px) {
     .world-view-hud {
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
         bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
         transform: none;
         justify-content: flex-start;
@@ -535,31 +531,31 @@
 @media (max-width: 720px) {
     .editor-view-tools {
         top: 3.25rem;
-        left: auto;
-        right: 0.5rem;
+        inset-inline-start: auto;
+        inset-inline-end: 0.5rem;
     }
 
     /* Under the buttons, which take the top right on a phone. */
     .editor-holding {
         top: 6.4rem;
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
         max-width: calc(100% - 1rem);
     }
 
     .editor-voice--editor {
         top: 6rem;
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
     }
 
     .editor-voice--world {
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
         transform: none;
         width: auto;
         max-width: calc(100% - 1rem);
     }
 
     .world-say {
-        left: 0.5rem;
+        inset-inline-start: 0.5rem;
         max-width: calc(100% - 1rem);
     }
 

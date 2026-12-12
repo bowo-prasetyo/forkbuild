@@ -81,6 +81,7 @@ export default Object.freeze({
     'language.reloadNote': '새 언어를 표시하기 위해 페이지를 새로 고칩니다. 먼저 에디터에서 작업을 저장하세요.',
     'language.current': '현재 언어: {language}',
     'language.pseudoNote': '의사 로캘은 악센트가 붙고 길이가 늘어난 괄호 속 영어입니다. 그대로 일반 텍스트로 보이는 부분은 아직 번역 준비가 되지 않은 것입니다.',
+    'language.pseudoRtlNote': '오른쪽에서 왼쪽 의사 로캘은 단어마다 좌우를 뒤집은 영어로, 아랍어나 히브리어처럼 화면을 오른쪽에서 왼쪽으로 배치합니다. 일반 텍스트로 그대로 보이는 부분은 아직 번역 준비가 되지 않았고, 뒤집히지 않은 부분은 오른쪽에서 왼쪽으로 쓰는 언어에 아직 맞지 않습니다.',
     'language.helpTranslate': 'ForkBuild를 다른 언어로 번역하는 데 도움을 주려면 소스 코드의 docs/Translating.md를 참고하세요.',
     'language.unavailable': '여기서는 언어 설정을 사용할 수 없습니다.',
     'look.label': '모양',

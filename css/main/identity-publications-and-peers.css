@@ -78,14 +78,14 @@
 }
 
 .identity-mgmt-card-details-summary::before {
-    content: '▸';
+    content: var(--closed-marker);
     display: inline-block;
-    margin-right: 0.4rem;
+    margin-inline-end: 0.4rem;
     transition: transform 0.15s ease;
 }
 
 .identity-mgmt-card-details[open] > .identity-mgmt-card-details-summary::before {
-    transform: rotate(90deg);
+    transform: rotate(calc(90deg * var(--inline-sign)));
 }
 
 .identity-mgmt-card-details-summary:hover {
@@ -126,7 +126,7 @@
 }
 
 .identity-mgmt-distribution-options[open] > .identity-mgmt-card-details-summary::before {
-    transform: rotate(90deg);
+    transform: rotate(calc(90deg * var(--inline-sign)));
 }
 
 .identity-mgmt-distribution-options[open] > summary {
@@ -178,14 +178,14 @@
 }
 
 .publications-tools-panel-summary::before {
-    content: '▸';
+    content: var(--closed-marker);
     display: inline-block;
-    margin-right: 0.5rem;
+    margin-inline-end: 0.5rem;
     transition: transform 0.15s ease;
 }
 
 .publications-tools-panel[open] > .publications-tools-panel-summary::before {
-    transform: rotate(90deg);
+    transform: rotate(calc(90deg * var(--inline-sign)));
 }
 
 .publications-tools-panel-summary:hover {
@@ -439,14 +439,14 @@
 .chat-message-time {
     font-size: 0.68rem;
     color: var(--ink-faint);
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .chat-message-delivery {
     font-size: 0.68rem;
     color: var(--ink-faint);
     flex-basis: 100%;
-    text-align: right;
+    text-align: end;
 }
 
 .chat-compose {
@@ -463,7 +463,7 @@
    and .identity-unlock-error wholesale; adds only the call button and
    call bar language that's genuinely new. */
 .call-btn {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .call-bar {
@@ -481,7 +481,7 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent-ink);
-    margin-right: auto;
+    margin-inline-end: auto;
 }
 
 .call-btn--end {
@@ -522,7 +522,7 @@
 }
 
 .call-bar--app .call-bar-status {
-    margin-right: auto;
+    margin-inline-end: auto;
 }
 
 .call-bar-chat {
@@ -569,7 +569,7 @@
     background: none;
     border: none;
     padding: 0;
-    margin-left: 0.5rem;
+    margin-inline-start: 0.5rem;
     color: var(--ink-blue);
     font-size: 0.78rem;
     cursor: pointer;

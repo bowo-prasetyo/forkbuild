@@ -688,7 +688,7 @@ export class Renderer {
             this._frameSize = null;
             canvas.style.width = '';
             canvas.style.height = '';
-            canvas.style.marginLeft = '';
+            canvas.style.marginInlineStart = '';
             canvas.style.marginTop = '';
             this._container.classList.remove('world-viewport--framed');
             this._webglRenderer.setPixelRatio(window.devicePixelRatio || 1);
@@ -712,7 +712,8 @@ export class Renderer {
         const canvas = this._webglRenderer.domElement;
         canvas.style.width = `${width * scale}px`;
         canvas.style.height = `${height * scale}px`;
-        canvas.style.marginLeft = `${(viewWidth - width * scale) / 2}px`;
+        // The start side, so a right-to-left page centres it too.
+        canvas.style.marginInlineStart = `${(viewWidth - width * scale) / 2}px`;
         canvas.style.marginTop = `${(viewHeight - height * scale) / 2}px`;
     }
 

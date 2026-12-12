@@ -62,7 +62,7 @@
     margin: 0 0 0.5rem;
     max-width: 46rem;
     padding: 0.4rem 0.6rem;
-    border-left: 3px solid var(--edge-amber);
+    border-inline-start: 3px solid var(--edge-amber);
     background: rgba(224, 160, 64, 0.1);
     line-height: 1.45;
     color: var(--ink-amber);
@@ -132,7 +132,7 @@
 
 .challenge-steps {
     margin: 0;
-    padding-left: 1.4rem;
+    padding-inline-start: 1.4rem;
     line-height: 1.6;
     color: var(--ink-soft);
 }

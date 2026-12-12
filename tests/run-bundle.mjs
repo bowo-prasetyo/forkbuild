@@ -854,7 +854,7 @@ async function firstVisit(browser, base) {
         const unframed = await film.evaluate(() => {
             const viewport = document.querySelector('.world-viewport');
             const canvas = viewport.querySelector('canvas');
-            return { canvas: canvas.getBoundingClientRect().width, viewport: viewport.clientWidth, margin: canvas.style.marginLeft };
+            return { canvas: canvas.getBoundingClientRect().width, viewport: viewport.clientWidth, margin: canvas.style.marginInlineStart };
         });
         assert(Math.abs(unframed.canvas - unframed.viewport) < 2 && unframed.margin === '', `the canvas fills World View again (${JSON.stringify(unframed)})`);
     } finally {
@@ -967,6 +967,41 @@ async function offlineAndNotifications(browser, base, precacheFiles, publishedDi
         await bell.waitForSelector('.device-notification-setting[data-state="off"]', { timeout: 10_000 });
     } finally {
         await allowing.close();
+    }
+}
+
+// The right-to-left pseudo-locale (docs/Translating.md, "Right to left"),
+// chosen on the Language page: the bundled stylesheet mirrors the page, so
+// the logo is on the right, and the More menu, under its button at the left,
+// opens into the page rather than off its left edge.
+async function openRightToLeft(browser, base) {
+    const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    try {
+        await page.goto(`${base}/#/settings/language`);
+        await page.waitForSelector('#language-settings-select', { timeout: 60_000 });
+        await page.selectOption('#language-settings-select', 'ar-XB');
+        await Promise.all([page.waitForEvent('load', { timeout: 60_000 }), page.click('.language-settings-view .action-btn--primary')]);
+        await page.goto(`${base}/#/`);
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
+        await page.click('.app-nav-more-toggle');
+        await page.waitForSelector('.app-nav-more-panel', { state: 'visible', timeout: 10_000 });
+        const shown = await page.evaluate(() => {
+            const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+            return {
+                dir: document.documentElement.dir,
+                sign: getComputedStyle(document.documentElement).getPropertyValue('--inline-sign').trim(),
+                logo: box('.app-title').left,
+                nav: box('.app-nav-link').left,
+                more: { left: box('.app-nav-more-panel').left, right: box('.app-nav-more-panel').right },
+                toggle: box('.app-nav-more-toggle').left
+            };
+        });
+        assert(shown.dir === 'rtl' && shown.sign === '-1', `the page is right to left (${JSON.stringify(shown)})`);
+        assert(shown.logo > shown.nav, `the logo is on the right of the navigation (${JSON.stringify(shown)})`);
+        assert(shown.more.left >= 0 && Math.abs(shown.more.left - shown.toggle) < 2, `the More menu opens under its button's left edge, inside the page (${JSON.stringify(shown)})`);
+    } finally {
+        await context.close();
     }
 }
 
@@ -1255,6 +1290,8 @@ try {
     assert(html.includes('<link rel="alternate" hreflang="x-default"'), 'the published index.html links to every language\'s page');
     await openLanguagePages(browser, `http://127.0.0.1:${server.address().port}`);
     await openGuidePages(browser, `http://127.0.0.1:${server.address().port}`);
+    await openRightToLeft(browser, `http://127.0.0.1:${server.address().port}`);
+    console.log('✓ in the right-to-left pseudo-locale the bundled site is mirrored: the logo on the right, the More menu inside the page from the left');
     console.log(`✓ the user guide's ${published.guidePages.length} pages open with their stylesheet and pictures and no script, Home's guide link opens them in the app's language, and each is kept offline as itself`);
     console.log(`✓ the ${languagePageLocales().length} language pages open the app in their language with every file from the root; a choice saved there goes on to the root and wins afterwards; each is kept offline as itself`);
     assert(missingFiles.size === 0, `every file the published site's pages ask for is published:\n  ${[...missingFiles].slice(0, 20).join('\n  ')}`);

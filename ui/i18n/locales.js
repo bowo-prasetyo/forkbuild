@@ -9,10 +9,11 @@
 //
 // To add a language, add ui/i18n/messages/<code>.js and an entry here; see
 // docs/Translating.md.
-import { pseudoLocalizeMessages } from './pseudoLocalize.js';
+import { pseudoLocalizeMessages, pseudoMirror } from './pseudoLocalize.js';
 
 export const SOURCE_LOCALE = 'en';
 export const PSEUDO_LOCALE = 'en-XA';
+export const PSEUDO_RTL_LOCALE = 'ar-XB';
 
 export const LOCALES = Object.freeze([
     Object.freeze({ code: 'en', name: 'English', dir: 'ltr', loadMessages: loadSourceMessages }),
@@ -29,6 +30,12 @@ export const LOCALES = Object.freeze([
     Object.freeze({
         code: PSEUDO_LOCALE, name: 'Pseudo-locale (⟦Ƥšéüðö⟧)', dir: 'ltr', intlLocale: 'en', pseudo: true,
         loadMessages: async () => pseudoLocalizeMessages(await loadSourceMessages())
+    }),
+    // The same, right to left: for checking that screens mirror as they
+    // would for Arabic or Hebrew, without needing either translation.
+    Object.freeze({
+        code: PSEUDO_RTL_LOCALE, name: `Pseudo-locale, right to left (${pseudoMirror('Mirrored')})`, dir: 'rtl', intlLocale: 'en', pseudo: true,
+        loadMessages: async () => pseudoLocalizeMessages(await loadSourceMessages(), pseudoMirror)
     })
 ]);
 

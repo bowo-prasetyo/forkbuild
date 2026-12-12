@@ -3,7 +3,7 @@ import { FORKBUILD_APP_URL } from '../../../core/app/ForkBuildAppLinks.js';
 import { challengeOfTags } from '../../../core/challenge/BuildChallenge.js';
 import { describeLicense } from '../../../application/document/LicenseLabels.js';
 import { LicenseId } from '../../../core/document/License.js';
-import { displayText, t } from '../../i18n/i18n.js';
+import { currentLocale, displayText, t } from '../../i18n/i18n.js';
 
 // The words a video of a build carries, in the viewer's language, from the
 // build's metadata (core/document/DocumentMetadata.js): the overlay's
@@ -27,7 +27,8 @@ function remixedFromAuthor(metadata) {
     return original && original !== metadata.author ? original : '';
 }
 
-// `{ title, credit, badge, call, address, hint }`, for the build `name`. A
+// `{ title, credit, badge, call, address, hint, direction }`, for the build
+// `name`, `direction` being the way the language reads ('ltr' or 'rtl'). A
 // remix of someone else's build credits them on screen too.
 export function videoOverlayText(metadata, name) {
     const builtWith = builtWithNames(metadata);
@@ -38,7 +39,7 @@ export function videoOverlayText(metadata, name) {
     const credit = original
         ? (byline ? t('video.creditRemixOf', { credit: byline, original }) : t('video.creditRemix', { original }))
         : byline;
-    return Object.freeze({ title: name, credit, badge: t('video.badge'), call: t('video.call'), address: SHOWN_ADDRESS, hint: t('video.hint') });
+    return Object.freeze({ title: name, credit, badge: t('video.badge'), call: t('video.call'), address: SHOWN_ADDRESS, hint: t('video.hint'), direction: currentLocale().dir });
 }
 
 // What the person making a video of `metadata`'s build should know of its

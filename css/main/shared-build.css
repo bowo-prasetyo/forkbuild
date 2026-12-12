@@ -339,7 +339,7 @@
     background: var(--surface-low);
     color: inherit;
     font: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 
@@ -446,9 +446,9 @@
 }
 
 .remix-family-remixes {
-    margin-left: 0.6rem;
-    padding-left: 0.8rem;
-    border-left: 2px solid rgba(var(--edge-rgb), 0.48);
+    margin-inline-start: 0.6rem;
+    padding-inline-start: 0.8rem;
+    border-inline-start: 2px solid rgba(var(--edge-rgb), 0.48);
 }
 
 .remix-family-member {
@@ -617,9 +617,9 @@
    view, which is all the video records. */
 .walk-through-film-panel {
     position: fixed;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: 1rem;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     z-index: 90;
     width: min(520px, calc(100vw - 2rem));
     max-height: 80vh;

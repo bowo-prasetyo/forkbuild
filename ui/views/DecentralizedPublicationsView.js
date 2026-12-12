@@ -76,7 +76,7 @@ import { distributionSectionTemplate } from './decentralizedPublications/templat
 import { snapshotTabTemplate } from './decentralizedPublications/templates/snapshotTab.js';
 import { evidenceTabTemplate } from './decentralizedPublications/templates/evidenceTab.js';
 import { placementsTabTemplate } from './decentralizedPublications/templates/placementsTab.js';
-import { displayText, t } from '../i18n/i18n.js';
+import { displayText, inlineGlyph, t } from '../i18n/i18n.js';
 import { ANNOUNCEMENT_DISCOVERY_PROVIDER_KEYS, DEFAULT_ANNOUNCEMENT_DISCOVERY_PROVIDER } from '../../core/publication/AnnouncementDiscoveryProvider.js';
 import I18nText from '../i18n/I18nText.js';
 import { useMyBuildsRoute } from '../composables/useMyBuildsRoute.js';
@@ -1032,6 +1032,7 @@ export default {
         return {
             myBuildsRoute,
             t,
+            inlineGlyph,
             displayText,
             publicationsToolsOpen, publicationsToolsShown, openPublicationsTools,
             entries, loading, retrievalPeers, retrievalPeerOptions, retrievalPeerLabel, availableAnchorTypes,

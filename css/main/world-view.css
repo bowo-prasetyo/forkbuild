@@ -25,7 +25,7 @@
 .world-view-nav-hud {
     position: absolute;
     top: 5rem;
-    right: 1.5rem;
+    inset-inline-end: 1.5rem;
     z-index: 10;
     background: rgba(var(--overlay-rgb), 0.68);
     border: 1px solid rgba(var(--edge-rgb), 0.6);
@@ -130,7 +130,7 @@
 .world-view-overlay {
     position: absolute;
     top: 1rem;
-    left: 1rem;
+    inset-inline-start: 1rem;
     z-index: 10;
     background: rgba(var(--overlay-rgb), 0.93);
     border: 1px solid var(--line);
@@ -249,14 +249,15 @@
 
 .fork-tree-list {
     list-style: none;
-    margin: 0.25rem 0 0 1.5rem;
+    margin-block: 0.25rem 0;
+    margin-inline: 1.5rem 0;
     padding: 0;
-    border-left: 1px solid var(--line);
+    border-inline-start: 1px solid var(--line);
 }
 
 .fork-tree-item {
     margin: 0.25rem 0;
-    padding-left: 0.75rem;
+    padding-inline-start: 0.75rem;
 }
 
 .fork-tree-node {
@@ -489,8 +490,8 @@
 .world-search-coord,
 .world-search-radius {
     width: 0;
-    padding-left: 0.4rem;
-    padding-right: 0.3rem;
+    padding-inline-start: 0.4rem;
+    padding-inline-end: 0.3rem;
 }
 
 .world-search-coord {
@@ -786,7 +787,7 @@
    the left panel's flow, so hovering never shifts the panel's content. */
 .world-view-hover-card {
     position: absolute;
-    right: 1rem;
+    inset-inline-end: 1rem;
     bottom: 1rem;
     z-index: 10;
     max-width: 260px;
@@ -799,7 +800,7 @@
 .world-view-sound {
     position: absolute;
     top: 1rem;
-    right: 1.5rem;
+    inset-inline-end: 1.5rem;
     z-index: 20;
     display: flex;
     align-items: center;
@@ -840,8 +841,8 @@
 .world-view-breath {
     position: absolute;
     top: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
+    inset-inline-start: 50%;
+    transform: translateX(calc(-50% * var(--inline-sign)));
     z-index: 20;
     display: flex;
     align-items: center;
@@ -866,7 +867,8 @@
 
 .world-view-breath-fill {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     background: #5ec8f2;
     transition: width 0.15s linear;
 }
@@ -884,9 +886,9 @@
    World View above the bar of actions at the foot of the view. */
 .editor-voice--world {
     top: auto;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: 4.75rem;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     width: max-content;
 }
 
@@ -894,7 +896,7 @@
    lines and Say, at the bottom left of the World, above the bar of actions. */
 .world-say {
     position: absolute;
-    left: 1rem;
+    inset-inline-start: 1rem;
     bottom: 4.75rem;
     z-index: 26;
     display: flex;
@@ -911,7 +913,7 @@
 
 /* Beside World View's side panel (.world-view-overlay, 280px from 1rem), not over it. */
 .world-say--beside-panel {
-    left: calc(1rem + 280px + 0.75rem);
+    inset-inline-start: calc(1rem + 280px + 0.75rem);
     max-width: min(24rem, calc(100% - 280px - 2.75rem));
 }
 
@@ -931,7 +933,7 @@
 
 .world-say-who {
     font-weight: 600;
-    margin-right: 0.35rem;
+    margin-inline-end: 0.35rem;
 }
 
 .world-say-line--own .world-say-who {
@@ -943,7 +945,7 @@
 }
 
 .world-say-only-you {
-    margin-left: 0.35rem;
+    margin-inline-start: 0.35rem;
     font-size: 0.75rem;
     color: var(--ink-subtle);
 }
@@ -972,9 +974,9 @@
    panel closed its one-line chip, on a bar at the bottom of the World. */
 .world-view-hud {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: 1.25rem;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     z-index: 25;
     display: flex;
     flex-wrap: wrap;

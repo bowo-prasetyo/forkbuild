@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { drawText, textDirection } from './canvasText.js';
 
 // A speech bubble over a World Resident's head: `remarks` (plain sentences
 // from core/world/ResidentTalk.js) drawn as TEXT into a canvas and shown as a
@@ -83,13 +84,16 @@ export function createSpeechBubble(remarks) {
     ctx.fillStyle = '#2b241a';
     ctx.textBaseline = 'top';
     let y = PADDING;
-    for (const lines of paragraphs) {
+    paragraphs.forEach((lines, index) => {
+        // Each remark from the side its own language starts: what someone
+        // says in Arabic or Hebrew hangs from the right.
+        const direction = textDirection(remarks[index]);
         for (const line of lines) {
-            ctx.fillText(line, PADDING, y);
+            drawText(ctx, line, direction === 'rtl' ? CANVAS_WIDTH - PADDING : PADDING, y, direction === 'rtl' ? 'right' : 'left', direction);
             y += LINE_HEIGHT;
         }
         y += PARAGRAPH_GAP;
-    }
+    });
 
     const texture = new THREE.CanvasTexture(canvas);
     // The canvas is drawn in sRGB; left linear, and tone-mapped like the lit

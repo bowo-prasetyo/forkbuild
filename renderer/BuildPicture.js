@@ -1,4 +1,5 @@
 import { DocumentThumbnailRenderer } from './DocumentThumbnailRenderer.js';
+import { drawText, endEdge, startEdge } from './canvasText.js';
 
 // A picture of a build to post where a link alone wouldn't travel: the build
 // drawn as the Repository's thumbnails are, at the size link previews use, with
@@ -10,9 +11,10 @@ export const BUILD_PICTURE_HEIGHT = 630;
 const STRIP_HEIGHT = 72;
 const PADDING = 32;
 
-// `title` and `caption` are text already in the viewer's language. Resolves to
-// a PNG Blob.
-export async function renderBuildPicture(document, { registry, title = '', caption = '' }) {
+// `title` and `caption` are text already in the viewer's language, and
+// `direction` the way it reads ('ltr', or 'rtl' to put the title on the right
+// and the caption on the left). Resolves to a PNG Blob.
+export async function renderBuildPicture(document, { registry, title = '', caption = '', direction = 'ltr' }) {
     const renderer = new DocumentThumbnailRenderer(registry, { width: BUILD_PICTURE_WIDTH, height: BUILD_PICTURE_HEIGHT });
     let image;
     try {
@@ -31,13 +33,12 @@ export async function renderBuildPicture(document, { registry, title = '', capti
     context.textBaseline = 'middle';
     const middle = BUILD_PICTURE_HEIGHT - STRIP_HEIGHT / 2;
     context.fillStyle = '#ffffff';
-    context.textAlign = 'right';
+    const rightToLeft = direction === 'rtl';
     context.font = '600 26px system-ui, sans-serif';
-    context.fillText(caption, BUILD_PICTURE_WIDTH - PADDING, middle);
+    drawText(context, caption, rightToLeft ? PADDING : BUILD_PICTURE_WIDTH - PADDING, middle, endEdge(direction), direction);
     const captionWidth = caption ? context.measureText(caption).width + PADDING : 0;
-    context.textAlign = 'left';
     context.font = '700 30px system-ui, sans-serif';
-    context.fillText(fit(context, title, BUILD_PICTURE_WIDTH - 2 * PADDING - captionWidth), PADDING, middle);
+    drawText(context, fit(context, title, BUILD_PICTURE_WIDTH - 2 * PADDING - captionWidth), rightToLeft ? BUILD_PICTURE_WIDTH - PADDING : PADDING, middle, startEdge(direction), direction);
 
     return new Promise((resolve, reject) => {
         canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('the picture could not be drawn'))), 'image/png');

@@ -1,7 +1,7 @@
 import { VILLAGE_PALETTE } from '../../core/building/VillagePalette.js';
 import { toCssHex } from '../../core/building/ColorHex.js';
 import { ref, computed } from 'vue';
-import { t } from '../i18n/i18n.js';
+import { readingArrowKey, t } from '../i18n/i18n.js';
 
 // A row of the village colour palette (core/building/VillagePalette.js). Clicking a
 // swatch emits its colour; `selected` (0xRRGGBB or null) marks the one in use.
@@ -32,7 +32,8 @@ export default {
             Home: () => 0, End: () => swatches.length - 1
         };
         function onKeydown(event, index) {
-            const move = MOVES[event.key];
+            // The row is mirrored right to left, so Left and Right follow it.
+            const move = MOVES[readingArrowKey(event.key)];
             if (!move) return;
             event.preventDefault();
             const next = Math.min(swatches.length - 1, Math.max(0, move(index)));

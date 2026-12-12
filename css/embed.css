@@ -61,7 +61,7 @@ html, body, #app {
 .embed-hint {
     position: absolute;
     top: 0.6rem;
-    left: 0.6rem;
+    inset-inline-start: 0.6rem;
     margin: 0;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;

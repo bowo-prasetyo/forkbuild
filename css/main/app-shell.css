@@ -104,7 +104,7 @@ html, body {
     display: none;
     position: absolute;
     top: calc(100% + 0.4rem);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 100;
     min-width: 14rem;
     padding: 0.5rem;
@@ -144,7 +144,7 @@ html, body {
 }
 
 .look-choice-label {
-    margin-right: 0.25rem;
+    margin-inline-end: 0.25rem;
     color: var(--ink-soft);
     font-size: 0.9rem;
 }
@@ -215,8 +215,7 @@ html, body {
 .page-loading {
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     z-index: 20;
     display: flex;
     flex-direction: column;
@@ -306,7 +305,7 @@ html, body {
 }
 
 .help-answers {
-    padding-left: 1.4rem;
+    padding-inline-start: 1.4rem;
 }
 
 .help-answer {
@@ -350,7 +349,7 @@ html, body {
 /* Areas marked experimental for 1.0 (ui/components/ExperimentalBanner.js). */
 .experimental-badge {
     display: inline-block;
-    margin-left: 0.35rem;
+    margin-inline-start: 0.35rem;
     padding: 0.05rem 0.4rem;
     border-radius: 999px;
     border: 1px solid var(--edge-amber);
@@ -431,14 +430,14 @@ html, body {
 
 
 /* A build's description with its formatting (ui/components/FormattedDescription.js). */
-.formatted-description { white-space: normal; text-align: left; }
+.formatted-description { white-space: normal; text-align: start; }
 .formatted-description > :first-child { margin-top: 0; }
 .formatted-description > :last-child { margin-bottom: 0; }
 .formatted-description-paragraph,
 .formatted-description-heading,
 .formatted-description-list { margin: 0 0 0.5em; }
 .formatted-description-heading { font-weight: 600; }
-.formatted-description-list { padding-left: 1.25em; }
+.formatted-description-list { padding-inline-start: 1.25em; }
 
 /* Tag suggestions in Document Properties (ui/components/MetadataEditorDialog.js). */
 /* Build Properties' Suggest a title / Suggest a description. */
@@ -470,7 +469,7 @@ html, body {
 }
 
 .not-found-view-editor {
-    margin-left: 1rem;
+    margin-inline-start: 1rem;
 }
 
 /* The page's own text, shown until the app has loaded (and read by search

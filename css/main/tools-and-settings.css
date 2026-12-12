@@ -16,7 +16,7 @@
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
     transition: background 0.1s, border-color 0.1s;
 }
 
@@ -89,7 +89,7 @@
 .world-item-dirty {
     color: var(--ink-amber);
     flex-shrink: 0;
-    margin-left: 0.35rem;
+    margin-inline-start: 0.35rem;
 }
 /* Operation Timeline (0.1.40) */
 .timeline-hint {
@@ -521,7 +521,7 @@
     flex: 1;
     min-width: 0;
     width: auto;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 /* World Residents: Add Resident Here / Remove Resident, or the reason
@@ -538,9 +538,9 @@
    bottom-center above the key prompts while its words are up. */
 .resident-speech-actions {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: 236px;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     z-index: 35;
     display: flex;
     flex-wrap: wrap;
@@ -669,7 +669,7 @@
 }
 
 .nearby-avatars-item-name .avatar-info-status-dot {
-    margin-right: 0.35rem;
+    margin-inline-end: 0.35rem;
 }
 
 .nearby-avatars-item-distance {
@@ -716,7 +716,7 @@
 }
 
 .your-data-count {
-    text-align: right;
+    text-align: end;
     color: var(--ink-subtle);
     white-space: nowrap;
 }
@@ -742,7 +742,7 @@
 
 .your-data-view ul {
     margin: 0.35rem 0;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
 }
 
 @media (max-width: 640px) {

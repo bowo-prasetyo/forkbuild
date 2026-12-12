@@ -34,7 +34,7 @@ export default {
             <h2 id="challenge-card-title" class="challenge-card-title">{{ title }}</h2>
             <p class="challenge-card-brief">{{ brief }}</p>
             <p v-if="twist" class="challenge-card-twist"><strong>{{ t('challenge.twistLabel') }}</strong> {{ twist }}</p>
-            <p class="challenge-card-tag">#{{ challenge.tag }}</p>
+            <p class="challenge-card-tag"><bdi>#{{ challenge.tag }}</bdi></p>
             <div class="challenge-card-actions">
                 <router-link :to="joinRoute" class="cta-button challenge-join">{{ t('challenge.join') }}</router-link>
                 <router-link :to="pageRoute" class="home-cta-secondary challenge-see-entries">{{ t('challenge.seeEntries') }}</router-link>
