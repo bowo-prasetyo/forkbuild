@@ -28,7 +28,7 @@ assert(say('peerConnections.connectingTo', { name: 'jonas' }) === 'Verbindung mi
 assert(say('buildTogether.opening', { name: 'Mira' }) === 'Das Bauwerk von Mira wird geöffnet …' && say('buildTogether.theirBuild') === 'das Bauwerk', '11. Collaborative builds use the documented term Bauwerk');
 assert(say('buildTogether.ended', { name: 'Mira' }) === 'Mira hat das gemeinsame Bauen beendet. Ihre Kopie bleibt geöffnet, aber Ihre Änderungen werden nicht mehr mit der anderen Person geteilt.', '12. The end notice avoids repeating a name');
 assert(say('builtWith.credited', { name: 'Mira' }) === 'Bei der Veröffentlichung dieses Bauwerks wird Mira als Mitwirkender genannt.', '13. The credit notice is concise and natural');
-assert(say('plainCommand.colour.terracotta') === 'Terrakotta', '14. Terracotta has its precise German colour name');
+assert(say('villagePalette.terracotta') === 'Terrakotta' && say('plainCommand.colour.terracotta') === 'Terrakotta, orange', '14. The palette shows the precise German colour name while search retains the familiar synonym');
 assert(say('compass.ne') === 'NO' && say('compass.e') === 'O', '15. Compass points');
 
 console.log('✅ All German locale tests passed.');
