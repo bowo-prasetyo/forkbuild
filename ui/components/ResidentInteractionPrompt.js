@@ -42,7 +42,7 @@ export default {
                 pointerEvents: 'none',
                 background: 'rgba(18, 18, 18, 0.92)',
                 border: '1px solid var(--line-strong)',
-                borderLeft: '3px solid #6f9b5a',
+                borderInlineStart: '3px solid #6f9b5a',
                 borderRadius: '4px',
                 padding: '6px 14px',
                 fontFamily: 'monospace',

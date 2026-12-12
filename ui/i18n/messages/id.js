@@ -78,6 +78,7 @@ export default Object.freeze({
     'language.reloadNote': 'Halaman dimuat ulang untuk menampilkan bahasa baru. Simpan pekerjaan Anda di Editor terlebih dahulu.',
     'language.current': 'Menampilkan: {language}',
     'language.pseudoNote': 'Pseudo-locale adalah bahasa Inggris dengan huruf beraksen, diberi tambahan dan tanda kurung. Teks yang masih tampak biasa belum disiapkan untuk diterjemahkan.',
+    'language.pseudoRtlNote': 'Pseudo-locale kanan-ke-kiri adalah bahasa Inggris dengan setiap kata dicerminkan, dan layar ditata dari kanan ke kiri seperti untuk bahasa Arab atau Ibrani. Teks yang masih tampak biasa belum disiapkan untuk diterjemahkan, dan bagian yang tidak tercermin belum siap untuk bahasa yang ditulis dari kanan ke kiri.',
     'language.helpTranslate': 'Untuk membantu menerjemahkan ForkBuild ke bahasa lain, lihat docs/Translating.md di kode sumber.',
     'language.unavailable': 'Pengaturan bahasa tidak tersedia di sini.',
     'look.label': 'Tampilan',

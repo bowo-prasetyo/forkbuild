@@ -116,3 +116,32 @@ export function applyDocumentLanguage(doc) {
     doc.documentElement.lang = locale.intlLocale || locale.code;
     doc.documentElement.dir = locale.dir;
 }
+
+// Whether the language showing now is written right to left (Arabic,
+// Hebrew), so the page is mirrored (<html dir="rtl">).
+export function isRightToLeft() {
+    return currentLocale().dir === 'rtl';
+}
+
+// Glyphs that point along the line of text, and the one each becomes on a
+// mirrored page: "▸" marks a closed section, "→" leads on, "↶" is undo.
+const MIRRORED_GLYPHS = Object.freeze({ '▸': '◂', '◂': '▸', '→': '←', '←': '→', '›': '‹', '‹': '›', '↶': '↷', '↷': '↶' });
+
+// `glyph`, pointing the way the language reads: as it is left to right,
+// mirrored right to left. For a glyph a template draws itself; stylesheets
+// use --closed-marker and --forward-arrow (css/main/direction.css), and a
+// message's own arrows are its translator's (docs/Translating.md). A glyph
+// for a way in the 3D world, like steering left, stays as it is.
+export function inlineGlyph(glyph) {
+    return isRightToLeft() ? MIRRORED_GLYPHS[glyph] || glyph : glyph;
+}
+
+// The arrow key that means `key` in reading order: on a mirrored page Left
+// steps forward and Right back, so lists and grids drawn right to left move
+// the way they look. Up, Down and every other key stay as they are.
+export function readingArrowKey(key, rightToLeft = isRightToLeft()) {
+    if (!rightToLeft) return key;
+    if (key === 'ArrowLeft') return 'ArrowRight';
+    if (key === 'ArrowRight') return 'ArrowLeft';
+    return key;
+}

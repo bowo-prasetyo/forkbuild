@@ -1,7 +1,7 @@
 import { describeLicense } from '../../application/document/LicenseLabels.js';
 import { describePlacementPolicy } from '../../application/document/PlacementPolicyLabels.js';
 import { LifecycleStatus } from '../../application/document/DocumentLifecycleStatus.js';
-import { displayText, t } from '../i18n/i18n.js';
+import { displayText, inlineGlyph, t } from '../i18n/i18n.js';
 import { descriptionPlainText, previewDescription } from '../../core/document/DescriptionMarkup.js';
 import FormattedDescription from './FormattedDescription.js';
 import { builtWithNames } from './remix/builtWithText.js';
@@ -81,6 +81,7 @@ export default {
     methods: {
         descriptionPlainText,
         t,
+        inlineGlyph,
         displayText,
         placementPolicyLabel(policy) {
             return t(describePlacementPolicy(policy || 'anyone'));
@@ -114,7 +115,7 @@ export default {
                     :title="descriptionPlainText(info.description) || info.title"
                     @click="$emit('toggle')"
                 >
-                    <span class="document-info-toggle-mark" aria-hidden="true">▸</span>
+                    <span class="document-info-toggle-mark" aria-hidden="true">{{ inlineGlyph('▸') }}</span>
                     <span class="document-info-compact-title">{{ info.title }}</span>
                 </button>
                 <span v-if="isDraft(info)" class="document-info-compact-draft" :title="displayText(info.statusLabel)">{{ t('documentInfo.draft') }}</span>
@@ -174,7 +175,7 @@ export default {
             >💬 {{ commentCount > 0 ? t('documentInfo.comments', { count: commentCount }) : t('documentInfo.commentFirst') }}</button>
             <div class="info-row" v-if="info.tags && info.tags.length > 0">
                 <span class="info-label">{{ t('documentInfo.tags') }}</span>
-                <span class="info-value">{{ info.tags.map((tag) => '#' + tag).join(' ') }}</span>
+                <span class="info-value"><bdi v-for="(tag, index) in info.tags" :key="tag">{{ index ? ' ' : '' }}#{{ tag }}</bdi></span>
             </div>
             <div class="info-row">
                 <span class="info-label">{{ t('documentInfo.license') }}</span>

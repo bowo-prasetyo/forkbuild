@@ -7,7 +7,7 @@ import { toCssHex, fromCssHex } from '../../core/building/ColorHex.js';
 import { sortOptionsByLabel } from '../../utils/sortOptionsByLabel.js';
 import { normalizeQuery, searchLibrary, textMatches } from '../../core/library/LibrarySearch.js';
 import { libraryCategoryName, libraryItemDescription, libraryItemName, libraryItemWords, librarySearchIgnoredWords } from '../i18n/libraryText.js';
-import { formatNumber, t } from '../i18n/i18n.js';
+import { formatNumber, readingArrowKey, t } from '../i18n/i18n.js';
 import { brickSizeLabel } from '../../core/building/BrickSize.js';
 
 // Exported (not just module-local) so tests/BuildLibraryUX.test.js can
@@ -118,8 +118,10 @@ export function foundIds(query, items, rules, ignoredWords) {
 
 // Keyboard moves in the brick grid: which tile `key` goes to from `id`, the
 // tiles being `groups` of ids, each section a grid `columns` wide. Left and
-// Right step along every tile in order; Up and Down keep the column, crossing
-// into the section above or below; Home and End go to the first and last.
+// Right step along every tile in order (`key` is in reading order: a
+// right-to-left page swaps them first, with readingArrowKey()); Up and Down
+// keep the column, crossing into the section above or below; Home and End go
+// to the first and last.
 // Null for any other key; `id` itself where there is nowhere to go.
 export function gridNeighbor(groups, id, key, columns = 2) {
     const sections = groups.filter((ids) => ids.length > 0);
@@ -729,7 +731,7 @@ export default {
             focusTile(`[data-brick-id="${CSS.escape(id)}"]`);
         }
         function onBrickKeydown(event, id) {
-            const target = gridNeighbor(visibleBrickIds.value, id, event.key);
+            const target = gridNeighbor(visibleBrickIds.value, id, readingArrowKey(event.key));
             if (target === null) return;
             event.preventDefault();
             focusBrick(target);

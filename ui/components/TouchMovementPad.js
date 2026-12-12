@@ -4,7 +4,7 @@ import { AvatarContinuousMovementIntent } from '../../core/avatar/AvatarContinuo
 import { AvatarContinuousMovementMode } from '../../core/avatar/AvatarContinuousMovementMode.js';
 import { clampTouchJoystickOffset } from '../../core/avatar/TouchJoystickKeys.js';
 import { describeAnimalDecorationAction, describeVehicleStoreAction } from './avatarInteractionLabels.js';
-import { t } from '../i18n/i18n.js';
+import { inlineGlyph, t } from '../i18n/i18n.js';
 import { AvatarSwimMode } from '../../core/avatar/AvatarSwimming.js';
 
 // World View's on-screen controls for touch screens: a joystick for W/A/S/D
@@ -120,6 +120,7 @@ export default {
 
         return {
             t,
+            inlineGlyph,
             thumb, mounted, mountVisible, store, animalVisible, decoration, swimming,
             cruise, tapCruise,
             onStickDown, onStickMove, onStickUp, holdButton, releaseButton, tapButton
@@ -155,7 +156,7 @@ export default {
                         class="touch-pad-btn touch-pad-btn--small"
                         :aria-label="t('touchMovementPad.olderStoredVehicle')"
                         @click="tapButton('[')"
-                    >‹</button>
+                    >{{ inlineGlyph('‹') }}</button>
                     <button
                         type="button"
                         class="touch-pad-btn"
@@ -167,7 +168,7 @@ export default {
                         class="touch-pad-btn touch-pad-btn--small"
                         :aria-label="t('touchMovementPad.newerStoredVehicle')"
                         @click="tapButton(']')"
-                    >›</button>
+                    >{{ inlineGlyph('›') }}</button>
                 </div>
                 <button
                     v-if="animalVisible"
@@ -188,6 +189,8 @@ export default {
                     @click="$emit('decorate')"
                 >{{ decoration.action === 'decorate' ? t('touchMovementPad.decorate') : t('touchMovementPad.undoDecoration') }}</button>
                 <template v-if="mounted">
+                    <!-- Steering turns the vehicle's way in the world, so its
+                         glyphs stay as they are on a mirrored page. -->
                     <button
                         type="button"
                         class="touch-pad-btn"

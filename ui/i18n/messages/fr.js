@@ -81,6 +81,7 @@ export default Object.freeze({
     'language.reloadNote': 'La page se recharge pour afficher la nouvelle langue. Enregistrez d’abord votre travail dans l’Éditeur.',
     'language.current': 'Affichage : {language}',
     'language.pseudoNote': 'La pseudo-langue est de l’anglais avec des lettres accentuées, allongé et entre crochets. Un texte qui reste normal n’a pas encore été préparé pour la traduction.',
+    'language.pseudoRtlNote': 'La pseudo-langue de droite à gauche est de l’anglais dont chaque mot est inversé, avec des écrans disposés de droite à gauche comme pour l’arabe ou l’hébreu. Un texte qui reste normal n’a pas encore été préparé pour la traduction, et une partie qui n’est pas inversée n’est pas encore prête pour les langues qui s’écrivent de droite à gauche.',
     'language.helpTranslate': 'Pour aider à traduire ForkBuild dans une autre langue, consultez docs/Translating.md dans le code source.',
     'language.unavailable': 'Le réglage de la langue n’est pas disponible ici.',
     'look.label': 'Apparence',

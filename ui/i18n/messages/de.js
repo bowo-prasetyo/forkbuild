@@ -81,6 +81,7 @@ export default Object.freeze({
     'language.reloadNote': 'Die Seite wird neu geladen, um die neue Sprache anzuzeigen. Speichern Sie vorher Ihre Arbeit im Editor.',
     'language.current': 'Angezeigt: {language}',
     'language.pseudoNote': 'Die Pseudo-Locale ist Englisch mit Akzentbuchstaben, aufgefüllt und in Klammern. Text, der noch normal erscheint, ist noch nicht für die Übersetzung vorbereitet.',
+    'language.pseudoRtlNote': 'Die Rechts-nach-links-Pseudo-Locale ist Englisch mit gespiegelten Wörtern, von rechts nach links angeordnet wie für Arabisch oder Hebräisch. Text, der noch normal erscheint, ist noch nicht für die Übersetzung vorbereitet, und ein Bereich, der nicht gespiegelt ist, ist noch nicht für Sprachen bereit, die von rechts nach links geschrieben werden.',
     'language.helpTranslate': 'Wenn Sie helfen möchten, ForkBuild in eine andere Sprache zu übersetzen, lesen Sie docs/Translating.md im Quellcode.',
     'language.unavailable': 'Die Spracheinstellung ist hier nicht verfügbar.',
     'look.label': 'Aussehen',

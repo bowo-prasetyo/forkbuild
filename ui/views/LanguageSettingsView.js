@@ -32,7 +32,12 @@ export default {
         const translatorLocales = computed(() => availableLocales()
             .filter((locale) => locale.pseudo)
             .map((locale) => ({ value: locale.code, label: locale.name })));
-        const showsPseudo = computed(() => Boolean(currentLocale().pseudo));
+        // What the pseudo-locale showing now does, when one is.
+        const pseudoNote = computed(() => {
+            const locale = currentLocale();
+            if (!locale.pseudo) return null;
+            return locale.dir === 'rtl' ? 'language.pseudoRtlNote' : 'language.pseudoNote';
+        });
         const changed = computed(() => selected.value !== (findLocale(saved) ? findLocale(saved).code : AUTOMATIC));
 
         async function save() {
@@ -51,7 +56,7 @@ export default {
         }
 
         return {
-            t, AUTOMATIC, selected, languages, translatorLocales, browserLocale, showsPseudo, changed, save,
+            t, AUTOMATIC, selected, languages, translatorLocales, browserLocale, pseudoNote, changed, save,
             available: Boolean(languageSettingsStore),
             currentName: currentLocale().name
         };
@@ -72,7 +77,7 @@ export default {
                     </optgroup>
                 </select>
                 <p class="form-hint form-hint--neutral">{{ t('language.reloadNote') }}</p>
-                <p v-if="showsPseudo" class="form-hint form-hint--neutral">{{ t('language.pseudoNote') }}</p>
+                <p v-if="pseudoNote" class="form-hint form-hint--neutral">{{ t(pseudoNote) }}</p>
                 <button type="button" class="action-btn action-btn--primary" :disabled="!changed" @click="save">{{ t('language.save') }}</button>
                 <p class="form-hint form-hint--neutral">{{ t('language.helpTranslate') }}</p>
             </div>

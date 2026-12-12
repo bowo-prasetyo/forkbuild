@@ -1,8 +1,8 @@
 # Translating ForkBuild
 
 ForkBuild can be shown in another language: every page's text is a message
-(`ui/i18n/`), chosen on the **Language** page, with a pseudo-locale for
-finding text that isn't ready. It ships in English, German, Spanish,
+(`ui/i18n/`), chosen on the **Language** page, with two pseudo-locales for
+finding text and screens that aren't ready. It ships in English, German, Spanish,
 French, Bahasa Indonesia, Japanese, Korean, Brazilian Portuguese and Simplified
 Chinese; the table below lists the few things that stay in the language they were written
 in.
@@ -670,9 +670,64 @@ synthetic voice is cleaner than a person, so its numbers are a floor.
    checks).
 7. Choose the language on the **Language** page and look around the app.
 
-Right-to-left languages also need the stylesheet moved to logical
-properties (`margin-inline-start` rather than `margin-left`), which isn't
-done yet.
+A right-to-left language (Arabic, Hebrew, Persian, Urdu) needs nothing more
+from the code: give it `dir: 'rtl'` and every page mirrors (see "Right to
+left" below). Check its screens in the right-to-left pseudo-locale first,
+and turn round the arrows in its messages (see "Arrows" there).
+
+## Right to left
+
+A language whose entry in `LOCALES` says `dir: 'rtl'` shows every page
+mirrored: `<html dir="rtl">` (from `applyDocumentLanguage()` in
+`ui/i18n/i18n.js`, and in the HTML of its language page and guide pages),
+so text starts on the right, panels and buttons swap sides, and lists read
+from the right.
+
+- **Stylesheets** say start and end, never left and right:
+  `margin-inline-start`, `padding-inline-end`, `inset-inline-start`,
+  `border-inline-start`, `text-align: start`. A rule that must stay put
+  whatever the language keeps `left` or `right` with a
+  `/* physical: why */` comment on the same line: the compass (east is
+  always right), and the joystick, which follows the finger.
+  `tests/RightToLeft.test.js` fails on any other left or right. A sideways
+  move multiplies by `var(--inline-sign)` (`1`, or `-1` right to left), and
+  the glyphs a stylesheet draws come from `--forward-arrow` and
+  `--closed-marker` (`css/main/direction.css`). Styles set from JavaScript
+  follow the same rule (`insetInlineStart`, `marginInlineStart`).
+- **Glyphs in a template** that point along the line, such as "▸" on a
+  closed section, "→" between two states and "↶" for undo, go through
+  `inlineGlyph()` (`ui/i18n/i18n.js`), which mirrors them right to left.
+  A glyph for a way in the 3D world, such as steering left, stays as it is.
+- **Arrow keys** in a list or grid go through `readingArrowKey()`, so Left
+  steps forward on a mirrored page, as the tiles appear. Walking, steering
+  and the camera are the 3D world's left and right, and don't change.
+- **Pictures the app draws** (a build's picture, a video's strip and end
+  card, a speech bubble) are told the direction by their caller
+  (`currentLocale().dir`), and `renderer/canvasText.js` shapes each string
+  in its own direction, so an English title on an Arabic picture still
+  reads "My house!".
+- **The 3D world** isn't mirrored: the map, the compass and the scene are
+  the same for everyone.
+- **Hashtags and ids** written left to right (`#market-20261207`) are wrapped
+  in `<bdi>`, so a right-to-left page doesn't move their `#` to the end.
+
+**The right-to-left pseudo-locale.** **Language → For translators →
+Pseudo-locale, right to left** shows the app in English with every word
+mirrored (`⟦no dnuoS⟧`), laid out right to left. A screen that doesn't
+mirror isn't ready for Arabic; text that reads normally, left to right,
+still bypasses `t()`.
+
+**Arrows.** An arrow in a message points along the line of text: "Next →",
+"← Back", "Network Settings → Content Provider". A right-to-left
+translation turns it round: "→" becomes "←" and "←" becomes "→"; "›"
+becomes "‹". The Align buttons' "← Left" and "Right →" are the exception:
+they point along the 3D world's X axis, which isn't mirrored, so they stay.
+
+**Not done yet.** Text people write themselves (build titles,
+descriptions, names, chat) takes the page's direction, so an English title
+ending in "!" shows the "!" first on a right-to-left page. Giving it its own
+direction (`dir="auto"`) is the next step. No right-to-left language ships
+yet.
 
 ## For developers: making text translatable
 
@@ -691,7 +746,8 @@ done yet.
   shows every translated message accented, padded and bracketed:
   `⟦Šöüñð öñ ~~~⟧`. Plain English that is left shows text still written
   into a component. A cut-off bracket shows a layout too narrow for a longer
-  translation.
+  translation. Check a new screen in the right-to-left pseudo-locale too,
+  and write its styles with start and end (see "Right to left" above).
 
 ## For developers: text from `core/` and `application/`
 

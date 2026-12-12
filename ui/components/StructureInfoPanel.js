@@ -1,6 +1,6 @@
 import { SpatialBounds } from '../../core/world/SpatialBounds.js';
 import { describeBlueprintFingerprint } from '../../core/building/BlueprintFingerprint.js';
-import { displayText, formatDate, t } from '../i18n/i18n.js';
+import { displayText, formatDate, inlineGlyph, t } from '../i18n/i18n.js';
 import { libraryCategoryName, libraryItemDescription, libraryItemName } from '../i18n/libraryText.js';
 import { describeBlueprintSimilarity } from '../../core/building/BlueprintSimilarity.js';
 
@@ -213,6 +213,7 @@ export default {
     },
     methods: {
         t,
+        inlineGlyph,
         libraryItemName,
         libraryItemDescription,
         libraryCategoryName,
@@ -353,7 +354,7 @@ export default {
                         :aria-expanded="claimsExpanded"
                         @click="claimsExpanded = !claimsExpanded"
                     >
-                        {{ claimsExpanded ? '▾' : '▸' }} {{ t('structureInfo.attributionClaims', { count: allClaims.length }) }}
+                        {{ claimsExpanded ? '▾' : inlineGlyph('▸') }} {{ t('structureInfo.attributionClaims', { count: allClaims.length }) }}
                     </button>
                     <ul v-if="claimsExpanded" class="naming-panel-list">
                         <li v-for="claim in allClaims" :key="claim.id" class="naming-panel-item">
@@ -378,7 +379,7 @@ export default {
                         :aria-expanded="lineageExpanded"
                         @click="lineageExpanded = !lineageExpanded"
                     >
-                        {{ lineageExpanded ? '▾' : '▸' }} {{ t('structureInfo.possibleLineage') }}
+                        {{ lineageExpanded ? '▾' : inlineGlyph('▸') }} {{ t('structureInfo.possibleLineage') }}
                     </button>
                     <div v-if="lineageExpanded">
                         <p v-if="hasCycleWarning" class="form-hint form-hint--neutral">

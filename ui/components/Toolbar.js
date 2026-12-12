@@ -451,8 +451,13 @@ export default {
             if (!fileOpen.value) {
                 const rect = event?.currentTarget?.getBoundingClientRect?.();
                 const viewportWidth = typeof window === 'undefined' ? Infinity : window.innerWidth;
+                // Lined up with the button's start edge: its left, or on a
+                // right-to-left page its right.
+                const rightToLeft = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+                const side = rightToLeft ? 'right' : 'left';
+                const start = rightToLeft ? viewportWidth - rect?.right : rect?.left;
                 fileMenuStyle.value = rect
-                    ? { top: `${Math.round(rect.bottom + 6)}px`, left: `${Math.round(Math.max(8, Math.min(rect.left, viewportWidth - 180)))}px` }
+                    ? { top: `${Math.round(rect.bottom + 6)}px`, [side]: `${Math.round(Math.max(8, Math.min(start, viewportWidth - 180)))}px` }
                     : {};
             }
             fileOpen.value = !fileOpen.value;

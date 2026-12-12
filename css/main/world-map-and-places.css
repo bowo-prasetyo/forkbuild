@@ -140,7 +140,7 @@
    action style that could read as something more than "move my own
    camera over there." */
 .world-collaborator-indicator-follow {
-    margin-left: auto;
+    margin-inline-start: auto;
     padding: 0.1rem 0.4rem;
     background: transparent;
     border: 1px solid var(--line-strong);
@@ -187,7 +187,7 @@
 }
 
 .world-map-toolbar .action-btn:last-child {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .world-map-svg {
@@ -468,14 +468,14 @@
    working unchanged: it targets this one wrapper instead of many
    siblings, and every click inside it still reaches its target exactly
    as before. */
-/* 0.9.655 — padding-right widened 0.25rem -> 1.0625rem, matching
+/* 0.9.655 — padding-inline-end widened 0.25rem -> 1.0625rem, matching
    .sidebar-scroll above: an overlay scrollbar reserves no layout width
    of its own, so this wrapper must declare its own clearance. */
 .world-view-overlay-scroll {
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 1.0625rem;
+    padding-inline-end: 1.0625rem;
 }
 
 /* The three PRIMARY modes — Explore / Map / Places — replacing the
@@ -518,7 +518,7 @@
     color: var(--ink-soft);
     font-size: 0.82rem;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 
@@ -543,7 +543,8 @@
 }
 
 .collapsible-section-body {
-    padding: 0.25rem 0 0.25rem 1.3rem;
+    padding-block: 0.25rem;
+    padding-inline: 1.3rem 0;
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -652,7 +653,7 @@
     padding: 0.6rem 0 0.2rem;
     color: var(--ink-subtle);
     font-size: 0.78rem;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 

@@ -19,7 +19,7 @@
 // Emits publish-name/retract-name/set-preferred-name/clear-preferred-name
 // with the raw arguments the host's session calls need — never calls
 // the session directly.
-import { formatDate, t } from '../i18n/i18n.js';
+import { formatDate, inlineGlyph, t } from '../i18n/i18n.js';
 import { useWritableNetworks } from './networkWriters/useWritableNetworks.js';
 import { sortOptionsByLabel } from '../../utils/sortOptionsByLabel.js';
 
@@ -224,6 +224,7 @@ export default {
     },
     methods: {
         t,
+        inlineGlyph,
         formatAuthor(identityId) {
             if (!identityId) return t('placeNamingPanel.unknown');
             return identityId.length > 16 ? `${identityId.slice(0, 12)}…` : identityId;
@@ -400,7 +401,7 @@ export default {
                     :aria-expanded="advancedExpanded"
                     @click="advancedExpanded = !advancedExpanded"
                 >
-                    {{ advancedExpanded ? '▾' : '▸' }} {{ t('placeNamingPanel.more') }}
+                    {{ advancedExpanded ? '▾' : inlineGlyph('▸') }} {{ t('placeNamingPanel.more') }}
                 </button>
 
                 <template v-if="advancedExpanded">

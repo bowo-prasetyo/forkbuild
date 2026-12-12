@@ -2709,6 +2709,17 @@ those names; tests/VillageLook.test.js checks their contrast in both looks,
 and that no stylesheet draws a colour of its own that the dark look would
 miss.
 
+Rules say start and end, never left and right (`margin-inline-start`,
+`inset-inline-end`, `text-align: start`), so a right-to-left language
+mirrors every page: `<html dir>` follows the chosen language
+(`applyDocumentLanguage()` in ui/i18n/i18n.js), and css/main/direction.css,
+imported right after theme.css, gives what start and end can't say:
+`--inline-sign` for a sideways move, and the glyphs `--forward-arrow` and
+`--closed-marker`. The few rules that stay put whatever the language (the
+compass, the joystick) say why in a `/* physical: … */` comment;
+tests/RightToLeft.test.js checks the rest, and docs/Translating.md ("Right to
+left") covers glyphs, arrow keys and drawn text.
+
 The dark look redefines every name, once under
 `@media (prefers-color-scheme: dark)` for `:root:not([data-look="light"])`
 and again, identically, for `:root[data-look="dark"]`. The choice

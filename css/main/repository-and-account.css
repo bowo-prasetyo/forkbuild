@@ -152,7 +152,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem 0.5rem;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     max-width: 100%;
@@ -270,7 +271,8 @@
     align-items: center;
     gap: 0.45rem;
     max-width: 14rem;
-    padding: 0.2rem 0.6rem 0.2rem 0.25rem;
+    padding-block: 0.2rem;
+    padding-inline: 0.25rem 0.6rem;
     background: var(--surface);
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -315,7 +317,7 @@
     display: none;
     position: absolute;
     top: calc(100% + 0.4rem);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 100;
     min-width: 12rem;
     padding: 0.4rem;
@@ -339,7 +341,7 @@
     color: var(--ink);
     font: inherit;
     font-size: 0.9rem;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     cursor: pointer;
 }
@@ -473,7 +475,7 @@
     color: var(--ink);
     font-size: 0.85rem;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
 }
 
 .identity-list-item:hover {
@@ -540,7 +542,7 @@
 
 /* Key Protection (LoginModal/UserWidget, 0.2.47) */
 .identity-lock-icon {
-    margin-right: 0.3rem;
+    margin-inline-end: 0.3rem;
 }
 
 .identity-unlock-form {
@@ -671,7 +673,7 @@
 .publication-badge {
     color: var(--accent-ink);
     font-weight: 600;
-    margin-right: 0.35rem;
+    margin-inline-end: 0.35rem;
 }
 
 .publication-description {
@@ -916,7 +918,7 @@
 }
 
 .publication-table th {
-    text-align: left;
+    text-align: start;
     padding: 0.5rem 0.75rem;
     color: var(--ink-subtle);
     font-size: 0.75rem;

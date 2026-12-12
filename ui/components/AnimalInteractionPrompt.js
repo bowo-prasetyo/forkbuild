@@ -94,7 +94,7 @@ export default {
                 :style="{
                     background: 'rgba(18, 18, 18, 0.92)',
                     border: '1px solid var(--line-strong)',
-                    borderLeft: '3px solid #b08d57',
+                    borderInlineStart: '3px solid #b08d57',
                     borderRadius: '4px',
                     padding: '6px 14px',
                     fontFamily: 'monospace',
@@ -108,7 +108,7 @@ export default {
                 :style="{
                     background: 'rgba(18, 18, 18, 0.92)',
                     border: '1px solid var(--line-strong)',
-                    borderLeft: '3px solid #8d6fb0',
+                    borderInlineStart: '3px solid #8d6fb0',
                     borderRadius: '4px',
                     padding: '6px 14px',
                     fontFamily: 'monospace',

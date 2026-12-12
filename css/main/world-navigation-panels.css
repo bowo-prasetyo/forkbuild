@@ -43,21 +43,21 @@
     line-height: 1;
 }
 
-.compass-indicator-tick--n { top: 1px; left: 50%; transform: translateX(-50%); }
-.compass-indicator-tick--s { bottom: 1px; left: 50%; transform: translateX(-50%); }
-.compass-indicator-tick--e { right: 1px; top: 50%; transform: translateY(-50%); }
-.compass-indicator-tick--w { left: 1px; top: 50%; transform: translateY(-50%); }
+.compass-indicator-tick--n { top: 1px; left: 50%; transform: translateX(-50%); /* physical: the compass: north is up, east is right */ }
+.compass-indicator-tick--s { bottom: 1px; left: 50%; transform: translateX(-50%); /* physical: the compass: north is up, east is right */ }
+.compass-indicator-tick--e { right: 1px; top: 50%; transform: translateY(-50%); /* physical: the compass: north is up, east is right */ }
+.compass-indicator-tick--w { left: 1px; top: 50%; transform: translateY(-50%); /* physical: the compass: north is up, east is right */ }
 
 /* The needle rotates around the dial's own center; its transform-origin
    stays the dial's midpoint regardless of the needle element's own
    height, so a heading of 0deg always points to the N tick above. */
 .compass-indicator-needle {
     position: absolute;
-    left: 50%;
+    left: 50%; /* physical: the compass needle turns about its centre */
     top: 50%;
     width: 2px;
     height: 10px;
-    margin-left: -1px;
+    margin-left: -1px; /* physical: the compass needle turns about its centre */
     margin-top: -10px;
     background: var(--accent);
     transform-origin: 50% 10px;
@@ -76,7 +76,7 @@
    one system. */
 .compass-indicator-marker {
     position: absolute;
-    left: 50%;
+    left: 50%; /* physical: the compass marker sits on its centre */
     top: 50%;
     width: 5px;
     height: 5px;
@@ -342,16 +342,16 @@
     padding: 0.5rem 0.6rem;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--line-strong);
+    border-inline-start: 3px solid var(--line-strong);
     border-radius: 4px;
 }
 
 .world-members-panel-item--owner {
-    border-left-color: var(--accent);
+    border-inline-start-color: var(--accent);
 }
 
 .world-members-panel-item--editor {
-    border-left-color: var(--edge-blue);
+    border-inline-start-color: var(--edge-blue);
 }
 
 .world-members-panel-item-info {
@@ -539,7 +539,7 @@
     background: none;
     border: none;
     padding: 0;
-    margin-left: 0.3rem;
+    margin-inline-start: 0.3rem;
     color: var(--accent-ink);
     font-size: inherit;
     text-decoration: underline;

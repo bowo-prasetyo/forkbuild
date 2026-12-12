@@ -201,7 +201,7 @@ export default {
                     <p class="challenge-brief">{{ view.brief }}</p>
                     <p v-if="view.twist" class="challenge-twist"><strong>{{ t('challenge.twistLabel') }}</strong> {{ view.twist }}</p>
                     <p v-if="view.seasonHint" class="form-hint form-hint--neutral challenge-season-hint">{{ view.seasonHint }}</p>
-                    <p class="challenge-card-tag">#{{ challenge.tag }}</p>
+                    <p class="challenge-card-tag"><bdi>#{{ challenge.tag }}</bdi></p>
                     <div class="challenge-card-actions">
                         <router-link v-if="view.open" :to="view.joinRoute" class="cta-button challenge-join" @click="revealFragment">{{ t('challenge.join') }}</router-link>
                         <router-link v-if="entries.length" :to="{ path: '/plaza/' + challenge.id }" class="home-cta-secondary challenge-plaza-link">{{ t('challenge.walkPlaza') }}</router-link>

@@ -129,7 +129,7 @@
     background: var(--surface-low);
     color: inherit;
     font: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 

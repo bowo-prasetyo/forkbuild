@@ -101,9 +101,9 @@
 
 .home-showcase-start {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     bottom: 1rem;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% * var(--inline-sign)));
     padding: 0.5rem 1.1rem;
     border-radius: 999px;
     background: var(--accent);
@@ -265,7 +265,7 @@
 .home-instruments .instruments-mark {
     display: inline-block;
     vertical-align: -0.15em;
-    margin-right: 0.3em;
+    margin-inline-end: 0.3em;
 }
 
 @media (max-width: 720px) {

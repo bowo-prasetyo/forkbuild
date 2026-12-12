@@ -145,7 +145,7 @@ export default {
                 padding: '6px 10px',
                 border: 'none',
                 borderRadius: '3px',
-                textAlign: 'left',
+                textAlign: 'start',
                 fontFamily: 'inherit',
                 fontSize: '13px',
                 cursor: enabled ? 'pointer' : 'not-allowed',
@@ -256,7 +256,7 @@ export default {
                                 {{ planned.label }}
                                 <span
                                     v-if="!planned.enabled && planned.reason"
-                                    :style="{ marginLeft: '8px', fontSize: '11px', color: 'var(--ink-amber)' }"
+                                    :style="{ marginInlineStart: '8px', fontSize: '11px', color: 'var(--ink-amber)' }"
                                 >— {{ planned.reason }}</span>
                             </span>
                         </button>
@@ -274,7 +274,7 @@ export default {
                                 {{ displayLabel(row.action) }}
                                 <span
                                     v-if="!actionEnabled(row.action) && reasonFor(row.action)"
-                                    :style="{ marginLeft: '8px', fontSize: '11px', color: 'var(--ink-amber)' }"
+                                    :style="{ marginInlineStart: '8px', fontSize: '11px', color: 'var(--ink-amber)' }"
                                 >— {{ reasonFor(row.action) }}</span>
                             </span>
                             <span

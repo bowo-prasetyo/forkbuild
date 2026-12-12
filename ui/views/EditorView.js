@@ -90,7 +90,7 @@ import { ImportDocumentUseCase } from '../../application/document/ImportDocument
 import { useStructureInspection } from './editorView/useStructureInspection.js';
 import { useSoundControls } from '../composables/useSoundControls.js';
 import SoundControl from '../components/SoundControl.js';
-import { displayText, errorText, t } from '../i18n/i18n.js';
+import { displayText, errorText, inlineGlyph, t } from '../i18n/i18n.js';
 import { buildDescriptionText } from '../i18n/buildDescriptionText.js';
 import VoicePanel from '../components/VoicePanel.js';
 import { useVoiceCommands } from '../voice/useVoiceCommands.js';
@@ -156,14 +156,14 @@ export default {
                             :disabled="!historyButtons.undo.enabled"
                             :title="historyButtons.undo.title"
                             @click="runAction('history.undo')"
-                        ><span aria-hidden="true">↶</span> {{ t('toolbar.undo') }}</button>
+                        ><span aria-hidden="true">{{ inlineGlyph('↶') }}</span> {{ t('toolbar.undo') }}</button>
                         <button
                             type="button"
                             class="toolbar-redo"
                             :disabled="!historyButtons.redo.enabled"
                             :title="historyButtons.redo.title"
                             @click="runAction('history.redo')"
-                        ><span aria-hidden="true">↷</span> {{ t('toolbar.redo') }}</button>
+                        ><span aria-hidden="true">{{ inlineGlyph('↷') }}</span> {{ t('toolbar.redo') }}</button>
                     </div>
                 </template>
             </Toolbar>
@@ -2192,6 +2192,7 @@ export default {
 
         return {
             t,
+            inlineGlyph,
             displayText,
             buildDescriptionNote,
             ...voiceCommands,

@@ -34,7 +34,7 @@ export default {
                 // alike (a fixed dark background left --ink's dark text unreadable).
                 background: 'var(--surface)',
                 border: '1px solid var(--line-strong)',
-                borderLeft: '3px solid var(--accent)',
+                borderInlineStart: '3px solid var(--accent)',
                 borderRadius: '4px',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.18)',
                 padding: '6px 14px',

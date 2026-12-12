@@ -78,6 +78,7 @@ export default Object.freeze({
     'language.reloadNote': '新しい言語を表示するためにページが再読み込みされます。先にエディターで作業を保存してください。',
     'language.current': '表示中: {language}',
     'language.pseudoNote': '疑似ロケールは、アクセント付きの文字に置き換え、長さを水増しして括弧で囲んだ英語です。普通の文字のまま表示されるテキストは、まだ翻訳の準備ができていません。',
+    'language.pseudoRtlNote': '右から左の疑似ロケールは、単語ごとに左右を反転させた英語で、アラビア語やヘブライ語のように画面を右から左に配置します。普通の文字のまま表示される部分はまだ翻訳の準備ができておらず、反転していない部分は右から左に書く言語にまだ対応していません。',
     'language.helpTranslate': 'ForkBuildを他の言語に翻訳するのを手伝うには、ソースコードの docs/Translating.md をご覧ください。',
     'language.unavailable': 'ここでは言語設定を利用できません。',
     'look.label': '見た目',

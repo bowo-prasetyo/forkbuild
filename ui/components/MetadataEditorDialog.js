@@ -200,7 +200,7 @@ export default {
                         type="button"
                         class="action-btn metadata-editor-tag-suggestion"
                         @click="addTag(tag)"
-                    >#{{ tag }}</button>
+                    ><bdi>#{{ tag }}</bdi></button>
                 </div>
 
                 <label class="form-field">

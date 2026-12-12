@@ -1,0 +1,20 @@
+/* Writing direction. Rules say start and end, not left and right
+   (margin-inline-start, inset-inline-end, text-align: start), so a
+   right-to-left language such as Arabic mirrors the page: <html dir> comes
+   from the chosen language (ui/i18n/i18n.js). A rule that must stay put
+   whatever the language, such as the compass's east, keeps left or right and
+   says why in a "physical:" comment on the same line; tests/RightToLeft.test.js
+   checks every other rule. What CSS can't say with start and end reads these:
+   --inline-sign multiplies a sideways move (translateX), and the two glyphs
+   point forward and at a closed section. */
+:root {
+    --inline-sign: 1;
+    --forward-arrow: '→';
+    --closed-marker: '▸';
+}
+
+:root[dir="rtl"] {
+    --inline-sign: -1;
+    --forward-arrow: '←';
+    --closed-marker: '◂';
+}

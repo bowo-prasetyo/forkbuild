@@ -13,7 +13,7 @@ import PublicationShareLink from './PublicationShareLink.js';
 import CommentaryDistributionPicker, { commentarySavedText } from './CommentaryDistributionPicker.js';
 import CommentaryNetworkDistribution from './CommentaryNetworkDistribution.js';
 import { remotePinningDraftFromSettings } from '../../application/ipfs/IpfsRemotePinningDraft.js';
-import { errorText, t } from '../i18n/i18n.js';
+import { errorText, inlineGlyph, t } from '../i18n/i18n.js';
 import IdentityName from './IdentityName.js';
 import NameNeededNotice from './NameNeededNotice.js';
 
@@ -415,6 +415,7 @@ export default {
     },
     methods: {
         t,
+        inlineGlyph,
         commentarySavedText,
         readSessionIdentity() {
             let identityId = null;

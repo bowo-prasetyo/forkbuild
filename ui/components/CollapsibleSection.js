@@ -17,6 +17,8 @@
 // People) — see ui/views/WorldView.js's own Explore-mode content —
 // but intentionally generic: nothing here mentions places, landmarks,
 // or people.
+import { inlineGlyph } from '../i18n/i18n.js';
+
 export default {
     name: 'CollapsibleSection',
     props: {
@@ -37,6 +39,7 @@ export default {
     },
     emits: ['toggle'],
     methods: {
+        inlineGlyph,
         onToggleClick() {
             this.$emit('toggle', !this.collapsed);
         }
@@ -49,7 +52,7 @@ export default {
                 :aria-expanded="!collapsed"
                 @click="onToggleClick"
             >
-                <span class="collapsible-section-caret">{{ collapsed ? '▸' : '▾' }}</span>
+                <span class="collapsible-section-caret">{{ collapsed ? inlineGlyph('▸') : '▾' }}</span>
                 <span class="collapsible-section-title">{{ title }}</span>
                 <span v-if="count !== null" class="collapsible-section-count">{{ count }}</span>
             </button>

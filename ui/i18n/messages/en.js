@@ -1,7 +1,9 @@
 // English, the source language: every key the app uses is defined here, and
 // every other locale is checked against it (tests/I18n.test.js).
 // Keys are grouped by the screen or component they belong to. See
-// docs/Translating.md before adding or changing a message.
+// docs/Translating.md before adding or changing a message. An arrow in a
+// message points along the line of text ("Next →", "Network Settings →
+// Content Provider"): a right-to-left language turns it round, to ←.
 export default Object.freeze({
     // The header and navigation on every page (ui/App.js).
     'app.menu.open': 'Menu',
@@ -80,6 +82,7 @@ export default Object.freeze({
     'language.reloadNote': 'The page reloads to show the new language. Save your work in the Editor first.',
     'language.current': 'Showing: {language}',
     'language.pseudoNote': 'The pseudo-locale is English with accented letters, padded and bracketed. Text that still appears plain has not been prepared for translation yet.',
+    'language.pseudoRtlNote': 'The right-to-left pseudo-locale is English with every word mirrored, and the screens laid out right to left as for Arabic or Hebrew. Text that still reads normally has not been prepared for translation yet, and a part that is not mirrored is not ready for right-to-left languages.',
     'language.helpTranslate': 'To help translate ForkBuild into another language, see docs/Translating.md in the source code.',
     'language.unavailable': 'The language setting is unavailable here.',
     'look.label': 'Look',
@@ -1049,6 +1052,8 @@ export default Object.freeze({
     'createBlueprint.create': 'Create Blueprint',
 
     // Editor: the Align and Distribute buttons (ui/components/AlignmentPanel.js).
+    // The arrows point along the 3D world's X axis, which isn't mirrored, so
+    // they stay as they are in a right-to-left language.
     'alignmentPanel.xMin': '← Left',
     'alignmentPanel.xMin.hint': 'Align left edges (world X minimum)',
     'alignmentPanel.xCenter': 'Center X',

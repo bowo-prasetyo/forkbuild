@@ -82,6 +82,7 @@ export default Object.freeze({
     'language.reloadNote': 'La página se vuelve a cargar para mostrar el nuevo idioma. Guarde primero su trabajo en el Editor.',
     'language.current': 'Mostrando: {language}',
     'language.pseudoNote': 'La pseudolocalización es inglés con letras acentuadas, alargado y entre corchetes. El texto que todavía aparece normal aún no está preparado para traducirse.',
+    'language.pseudoRtlNote': 'La pseudolocalización de derecha a izquierda es inglés con cada palabra reflejada, y las pantallas dispuestas de derecha a izquierda como para el árabe o el hebreo. El texto que todavía aparece normal aún no está preparado para la traducción, y una parte que no se refleja aún no está lista para los idiomas que se escriben de derecha a izquierda.',
     'language.helpTranslate': 'Para ayudar a traducir ForkBuild a otro idioma, consulte docs/Translating.md en el código fuente.',
     'language.unavailable': 'La configuración de idioma no está disponible aquí.',
     'look.label': 'Aspecto',

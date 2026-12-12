@@ -81,6 +81,7 @@ export default Object.freeze({
     'language.reloadNote': '页面会重新加载以显示新语言。请先在编辑器中保存你的作品。',
     'language.current': '当前显示：{language}',
     'language.pseudoNote': '伪语言是带重音字母、经过填充并加上括号的英语。仍以普通样式显示的文字，说明还没有为翻译做好准备。',
+    'language.pseudoRtlNote': '从右到左的伪语言是每个单词都左右翻转的英语，界面像阿拉伯语或希伯来语那样从右到左排列。仍以普通样式显示的文字，说明还没有为翻译做好准备；没有翻转的部分，说明还不适合从右到左书写的语言。',
     'language.helpTranslate': '如果想帮助把 ForkBuild 翻译成其他语言，请参阅源代码中的 docs/Translating.md。',
     'language.unavailable': '此处无法使用语言设置。',
     'look.label': '外观',

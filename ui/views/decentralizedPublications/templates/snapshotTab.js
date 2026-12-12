@@ -185,7 +185,7 @@ export const snapshotTabTemplate = `<div v-show="entry.detailsTab === 'snapshot'
                                     <ul class="replica-knowledge-claim-list">
                                         <li v-for="(item, index) in peerPossessionObservationDetailsView(entry).entries" :key="index" class="replica-knowledge-claim">
                                             <button class="action-btn action-btn--secondary" @click="togglePeerPossessionObservationHistoryEntry(entry, index)">
-                                                {{ formatWhen(item.observedAt) }} — {{ displayText(peerPossessionRowLabel(item.peerId)) }} → {{ displayText(item.stateShortLabel) }}
+                                                {{ formatWhen(item.observedAt) }} — {{ displayText(peerPossessionRowLabel(item.peerId)) }} {{ inlineGlyph('→') }} {{ displayText(item.stateShortLabel) }}
                                             </button>
                                             <dl v-if="isPeerPossessionObservationHistoryEntryExpanded(entry, index)" class="evidence-fields">
                                                 <div class="evidence-field">
@@ -231,7 +231,7 @@ export const snapshotTabTemplate = `<div v-show="entry.detailsTab === 'snapshot'
                                     <ul class="replica-knowledge-claim-list">
                                         <li v-for="(item, index) in materializationHistoryDetailsView(entry).entries" :key="index" class="replica-knowledge-claim">
                                             <button class="action-btn action-btn--secondary" @click="toggleMaterializationHistoryEntry(entry, index)">
-                                                {{ formatWhen(item.observedAt) }} — {{ displayText(item.sourceLabel) }} → {{ displayText(item.outcomeShortLabel) }}
+                                                {{ formatWhen(item.observedAt) }} — {{ displayText(item.sourceLabel) }} {{ inlineGlyph('→') }} {{ displayText(item.outcomeShortLabel) }}
                                             </button>
                                             <dl v-if="isMaterializationHistoryEntryExpanded(entry, index)" class="evidence-fields">
                                                 <div class="evidence-field">

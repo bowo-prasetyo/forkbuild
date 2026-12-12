@@ -7,7 +7,7 @@ import { embedCode } from '../../core/app/ForkBuildAppLinks.js';
 import { challengeOfTags } from '../../core/challenge/BuildChallenge.js';
 import { challengeThemeTitle } from './challenge/challengeText.js';
 import BuildVideoDialog from './buildVideo/BuildVideoDialog.js';
-import { displayText, t } from '../i18n/i18n.js';
+import { currentLocale, displayText, t } from '../i18n/i18n.js';
 
 const FEEDBACK = Object.freeze({
     shared: 'share.shared',
@@ -193,7 +193,8 @@ export default {
                     registry: new CreateBrickRegistryUseCase().execute(),
                     title,
                     // Who built it travels with the picture, as with a video.
-                    caption: build.metadata.author ? t('share.pictureCaptionBy', { author: build.metadata.author }) : t('share.pictureCaption')
+                    caption: build.metadata.author ? t('share.pictureCaptionBy', { author: build.metadata.author }) : t('share.pictureCaption'),
+                    direction: currentLocale().dir
                 });
                 downloadBlob(blob, pictureFileName(title));
                 pictureState.value = 'saved';
