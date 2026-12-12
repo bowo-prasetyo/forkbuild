@@ -200,12 +200,15 @@ function placeholders(text) {
     console.log('✓ the language setting is read leniently and kept on this device');
 }
 
-// The Language page saves the choice and reloads, and only then.
+// The Language page saves the choice, waits for it to be on disk, and only
+// then reloads.
 {
     const storage = new InMemoryStorageProvider();
     const languageSettingsStore = new LanguageSettingsStore({ storageProvider: storage });
     let reloads = 0;
-    const view = mountComponent(LanguageSettingsView, { languageSettingsStore, reloadPage: () => { reloads += 1; } });
+    const order = [];
+    const flushStorage = async () => { order.push(`flush ${languageSettingsStore.get().locale}`); };
+    const view = mountComponent(LanguageSettingsView, { languageSettingsStore, flushStorage, reloadPage: () => { reloads += 1; order.push('reload'); } });
     assert(view.available, 'the page works with a store');
     assert(view.selected.value === view.AUTOMATIC, 'with nothing saved, the browser decides');
     assert(!view.changed.value, 'nothing to save yet');
@@ -215,19 +218,27 @@ function placeholders(text) {
 
     view.selected.value = PSEUDO_LOCALE;
     assert(view.changed.value, 'a different choice can be saved');
-    view.save();
+    await view.save();
     assert(languageSettingsStore.get().locale === PSEUDO_LOCALE && reloads === 1, 'saving stores the choice and reloads');
+    assert(JSON.stringify(order) === JSON.stringify([`flush ${PSEUDO_LOCALE}`, 'reload']), `the choice is flushed to disk before the reload (${order})`);
 
-    const reopened = mountComponent(LanguageSettingsView, { languageSettingsStore, reloadPage: () => { reloads += 1; } });
+    const failing = async () => { throw new Error('disk full'); };
+    const reopened = mountComponent(LanguageSettingsView, { languageSettingsStore, flushStorage: failing, reloadPage: () => { reloads += 1; } });
     assert(reopened.selected.value === PSEUDO_LOCALE, 'the page shows the saved choice');
     reopened.selected.value = reopened.AUTOMATIC;
-    reopened.save();
-    assert(languageSettingsStore.get().locale === null && reloads === 2, 'choosing the browser again clears the saved choice');
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+        await reopened.save();
+    } finally {
+        console.warn = warn;
+    }
+    assert(languageSettingsStore.get().locale === null && reloads === 2, 'choosing the browser again clears the saved choice, and a failed flush still reloads');
 
-    const withoutStore = mountComponent(LanguageSettingsView, { reloadPage: () => { reloads += 1; } });
-    withoutStore.save();
+    const withoutStore = mountComponent(LanguageSettingsView, { flushStorage, reloadPage: () => { reloads += 1; } });
+    await withoutStore.save();
     assert(!withoutStore.available && reloads === 2, 'without a store the page saves nothing and never reloads');
-    console.log('✓ the Language page saves the choice, then reloads');
+    console.log('✓ the Language page saves the choice, flushes it to disk, then reloads');
 }
 
 // The app-wide translator: English, which the test runner sets before every
