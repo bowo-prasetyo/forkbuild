@@ -2,7 +2,7 @@
 # 隐私
 
 <!-- languages -->
-[English](../../Privacy.md) · [Deutsch](../de/Privacy.md) · [Español](../es/Privacy.md) · [Français](../fr/Privacy.md) · [Bahasa Indonesia](../id/Privacy.md) · [日本語](../ja/Privacy.md) · [한국어](../ko/Privacy.md) · [Português (Brasil)](../pt-BR/Privacy.md) · **中文（简体）**
+[English](../../Privacy.md) · [العربية](../ar/Privacy.md) · [Deutsch](../de/Privacy.md) · [Español](../es/Privacy.md) · [Français](../fr/Privacy.md) · [Bahasa Indonesia](../id/Privacy.md) · [日本語](../ja/Privacy.md) · [한국어](../ko/Privacy.md) · [Português (Brasil)](../pt-BR/Privacy.md) · **中文（简体）**
 <!-- /languages -->
 
 ForkBuild 没有账户，也不跟踪你。它把你的作品保存在你自己的浏览器中，只为需要的功能与其他计算机通信，
