@@ -10453,3 +10453,20 @@ all apps."). Every app made by the same hands now links back to that page, from 
   address, with no tracking or language parameters; nothing is counted or sent. In all nine languages
   (`homeView.instruments`); the translations were written without a native speaker's review.
 - Tests: tests/HomeViewBrowser.test.js (the address, the new tab, the translated label and the hidden dial).
+
+## Instruments in the player's language (unnumbered, 2026-12-12)
+
+**Home's link to Instruments opens its page in ForkBuild's language**, now that Instruments has an Indonesian and a
+Japanese page (the owner's yes, 2026-12-12: "Please update the apps' back links."). In Indonesian the link opens
+https://bowo-prasetyo.github.io/projects/id/, in Japanese https://bowo-prasetyo.github.io/projects/ja/, and in the
+other languages the English page, as before.
+
+**The filter.**
+1. **Pillar:** none directly; a player who follows the link reads Instruments in their own language.
+2. **First ten minutes:** unchanged; the link is where it was, in Home's footer.
+3. **Building first:** yes; it takes nothing from building.
+4. **Counts:** none; it moves no first step or target, and no count looks at it.
+
+- **The link** (ui/views/HomeView.js, `instrumentsUrl`): still a plain address, with no tracking or query
+  parameters; only the folder changes.
+- Tests: tests/HomeViewBrowser.test.js (the address for each of the app's locales).
