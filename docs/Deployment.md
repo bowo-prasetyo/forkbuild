@@ -28,14 +28,15 @@ set to **GitHub Actions**. The workflow builds with `npm run build`
 ("Deploy to GitHub Pages", Run workflow).
 
 `dist/` is the app bundled by esbuild into `bundle/`, an `index.html` and
-`embed.html` that load it, a page for each language with a sitemap (see
-"Search engines and languages"), and the few files of the repository a browser
-asks for: the manifest, the favicon, `assets/`, the licences (the
-vendored libraries' too, since their code is in the bundle), and the user
-guide's text, `docs/user/**/*.md` without its pictures, which Help reads
-(application/help/GuideLibrary.js). The rest of the repository (its source,
-the rest of `docs/`, `tests/`) is not published: the app links to the
-documentation on GitHub. The guide's files are not kept on install: the
+`embed.html` that load it, a page for each language and the user guide as
+pages, with a sitemap (see "Search engines and languages"), and the few files
+of the repository a browser asks for: the manifest, the favicon, `assets/`,
+the licences (the vendored libraries' too, since their code is in the bundle),
+the user guide's text, `docs/user/**/*.md`, which Help reads
+(application/help/GuideLibrary.js), and its pictures, `docs/user/img/`, which
+its pages show. The rest of the repository (its source, the rest of `docs/`,
+`tests/`) is not published: the app and the guide's pages link to the
+developer documentation on GitHub. The guide's files are not kept on install: the
 service worker keeps each one the first time Help reads it, so only the
 chosen language's are ever downloaded. `npm run test:bundle` fails if a page asks
 for a file the site left out.
@@ -214,6 +215,27 @@ page as itself, never in place of the app's page. Adding a language to
 alternates and its place in the sitemap with no other change;
 `tests/LanguagePages.test.js` checks the pages, and `npm run test:bundle`
 opens each one.
+
+**The user guide as pages.** `docs/user/` is published as plain web pages
+too (`scripts/guidePages.mjs`), so a question searched in any language can
+land on the answer: `guide/` is the English guide's contents and
+`guide/getting-started/`, `guide/faq/` and so on its chapters (the file's
+name without its number, in lower case with hyphens); `docs/Privacy.md` is
+`guide/privacy/`. A translation is under its language's folder with the same
+names, `ja/guide/getting-started/`, found from its `translation-of` comment, so
+each chapter's pages link to each other with `hreflang`, English as the
+default, and are listed so in the sitemap. Each page has its language, the
+chapter's heading as its title and its first paragraph as its description,
+its language's pictures, links to the chapters either side and back to the
+contents and the app, and the anchors GitHub gives each heading, so links to
+a section work on both. The pages have their own stylesheet
+(`css/guide.css`, the app's colors) and no script: their Content Security
+Policy has `script-src 'none'`, and HTML in the guide's Markdown is shown as
+text, never used. The app's guide links (Home, About, Help's answers, the
+privacy notice) open these pages on the published site, in the app's
+language, and the guide on GitHub elsewhere (`ui/i18n/userGuide.js`).
+`tests/GuidePages.test.js` checks that every link and picture on every page is
+found, and `npm run test:bundle` opens some in Chromium.
 
 **Telling search engines.** `robots.txt` counts only at the root of a host,
 so on a project site like `bowo-prasetyo.github.io/forkbuild/` it is ignored:

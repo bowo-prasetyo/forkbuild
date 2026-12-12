@@ -83,13 +83,20 @@ self.addEventListener('fetch', (event) => {
     }
 });
 
-// What a navigation to `url` is kept as: the language page it is in, the app's
-// page for any other address, or itself (null) for embed.html.
+// What a navigation to `url` is kept as: the app's page for the site's root,
+// the language page for a language's folder, and itself (null) for any other
+// page of the site: embed.html, the user guide's pages (guide/…,
+// <code>/guide/…), the Steem operator pages. The app's routes are after the
+// '#', so its page is only ever opened at the root.
 function pageFor(url) {
-    if (url.pathname.endsWith('/embed.html')) return null;
     const scope = new URL(self.registration.scope).pathname;
-    const folder = url.pathname.startsWith(scope) ? url.pathname.slice(scope.length).split('/')[0] : '';
-    return LANGUAGE_PAGES.includes(folder) ? `./${folder}/index.html` : PAGE;
+    if (!url.pathname.startsWith(scope)) return null;
+    const rest = url.pathname.slice(scope.length);
+    if (rest === '' || rest === 'index.html') return PAGE;
+    const [folder, ...after] = rest.split('/');
+    const inFolder = after.join('/');
+    if (LANGUAGE_PAGES.includes(folder) && (inFolder === '' || inFolder === 'index.html')) return `./${folder}/index.html`;
+    return null;
 }
 
 async function networkFirst(request, fallback) {

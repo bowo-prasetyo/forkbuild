@@ -37,6 +37,9 @@
 // and so on: index.html with its title, description and link previews in that
 // language, and every page, index.html too, links to all of them, for search
 // engines; so do sitemap.xml and robots.txt (scripts/languagePages.mjs).
+// The user guide is published as pages too, guide/… and <code>/guide/…, one
+// for each chapter in each language, with its own stylesheet and its
+// pictures (scripts/guidePages.mjs).
 //
 // The built site also gets its service worker, sw.js (from
 // ui/pwa/serviceWorker.js, with the files to keep on install and a version
@@ -50,7 +53,8 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCompilerVersion, templatePlugin } from './templatePlugin.mjs';
-import { buildSearchPages, languagePageLocales } from './languagePages.mjs';
+import { buildSearchPages, languagePageLocales, siteUrlOf } from './languagePages.mjs';
+import { buildGuidePages } from './guidePages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = 'bundle';
@@ -70,7 +74,8 @@ const PUBLISHED = ['index.html', 'embed.html', 'manifest.webmanifest', 'favicon.
     // (application/voice/SpeechRuntime.js), so it is served as it is.
     'vendor/onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs',
     'scripts/steem-threads/index.html', 'scripts/steem-threads/content-check.html', 'scripts/steem-threads/page.css'];
-const PUBLISHED_PATTERN = /^vendor\/[^/]+\/LICENSE$|^docs\/user\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.md$/;
+// The guide's pictures are for its pages (scripts/guidePages.mjs).
+const PUBLISHED_PATTERN = /^vendor\/[^/]+\/LICENSE$|^docs\/user\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.md$|^docs\/user\/img\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.(?:jpg|png|webp)$/;
 // The Steem operator pages' scripts, bundled to the paths their pages load.
 const OPERATOR_PAGE_ENTRIES = ['scripts/steem-threads/page.js', 'scripts/steem-threads/content-check.js'];
 // What the service worker keeps on install besides the bundle's own files.
@@ -178,7 +183,7 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
         // Templates first: a compiled template's import path is not a bare import.
         plugins: [templatePlugin(ROOT), importMapPlugin(imports)]
     });
-    const css = await esbuild.build({ ...shared, entryPoints: ['css/main.css', 'css/embed.css'], entryNames: '[name]-[hash]' });
+    const css = await esbuild.build({ ...shared, entryPoints: ['css/main.css', 'css/embed.css', 'css/guide.css'], entryNames: '[name]-[hash]' });
     const speechWorker = await esbuild.build({
         ...shared,
         entryPoints: [SPEECH_WORKER_ENTRY],
@@ -221,8 +226,14 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
     page = replaceOnce(page, /<script type="module" src="ui\/boot\.js"><\/script>/, `<script type="module" src="${relative(entryFile)}"></script>`, 'entry script');
     page = replaceOnce(page, /(<link rel="manifest" href="manifest\.webmanifest">)/,
         `$1\n    <meta name="forkbuild-service-worker" content="${SERVICE_WORKER_FILE}">\n    <meta name="forkbuild-speech-worker" content="${relative(speechWorkerFile)}">`, 'manifest link');
-    // index.html, each language's page, the sitemap and robots.txt.
-    for (const [file, text] of await buildSearchPages(page)) {
+    // The user guide's pages, then index.html, each language's page, the
+    // sitemap and robots.txt, which list them.
+    const guide = await buildGuidePages({ files: tracked, read: (file) => readFileSync(path.join(ROOT, file), 'utf8'), siteUrl: siteUrlOf(page), stylesheet: relative(stylesheetOf('css/guide.css')) });
+    for (const [file, text] of guide.files) {
+        mkdirSync(path.dirname(path.join(outdir, file)), { recursive: true });
+        writeFileSync(path.join(outdir, file), text);
+    }
+    for (const [file, text] of await buildSearchPages(page, { guide })) {
         mkdirSync(path.dirname(path.join(outdir, file)), { recursive: true });
         writeFileSync(path.join(outdir, file), text);
         if (file === 'index.html') page = text;
@@ -263,6 +274,8 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
         files: jsFiles.length,
         serviceWorker: SERVICE_WORKER_FILE,
         languagePages: languagePageLocales().map((locale) => `${locale.code}/`),
+        guidePages: [...guide.files.keys()],
+        guideLanguages: guide.languages,
         speechWorker: relative(speechWorkerFile),
         precacheFiles: precache.length,
         firstLoadFiles: preloads.length,

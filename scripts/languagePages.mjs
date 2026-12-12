@@ -18,7 +18,8 @@
 //   lead in the page's language, which shows until the app has loaded and is
 //   read by search engines that don't run JavaScript, with a link to every
 //   language's page.
-// - sitemap.xml: every page, each with its alternates.
+// - sitemap.xml: every page, each with its alternates, the user guide's
+//   pages too (scripts/guidePages.mjs).
 // - robots.txt, naming the sitemap. Search engines read it only at the root
 //   of a host, so it counts where the site is a host's root (a custom domain);
 //   on a project site like bowo-prasetyo.github.io/forkbuild/, the sitemap is
@@ -30,6 +31,7 @@
 // og:url, so a copy hosted elsewhere that changes that line gets its own.
 import { LOCALES, SOURCE_LOCALE } from '../ui/i18n/locales.js';
 import { LANGUAGE_PAGE_META } from '../ui/i18n/languagePage.js';
+import { GUIDE_META } from '../ui/i18n/userGuide.js';
 
 // og:locale wants language_TERRITORY. A language missing here falls back to
 // its own code, which tests/LanguagePages.test.js does not allow.
@@ -101,7 +103,7 @@ export function pageText(messages) {
 // language's page; the repository's own index.html has none, since it has no
 // language pages to link to. Links are relative to the root, which is every
 // page's base.
-export function renderIntro(messages, { code = SOURCE_LOCALE, links = false, locales = LOCALES } = {}) {
+export function renderIntro(messages, { code = SOURCE_LOCALE, links = false, guide = false, locales = LOCALES } = {}) {
     const text = pageText(messages);
     const lines = [
         '<div class="boot-intro">',
@@ -116,6 +118,9 @@ export function renderIntro(messages, { code = SOURCE_LOCALE, links = false, loc
             return `<a href="./${pagePath(locale.code)}" hreflang="${locale.code}" lang="${locale.code}"${current}>${escapeHtml(locale.name)}</a>`;
         });
         lines.push(`    <p class="boot-intro-languages" aria-label="${escapeHtml(text.languagesLabel)}">${items.join(' · ')}</p>`);
+    }
+    if (guide) {
+        lines.push(`    <p class="boot-intro-guide"><a href="./${pagePath(code)}guide/">${escapeHtml(messages['homeView.userGuide'])}</a></p>`);
     }
     lines.push('</div>');
     return lines.map((line) => `        ${line}`).join('\n');
@@ -150,7 +155,10 @@ const metaContent = (value) => escapeHtml(value).replace(/\$/g, '$$$$');
 
 // `page` (the built index.html) as `locale`'s page: the root's own when
 // `locale` is English, otherwise its language page.
-export function renderPage(page, locale, messages, { siteUrl = siteUrlOf(page), locales = LOCALES } = {}) {
+// `guideLanguages` names the languages whose user guide the site has as pages
+// (scripts/guidePages.mjs): the page links to its language's, and tells the
+// app, which links to them too (ui/i18n/userGuide.js).
+export function renderPage(page, locale, messages, { siteUrl = siteUrlOf(page), locales = LOCALES, guideLanguages = [] } = {}) {
     const code = locale.code;
     const root = code === SOURCE_LOCALE;
     const others = searchLocales(locales).filter((other) => other.code !== code);
@@ -160,7 +168,10 @@ export function renderPage(page, locale, messages, { siteUrl = siteUrlOf(page), 
             ...others.map((other) => `<meta property="og:locale:alternate" content="${openGraphLocale(other.code)}">`)].join('\n    '), 'og:site_name');
     page = replaceOnce(page, /(\n\s*<link rel="stylesheet")/,
         `\n    <!-- This page in every language ForkBuild ships (scripts/languagePages.mjs) -->\n    ${alternateLinks(siteUrl, code, locales).join('\n    ').replace(/\$/g, '$$$$')}$1`, 'stylesheet link');
-    page = page.replace(INTRO, (whole, start, end) => start + renderIntro(messages, { code, links: true, locales }) + end);
+    page = page.replace(INTRO, (whole, start, end) => start + renderIntro(messages, { code, links: true, guide: guideLanguages.includes(code), locales }) + end);
+    if (guideLanguages.length > 0) {
+        page = replaceOnce(page, /(\n\s*<link rel="stylesheet")/, `\n    <meta name="${GUIDE_META}" content="${guideLanguages.join(' ')}">$1`, 'stylesheet link');
+    }
     if (root) return page;
 
     const text = pageText(messages);
@@ -178,20 +189,28 @@ export function renderPage(page, locale, messages, { siteUrl = siteUrlOf(page), 
     return page;
 }
 
-export function renderSitemap(siteUrl, locales = LOCALES) {
-    const alternates = [
-        ...searchLocales(locales).map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale.code}" href="${escapeXml(pageUrl(siteUrl, locale.code))}"/>`),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(pageUrl(siteUrl, SOURCE_LOCALE))}"/>`
-    ];
+// Every page, each with the same page in every other language: the app's
+// pages, then `groups`, more pages that way (`[[{ code, path }]]`, a path
+// relative to the root), such as the user guide's chapters. English is each
+// group's default, where it has the page.
+export function renderSitemap(siteUrl, locales = LOCALES, groups = []) {
+    const home = searchLocales(locales).map((locale) => ({ code: locale.code, path: pagePath(locale.code) }));
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-        ...searchLocales(locales).flatMap((locale) => [
-            '  <url>',
-            `    <loc>${escapeXml(pageUrl(siteUrl, locale.code))}</loc>`,
-            ...alternates,
-            '  </url>'
-        ]),
+        ...[home, ...groups].flatMap((group) => {
+            const english = group.find((page) => page.code === SOURCE_LOCALE);
+            const alternates = [
+                ...group.map((page) => `    <xhtml:link rel="alternate" hreflang="${page.code}" href="${escapeXml(siteUrl + page.path)}"/>`),
+                ...(english ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(siteUrl + english.path)}"/>`] : [])
+            ];
+            return group.flatMap((page) => [
+                '  <url>',
+                `    <loc>${escapeXml(siteUrl + page.path)}</loc>`,
+                ...alternates,
+                '  </url>'
+            ]);
+        }),
         '</urlset>',
         ''
     ].join('\n');
@@ -203,14 +222,16 @@ export function renderRobots(siteUrl) {
 
 // Every file to write, by its path in the site: the root's index.html, each
 // language page, the sitemap and robots.txt.
-export async function buildSearchPages(page, { locales = LOCALES } = {}) {
+// `guide` is what scripts/guidePages.mjs built, if anything: its languages
+// are named on every page and its chapters listed in the sitemap.
+export async function buildSearchPages(page, { locales = LOCALES, guide = { languages: [], groups: [] } } = {}) {
     const siteUrl = siteUrlOf(page);
     const files = new Map();
     for (const locale of searchLocales(locales)) {
         const messages = await locale.loadMessages();
-        files.set(`${pagePath(locale.code)}index.html`, renderPage(page, locale, messages, { siteUrl, locales }));
+        files.set(`${pagePath(locale.code)}index.html`, renderPage(page, locale, messages, { siteUrl, locales, guideLanguages: guide.languages }));
     }
-    files.set(SITEMAP_FILE, renderSitemap(siteUrl, locales));
+    files.set(SITEMAP_FILE, renderSitemap(siteUrl, locales, guide.groups));
     files.set(ROBOTS_FILE, renderRobots(siteUrl));
     return files;
 }

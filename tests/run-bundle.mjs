@@ -1028,6 +1028,65 @@ async function openLanguagePages(browser, base) {
     }
 }
 
+// The user guide's pages (scripts/guidePages.mjs), in the published build:
+// each opens with its stylesheet and pictures and nothing refused by its
+// Content Security Policy, and the app's guide links open them in the app's
+// language. A guide page opened once the service worker is in charge is
+// kept as itself, never as the app's page.
+async function openGuidePages(browser, base) {
+    const context = await browser.newContext({ locale: 'en-US' });
+    const page = await context.newPage();
+    const problems = [];
+    page.on('console', (message) => { if (message.type() === 'error' && !NETWORK_NOISE.test(message.text())) problems.push(message.text()); });
+    page.on('pageerror', (error) => problems.push(error.message));
+    try {
+        for (const path of ['guide/', 'guide/the-editor/', 'ja/guide/getting-started/', 'pt-BR/guide/faq/']) {
+            await page.goto(`${base}/${path}`);
+            const shown = await page.evaluate(async () => {
+                // The chapter's pictures load lazily, as they scroll into view: here, all at once.
+                for (const image of document.images) image.loading = 'eager';
+                await Promise.all([...document.images].map((image) => (image.complete ? null : new Promise((resolve) => { image.onload = resolve; image.onerror = resolve; }))));
+                return {
+                    heading: document.querySelector('.guide-article h1')?.textContent.trim(),
+                    styled: getComputedStyle(document.querySelector('.guide-main')).maxWidth !== 'none',
+                    images: [...document.images].map((image) => image.naturalWidth),
+                    lang: document.documentElement.lang
+                };
+            });
+            assert(shown.heading && shown.styled, `${path} shows its chapter with its stylesheet (${JSON.stringify(shown)})`);
+            assert(shown.images.every((width) => width > 0), `${path} shows its pictures (${shown.images})`);
+            assert(shown.lang === (path.startsWith('guide/') ? 'en' : path.split('/')[0]), `${path} is in its language (${shown.lang})`);
+        }
+        assert(problems.length === 0, `the guide's pages open with nothing refused or failing:\n  ${problems.slice(0, 10).join('\n  ')}`);
+
+        for (const [address, expected] of [[`${base}/`, `${base}/guide/`], [`${base}/ja/`, `${base}/ja/guide/`]]) {
+            await page.goto(address);
+            await page.waitForSelector('.home-view', { timeout: 60_000 });
+            const links = await page.evaluate(() => [...document.querySelectorAll('.home-footer-links a')].map((link) => link.href));
+            assert(links.includes(expected), `Home's guide link opens the site's guide in its language (${expected}: ${links.join(', ')})`);
+        }
+
+        await page.goto(`${base}/`);
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
+        await page.evaluate(async () => {
+            await navigator.serviceWorker.ready;
+            for (let i = 0; i < 100 && !navigator.serviceWorker.controller; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+        });
+        await page.goto(`${base}/guide/faq/`);
+        await page.waitForSelector('.guide-article h1', { timeout: 60_000 });
+        const cached = await page.evaluate(async () => {
+            const names = (await caches.keys()).filter((name) => name.startsWith('forkbuild-'));
+            const cache = await caches.open(names[0]);
+            const text = async (url) => { const response = await cache.match(new URL(url, location.href).href); return response ? response.text() : null; };
+            return { app: await text('../../index.html'), faq: await text('./') };
+        });
+        assert(cached.app && cached.app.includes('id="app"'), 'the app\'s kept page is still the app\'s after a guide page opened');
+        assert(cached.faq && cached.faq.includes('class="guide-article"'), 'the guide page is kept as itself');
+    } finally {
+        await context.close();
+    }
+}
+
 // Home draws without the network runtime (ui/main/composeNetwork.js: peers,
 // publications, World discovery, Steem and Blurt), which then starts on its
 // own: a visitor who only reads Home still gets their peers and notifications.
@@ -1127,10 +1186,10 @@ try {
     for (const left of ['ui', 'application', 'core', 'tests', 'css', 'vendor/vue/dist']) {
         assert(!existsSync(join(published.outdir, left)), `the published site leaves out ${left}/`);
     }
-    // Of docs/, only the user guide's text, which Help reads: no pictures, no
-    // other documents.
+    // Of docs/, only the user guide: its text, which Help reads, and its
+    // pictures, which its pages show (scripts/guidePages.mjs). No other documents.
     const docs = readdirSync(join(published.outdir, 'docs'), { recursive: true }).map(String).filter((file) => statSync(join(published.outdir, 'docs', file)).isFile());
-    assert(docs.length > 0 && docs.every((file) => /^user\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.md$/.test(file.split('\\').join('/'))), `the published site's docs/ holds only the user guide's text (${docs.filter((file) => !file.endsWith('.md')).slice(0, 3).join(', ')})`);
+    assert(docs.length > 0 && docs.every((file) => /^user\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.md$|^user\/img\/(?:[A-Za-z-]+\/)?[A-Za-z0-9_-]+\.(?:jpg|png|webp)$/.test(file.split('\\').join('/'))), `the published site's docs/ holds only the user guide (${docs.filter((file) => !file.endsWith('.md')).slice(0, 3).join(', ')})`);
     for (const guide of ['docs/user/README.md', 'docs/user/02-TheEditor.md', 'docs/user/ja/README.md']) {
         assert(existsSync(join(published.outdir, guide)), `Help can read ${guide}`);
     }
@@ -1146,7 +1205,7 @@ try {
         `the first load stays within ${FIRST_LOAD_BUDGET_KIB} KiB, minified (${(published.firstLoadBytes / 1024).toFixed(0)} KiB): load what Home doesn't need with import(), or raise the budget on purpose`);
     assert(!/bundle\/chunks\/(en|de|es|fr|id|ja|ko|pt-BR)-[A-Z0-9]+\.js/.test(html), 'no translation is preloaded: each visitor downloads only their own');
     assert(!html.includes('chunks/composeNetwork-'), 'the network runtime is not preloaded: it loads once Home is on screen');
-    console.log(`✓ built: ${published.files} script files, ${published.firstLoadFiles} in the first load; no 'unsafe-eval', no source or source maps, and of docs/ only the user guide's text`);
+    console.log(`✓ built: ${published.files} script files, ${published.firstLoadFiles} in the first load; no 'unsafe-eval', no source or source maps, and of docs/ only the user guide`);
 
     const server = await serve(published.outdir);
     servers.push(server);
@@ -1191,6 +1250,8 @@ try {
     assert(existsSync(join(published.outdir, 'sitemap.xml')) && existsSync(join(published.outdir, 'robots.txt')), 'the published site has its sitemap and robots.txt');
     assert(html.includes('<link rel="alternate" hreflang="x-default"'), 'the published index.html links to every language\'s page');
     await openLanguagePages(browser, `http://127.0.0.1:${server.address().port}`);
+    await openGuidePages(browser, `http://127.0.0.1:${server.address().port}`);
+    console.log(`✓ the user guide's ${published.guidePages.length} pages open with their stylesheet and pictures and no script, Home's guide link opens them in the app's language, and each is kept offline as itself`);
     console.log(`✓ the ${languagePageLocales().length} language pages open the app in their language with every file from the root; a choice saved there goes on to the root and wins afterwards; each is kept offline as itself`);
     assert(missingFiles.size === 0, `every file the published site's pages ask for is published:\n  ${[...missingFiles].slice(0, 20).join('\n  ')}`);
     console.log('✓ no page asked for a file the published site left out');
