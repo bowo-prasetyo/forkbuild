@@ -121,8 +121,8 @@ montre tous à la fois.
     appareil. Elle suit les langues de votre navigateur jusqu’à ce que vous
     en choisissiez une ; enregistrer recharge la page, alors enregistrez
     d’abord votre travail. ForkBuild existe en anglais, allemand, espagnol,
-    français, indonésien (Bahasa Indonesia), japonais, coréen et portugais
-    du Brésil.
+    français, indonésien (Bahasa Indonesia), japonais, coréen, portugais
+    du Brésil et chinois simplifié.
   - **Apparence** — **Auto**, **Clair** ou **Sombre**, directement dans le
     menu. Auto suit le mode clair ou sombre de votre appareil ; Clair est le
     village de jour, Sombre le même village la nuit. Le changement est
