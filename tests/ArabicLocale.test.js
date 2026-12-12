@@ -24,8 +24,28 @@ const translator = new Translator({ locale: 'ar', messages: ar, fallbackMessages
 const say = (key, params) => translator.translate(key, params);
 assert(say('app.nav.home') === 'الرئيسية', '5. Plain text');
 const placed = [0, 1, 2, 3, 10, 11, 100].map((count) => say('history.placeBricks', { count }));
-assert(placed.join(' | ') === 'وضع 0 قطعة | وضع قطعة | وضع قطعتين | وضع 3 قطع | وضع 10 قطع | وضع 11 قطعة | وضع 100 قطعة',
-    `6. One and two are said without the number, three to ten take the plural, the rest the singular (${placed.join(' | ')})`);
+assert(placed.join(' | ') === 'لم يتم وضع أي قطع | وضع قطعة | وضع قطعتين | وضع 3 قطع | وضع 10 قطع | وضع 11 قطعة | وضع 100 قطعة',
+    `6. Zero has its own form; one and two omit the number, three to ten take the plural, and 11+ use the singular (${placed.join(' | ')})`);
+const zeroForms = {
+    'history.placeBricks': 'لم يتم وضع أي قطع',
+    'history.deleteBricks': 'لم يتم حذف أي قطع',
+    'history.moveBricks': 'لم يتم نقل أي قطع',
+    'history.rotateBricks': 'لم يتم تدوير أي قطع',
+    'history.recolorBricks': 'لم تتم إعادة تلوين أي قطع',
+    'history.pasteBricks': 'لم يتم لصق أي قطع',
+    'history.alignBricks': 'لم تتم محاذاة أي قطع',
+    'history.distributeBricks': 'لم يتم توزيع أي قطع',
+    'history.groupBricks': 'لم يتم تجميع أي قطع',
+    'history.addToGroup': 'لم تتم إضافة أي قطع إلى المجموعة',
+    'history.removeFromGroup': 'لم تتم إزالة أي قطع من المجموعة',
+    'history.repeatCopies': 'لم يتم تكرار أي نسخ',
+    'history.tiltBricks': 'لم تتم إمالة أي قطع'
+};
+for (const [key, expected] of Object.entries(zeroForms)) {
+    assert(say(key, { count: 0 }) === expected, `zero has a natural, count-free Arabic form for ${key}`);
+}
+assert(new Intl.PluralRules('ar').select(0) === 'zero' && new Intl.PluralRules('ar').select(11) === 'many',
+    'Arabic zero and many are distinct CLDR categories');
 assert(say('history.undo', { action: message('history.moveBricks', { count: 12000 }) }) === 'التراجع عن نقل 12,000 قطعة',
     '7. Undo labels, with Western digits and grouping');
 assert(say('resident.buildBy', { title: 'قلعة الصفصاف', author: 'ana', where: message('resident.where.north', { distance: message('resident.distance.kilometers', { kilometers: 3.2 }) }) })

@@ -164,6 +164,8 @@ const filesIn = (dir, extension) => readdirSync(new URL(dir, root), { recursive:
     assert(arabic.translate('remix', { title: 'My house!' }) === `Remix of ${FSI}My house!${PDI}`, 'an English title in a right-to-left language is isolated');
     assert(arabic.translate('by', { author: 'سامي' }) === 'By سامي', 'an Arabic name in Arabic stays as it is');
     assert(arabic.translate('count', { author: 'سامي', count: 3 }) === 'By سامي, 3 bricks', 'numbers are never isolated');
+    assert(arabic.translate('remix', { title: 'build-2026-12-13' }) === `Remix of ${FSI}build-2026-12-13${PDI}`, 'Latin build identifiers stay together inside Arabic sentences');
+    assert(arabic.translate('remix', { title: 'https://example.com/world/abc?x=1' }) === `Remix of ${FSI}https://example.com/world/abc?x=1${PDI}`, 'URLs stay in their natural direction inside Arabic sentences');
     assert(arabic.translate('names', { names: ['Sam', 'سامي'] }) === `With ${FSI}Sam${PDI}, سامي`, 'each name in a list on its own');
     assert(english.translate('nested', { what: message('remix', { title: 'بيتي' }) }) === `Seen: Remix of ${FSI}بيتي${PDI}`, 'a message filled in is the language\'s own; only what it fills in is isolated');
     assert(arabic.translate('remix', { title: 'My house!' }, { isolate: false }) === 'Remix of My house!', '{ isolate: false } leaves the marks out');
