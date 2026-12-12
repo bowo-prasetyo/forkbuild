@@ -1,6 +1,6 @@
 // @environment browser
 import { createApp, nextTick } from 'vue';
-import HomeView from '../ui/views/HomeView.js';
+import HomeView, { instrumentsUrl } from '../ui/views/HomeView.js';
 import { ShowcaseTurntableRenderer } from '../renderer/ShowcaseTurntableRenderer.js';
 import { CreateBrickRegistryUseCase } from '../application/editor/CreateBrickRegistryUseCase.js';
 import { CreateStructureRegistryUseCase } from '../application/editor/CreateStructureRegistryUseCase.js';
@@ -70,6 +70,11 @@ await nextTick();
         `the footer links to Instruments, in a new tab (${instruments && instruments.getAttribute('href')})`);
     assert(instruments.textContent.trim() === t('homeView.instruments', { name: 'Instruments' }) && instruments.querySelector('svg').getAttribute('aria-hidden') === 'true',
         'its label is translated and its dial hidden from screen readers');
+    // In Indonesian and Japanese it opens Instruments' page in that language; in the other languages, the English page.
+    const expected = { en: '', id: 'id/', ja: 'ja/', de: '', es: '', fr: '', ko: '', 'pt-BR': '', zh: '', 'en-XA': '', 'ar-XB': '', toString: '' };
+    for (const [code, folder] of Object.entries(expected)) {
+        assert(instrumentsUrl(code) === `https://bowo-prasetyo.github.io/projects/${folder}`, `Instruments in ${code}: ${instrumentsUrl(code)}`);
+    }
     console.log('✓ the headline, the buttons and the reasons render with the page');
 }
 

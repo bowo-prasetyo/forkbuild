@@ -7,9 +7,17 @@ import ChallengeCard from '../components/challenge/ChallengeCard.js';
 
 const SOURCE_URL = 'https://github.com/bowo-prasetyo/forkbuild';
 // Instruments, the page that lists all of Bowo Prasetyo's apps. A plain link
-// from the footer, with no tracking or language parameters (the page is in
-// English only). The dial is Instruments' mark, hidden from screen readers.
+// from the footer, with no tracking or query parameters. The dial is
+// Instruments' mark, hidden from screen readers. Instruments has a copy in
+// Indonesian and in Japanese, each in a folder of its own: the link opens the
+// one in ForkBuild's language, and the English page for any other.
 const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
+const INSTRUMENTS_FOLDER = Object.freeze({ id: 'id/', ja: 'ja/' });
+
+// Instruments' page for a locale code: its own copy, else the English one.
+export function instrumentsUrl(code) {
+    return INSTRUMENTS_URL + (Object.hasOwn(INSTRUMENTS_FOLDER, code) ? INSTRUMENTS_FOLDER[code] : '');
+}
 
 // The 3D showcase and the ready-made builds' thumbnails need Three.js and
 // the brick libraries, which the first load leaves out
@@ -44,7 +52,8 @@ export default {
             starterRoute: { path: '/editor', query: { start: STARTER_STRUCTURE_ID, job: STARTER_JOB_ID } },
             guideUrl: userGuideUrl(currentLocale().code),
             sourceUrl: SOURCE_URL,
-            instrumentsUrl: INSTRUMENTS_URL
+            // Changing the language reloads the app, so the page's locale holds.
+            instrumentsUrl: instrumentsUrl(currentLocale().code)
         };
     },
     template: `
