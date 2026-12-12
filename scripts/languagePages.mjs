@@ -38,7 +38,7 @@ import { cardAlt, socialCardFile } from './socialCards.mjs';
 // og:locale wants language_TERRITORY. A language missing here falls back to
 // its own code, which tests/LanguagePages.test.js does not allow.
 export const OPEN_GRAPH_LOCALES = Object.freeze({
-    en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', id: 'id_ID', ja: 'ja_JP', ko: 'ko_KR', 'pt-BR': 'pt_BR', zh: 'zh_CN'
+    en: 'en_US', ar: 'ar_AR', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', id: 'id_ID', ja: 'ja_JP', ko: 'ko_KR', 'pt-BR': 'pt_BR', zh: 'zh_CN'
 });
 
 export const SITEMAP_FILE = 'sitemap.xml';

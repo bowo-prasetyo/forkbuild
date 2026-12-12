@@ -55,6 +55,7 @@ function read(query) {
 // Every language reads its own.
 {
     const cases = {
+        ar: [['اطلِ السقف بالأحمر', 'paint roof roofRed'], ['حدد كل النوافذ', 'select window'], ['احذف الأشجار', 'delete tree'], ['اجعل الباب أخضر فاتحًا', 'paint door meadow']],
         de: [['das Dach rot streichen', 'paint roof roofRed'], ['alle Fenster auswählen', 'select window'], ['die Bäume löschen', 'delete tree']],
         es: [['pinta el techo de rojo', 'paint roof roofRed'], ['selecciona todas las ventanas', 'select window'], ['borra los árboles', 'delete tree']],
         fr: [['peins le toit en rouge', 'paint roof roofRed'], ['sélectionne toutes les fenêtres', 'select window'], ['supprime les arbres', 'delete tree']],

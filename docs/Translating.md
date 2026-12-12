@@ -2,7 +2,7 @@
 
 ForkBuild can be shown in another language: every page's text is a message
 (`ui/i18n/`), chosen on the **Language** page, with two pseudo-locales for
-finding text and screens that aren't ready. It ships in English, German, Spanish,
+finding text and screens that aren't ready. It ships in English, Arabic, German, Spanish,
 French, Bahasa Indonesia, Japanese, Korean, Brazilian Portuguese and Simplified
 Chinese; the table below lists the few things that stay in the language they were written
 in.
@@ -12,6 +12,7 @@ in.
 | Language | Code | Messages |
 |---|---|---|
 | English (source) | `en` | `ui/i18n/messages/en.js` |
+| العربية (Arabic) | `ar` | `ui/i18n/messages/ar.js`, complete, right to left (see "Arabic" below) |
 | Deutsch (German) | `de` | `ui/i18n/messages/de.js`, complete (see "German" below) |
 | Español (Spanish) | `es` | `ui/i18n/messages/es.js`, complete (see "Spanish" below) |
 | Français (French) | `fr` | `ui/i18n/messages/fr.js`, complete (see "French" below) |
@@ -153,6 +154,62 @@ node scripts/check-message-translations.mjs --stamp de app.nav.home
 
 `--stamp de` with no keys marks every out-of-date German message as up to
 date.
+
+## Arabic
+
+`ui/i18n/messages/ar.js` translates every key into Modern Standard Arabic,
+for every Arabic browser (`ar`, `ar-SA`, `ar-EG` …), and is shown right to
+left (see "Right to left" below). Buttons and labels are verbal nouns
+("حفظ", "تصدير المخطط"); sentences speak to the player directly, in the
+masculine singular, as Arabic software usually does; a resident talks the
+same way. Titles are quoted with «», and the comma, semicolon and question
+mark are Arabic (، ؛ ؟). Numbers use Western digits, as `Intl` formats
+them for `ar` (12,000), so they match the digits in titles and coordinates.
+Network and product names (ForkBuild, Arweave, Nostr, IPFS, Steem, Bitcoin,
+Base, Kubo, WebRTC, STUN, TURN, JSON) and keys stay in Latin letters. The
+words it uses for ForkBuild's own ideas:
+
+| English | Arabic |
+|---|---|
+| World | عالم |
+| brick | قطعة |
+| build (a creation) / My builds | بناء / أبنيتي |
+| Build (the Editor's tab) / Editor | ابنِ / المحرّر |
+| structure / blueprint | هيكل / مخطط |
+| My Structures / Build Library | هياكلي / مكتبة البناء |
+| Publication / publish | منشور / نشر |
+| Shared World (a World's signed record) | عالم مشترك |
+| Signed Records / Signed Claim | السجلات الموقّعة / مطالبة موقّعة |
+| distribute / announce / discover | توزيع / إعلان / اكتشاف |
+| remix (fork) | إعادة مزج ("إعادة مزج {title}"); a copy is نسخة من |
+| peer | نظير |
+| identity / passphrase | هوية / عبارة المرور |
+| landmark / region / resident | معلم / منطقة / ساكن |
+| placement / snapshot / hash | موضع / لقطة / تجزئة |
+| anchor / anchoring | مرساة / إرساء |
+| relay / gateway | مرحّل / بوابة |
+| undo / redo | تراجع / إعادة |
+| Walk / Explore / Challenge | تجوّل / استكشاف / التحدي |
+| avatar / Following | شخصية / المتابَعون |
+
+Arabic has six plural forms. Plural messages give `one`, `two`, `few`
+(3 to 10) and `other`, which `Intl.PluralRules` also uses for zero and for
+11 to 99 (`many`): Arabic counts with the singular after those, so `other`
+reads right for them. One and two are said without the number, as Arabic
+does: "وضع قطعة", "وضع قطعتين", "وضع 3 قطع", "وضع 11 قطعة". Compass points
+are ش، شق، ق، جق، ج، جغ، غ، شغ, and a resident's `{where}` is a phrase
+like "على بعد نحو 3.2 كم شمالًا".
+
+Arrows along the line are turned round (see "Arrows" under "Right to
+left"): "التالي ←", "→ العودة إلى العالم", "إعدادات الشبكة ← مزوّد
+المحتوى". The word lists the searches use (`*.words`,
+`plainCommand.words.*`, `help.ignoredWords`) are written without short
+vowels and give the common ways a word is typed, with and without a hamza
+(أحمر، احمر). The searches themselves read Arabic without its short vowels,
+with ة as ه and ى as ي, and without the article: البيت, بالبيت and للبيت are
+all بيت (`core/library/LibrarySearch.js`). Never write U+200E, U+200F or
+other direction marks into a message: `tests/ArabicLocale.test.js` fails on
+one, and the app keeps names and titles in their own direction itself.
 
 ## Indonesian
 
@@ -523,7 +580,7 @@ its `translation-of` comment, so keep it; and links to sections must use the
 anchors of the translated headings, as on GitHub (`tests/GuidePages.test.js`
 fails on one that isn't there).
 
-Translated so far, in German, Spanish, French, Indonesian, Japanese, Korean,
+Translated so far, in Arabic, German, Spanish, French, Indonesian, Japanese, Korean,
 Brazilian Portuguese and Simplified Chinese: every page of the
 user guide, and `Privacy.md`.
 
@@ -532,18 +589,18 @@ Writing a translation:
 - Use the app's own words for everything on screen. A bold label in the
   English (**Back Up to a File**) is the text of a button or heading; find
   it in `ui/i18n/messages/en.js` and use the same key's text from your
-  language's file (`de.js`: **In eine Datei sichern**, `es.js`:
+  language's file (`ar.js`: **النسخ الاحتياطي إلى ملف**, `de.js`: **In eine Datei sichern**, `es.js`:
   **Hacer copia de seguridad en un archivo**, `fr.js`:
   **Sauvegarder dans un fichier**, `id.js`:
   **Cadangkan ke File**, `ja.js`: **ファイルにバックアップ**, `ko.js`:
   **파일로 백업**, `pt-BR.js`:
-  **Fazer backup em um arquivo**, `zh.js`: **备份到文件**). The word lists under "German",
+  **Fazer backup em um arquivo**, `zh.js`: **备份到文件**). The word lists under "Arabic", "German",
   "Spanish", "French", "Indonesian", "Japanese", "Korean", "Brazilian Portuguese" and "Chinese" above
   apply here too.
 - Text the app shows only in English (a publish error from `application/`,
   say) stays in English, with a translation beside it.
 - Link to the translated page when there is one (`FAQ.md`), and to the
-  English otherwise (`../02-TheEditor.md`), marked as English: "(Englisch)",
+  English otherwise (`../02-TheEditor.md`), marked as English: "(بالإنجليزية)", "(Englisch)",
   "(en inglés)", "(en anglais)", "(bahasa Inggris)", "（英語）", "(영어)", "(em inglês)", "（英文）". An anchor into a translated page is made from its
   translated heading, the way GitHub makes it: `ControlsReference.md#タッチ画面`.
 - Start the page with the line that names its English original. The hash
@@ -720,8 +777,8 @@ still bypasses `t()`.
 
 **Arrows.** An arrow in a message points along the line of text: "Next →",
 "← Back", "Network Settings → Content Provider". A right-to-left
-translation turns it round: "→" becomes "←" and "←" becomes "→"; "›"
-becomes "‹". The Align buttons' "← Left" and "Right →" are the exception:
+translation turns it round: "→" becomes "←" and "←" becomes "→". "›",
+like brackets and «», is mirrored by the browser itself, so it stays "›". The Align buttons' "← Left" and "Right →" are the exception:
 they point along the 3D world's X axis, which isn't mirrored, so they stay.
 
 **Text people write** (build titles, descriptions, names, places, comments,
@@ -752,7 +809,7 @@ an Arabic name reads from the right in the English app.
 right in every language, as in other games, rather than swapping sides with
 the page (`direction: ltr` on `.touch-pad`). The Walk toggle over the
 joystick and, on a touch screen, the sound control over the buttons stay
-with them. No right-to-left language ships yet.
+with them. Arabic is the first right-to-left language to ship.
 
 ## For developers: making text translatable
 

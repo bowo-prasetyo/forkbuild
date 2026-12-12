@@ -38,6 +38,11 @@ export const SOURCE_LANGUAGE = Object.freeze({ code: 'en', name: 'English' });
 // is the link to the English page.
 export const LANGUAGES = Object.freeze([
     Object.freeze({
+        code: 'ar',
+        name: 'العربية',
+        staleBanner: '> **ملاحظة:** تغيّرت النسخة الإنجليزية من هذه الصفحة منذ ترجمتها، لذا قد لا تكون هذه الترجمة محدَّثة. راجع [النسخة الإنجليزية]({source}).'
+    }),
+    Object.freeze({
         code: 'de',
         name: 'Deutsch',
         staleBanner: '> **Hinweis:** Die englische Fassung dieser Seite wurde seit der Übersetzung geändert, daher ist diese Übersetzung möglicherweise nicht mehr aktuell. Siehe die [englische Fassung]({source}).'

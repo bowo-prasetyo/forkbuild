@@ -77,8 +77,9 @@ function findBricks(query) {
 {
     // Each language's user guide (docs/user/<code>/02-TheEditor.md) gives
     // the river sentence and the sleeping word as examples.
-    const sleep = { de: 'schlafen', es: 'dormir', fr: 'dormir', id: 'tidur', ja: '寝る', ko: '침실', 'pt-BR': 'dormir', zh: '睡觉' };
+    const sleep = { ar: 'نوم', de: 'schlafen', es: 'dormir', fr: 'dormir', id: 'tidur', ja: '寝る', ko: '침실', 'pt-BR': 'dormir', zh: '睡觉' };
     const sentences = {
+        ar: ['أريد أن أعبر النهر', 'village:bridge'],
         de: ['über den Fluss', 'village:bridge'],
         es: ['quiero cruzar el río', 'village:bridge'],
         fr: ['traverser la riviere', 'village:bridge'],

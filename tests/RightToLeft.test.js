@@ -108,7 +108,8 @@ const filesIn = (dir, extension) => readdirSync(new URL(dir, root), { recursive:
     const locale = findLocale(PSEUDO_RTL_LOCALE);
     assert(locale && locale.dir === 'rtl' && locale.pseudo && locale.intlLocale === 'en', 'ar-XB is a right-to-left pseudo-locale that formats as English');
     assert(LOCALES.filter((entry) => entry.pseudo).length === 2, 'two pseudo-locales are offered under For translators');
-    assert(negotiateLocale(null, ['ar', 'ar-XB']) === 'en', 'it is never chosen from the browser, not even for Arabic');
+    assert(negotiateLocale(null, ['ar-XB']) === 'ar', 'it is never chosen from the browser: Arabic, which ships, is chosen instead');
+    assert(negotiateLocale(null, ['he']) === 'en', 'nor for another right-to-left language the app does not ship');
     assert(negotiateLocale(PSEUDO_RTL_LOCALE, ['en']) === PSEUDO_RTL_LOCALE, 'it can be chosen');
     console.log('✓ 4. The right-to-left pseudo-locale mirrors every word and is only chosen by hand');
 }

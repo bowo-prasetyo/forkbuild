@@ -118,6 +118,7 @@ const GUIDE_FLOOR = { en: 18, de: 17, es: 15, fr: 16, id: 16, ja: 15, ko: 15, 'p
 const PLAIN_PLANS = ["paint roof roofRed", "paint door oak", "delete tree", "select window", "paint fence cream", "delete lantern", "paint chimney slate", "select stairs", "paint lawn sunflower", "paint everything harbor", "delete rock", "paint bush meadow", "select furniture", "paint selection terracotta", null, null, null, "paint arch thatch"];
 const PLAIN_SAID = {
     en: ["make the roof red", "can you paint the doors brown", "get rid of all the trees", "select every window", "paint the fence white", "remove the lamps", "colour the chimneys dark grey", "highlight the stairs", "turn the grass yellow", "paint everything blue", "delete the rocks", "make the bushes light green", "choose all the tables", "paint this orange", "rotate the roof", "how do I save", "make it bigger", "please paint the arches gold"],
+    ar: ["اجعل السقف أحمر", "هل يمكنك طلاء الأبواب باللون البني", "تخلص من كل الأشجار", "حدد كل نافذة", "اطلِ السياج باللون الأبيض", "أزل المصابيح", "لوّن المداخن بالرمادي الداكن", "أبرز السلالم", "حوّل العشب إلى الأصفر", "اطلِ كل شيء بالأزرق", "احذف الصخور", "اجعل الشجيرات خضراء فاتحة", "اختر كل الطاولات", "اطلِ هذا بالبرتقالي", "أدر السقف", "كيف أحفظ", "كبّره", "من فضلك اطلِ الأقواس بالذهبي"],
     de: ["mach das Dach rot", "kannst du die Türen braun streichen", "entferne alle Bäume", "wähle jedes Fenster aus", "streiche den Zaun weiß", "lösche die Lampen", "färbe die Schornsteine dunkelgrau", "markiere die Treppe", "mach den Rasen gelb", "streiche alles blau", "lösche die Felsen", "mach die Büsche hellgrün", "wähle alle Tische", "streiche das orange", "dreh das Dach", "wie speichere ich", "mach es größer", "bitte die Bögen golden streichen"],
     es: ["pon el techo rojo", "puedes pintar las puertas de marrón", "quita todos los árboles", "selecciona cada ventana", "pinta la valla de blanco", "borra las lámparas", "pinta las chimeneas de gris oscuro", "resalta las escaleras", "pinta el césped de amarillo", "pinta todo de azul", "borra las rocas", "pinta los arbustos de verde claro", "elige todas las mesas", "pinta esto de naranja", "gira el techo", "cómo guardo", "hazlo más grande", "por favor pinta los arcos de dorado"],
     fr: ["mets le toit en rouge", "tu peux peindre les portes en marron", "enlève tous les arbres", "sélectionne chaque fenêtre", "peins la clôture en blanc", "supprime les lampes", "colore les cheminées en gris foncé", "surligne les escaliers", "peins la pelouse en jaune", "peins tout en bleu", "supprime les rochers", "peins les buissons en vert clair", "choisis toutes les tables", "peins ça en orange", "tourne le toit", "comment enregistrer", "rends-le plus grand", "peins les arches en doré s'il te plaît"],
@@ -128,7 +129,7 @@ const PLAIN_SAID = {
     zh: ["把屋顶弄成红色", "你能把门涂成棕色吗", "去掉所有的树", "选择每扇窗户", "把栅栏刷成白色", "删掉灯", "把烟囱涂成深灰色", "高亮楼梯", "把草坪变成黄色", "全部涂成蓝色", "删除岩石", "把灌木涂成浅绿色", "选出所有桌子", "把这个涂成橙色", "旋转屋顶", "怎么保存", "把它弄大一点", "请把拱门涂成金色"]
 };
 // Measured 2026-10-28, after the words these found missing were added.
-const PLAIN_FLOOR = { en: 18, de: 18, es: 18, fr: 18, id: 18, ja: 18, ko: 18, 'pt-BR': 18, zh: 18 };
+const PLAIN_FLOOR = { en: 18, ar: 18, de: 18, es: 18, fr: 18, id: 18, ja: 18, ko: 18, 'pt-BR': 18, zh: 18 };
 
 {
     assert(CODES.every((code) => PLAIN_SAID[code]?.length === PLAIN_PLANS.length), '3. every request is said in every language');
@@ -174,6 +175,7 @@ const LIBRARY_WANTED = [
 ];
 const LIBRARY_ASKED = {
     en: ["somewhere to keep my horses", "a place to store grain", "a tower to keep watch", "a building where the village meets", "a place to get water", "a light to guide ships at sea", "somewhere to moor a boat", "a small church", "a fortress for a king", "somewhere to grind flour", "something to sit on", "a fire to keep warm", "climb up to the loft", "something to store wine in", "a stone for the garden", "something to eat at"],
+    ar: ["مكان لإيواء خيولي", "مكان لتخزين الحبوب", "برج للمراقبة", "مبنى تجتمع فيه القرية", "مكان لجلب الماء", "ضوء يرشد السفن في البحر", "مكان لربط قارب", "كنيسة صغيرة", "حصن لملك", "مكان لطحن الدقيق", "شيء للجلوس عليه", "نار للتدفئة", "الصعود إلى العلية", "شيء لحفظ النبيذ", "حجر للحديقة", "شيء نأكل عليه"],
     de: ["wo ich meine Pferde unterbringe", "ein Ort, um Getreide zu lagern", "ein Turm zum Wache halten", "ein Gebäude, wo sich das Dorf trifft", "ein Ort, um Wasser zu holen", "ein Licht, das Schiffe auf See leitet", "wo ich ein Boot festmachen kann", "eine kleine Kirche", "eine Festung für einen König", "wo man Mehl mahlt", "etwas zum Sitzen", "ein Feuer zum Wärmen", "auf den Dachboden klettern", "etwas, um Wein aufzubewahren", "ein Stein für den Garten", "etwas, woran man isst"],
     es: ["un sitio para mis caballos", "un lugar para guardar grano", "una torre para vigilar", "un edificio donde se reúne el pueblo", "un lugar para sacar agua", "una luz que guía a los barcos en el mar", "un sitio para amarrar un barco", "una iglesia pequeña", "una fortaleza para un rey", "un lugar para moler harina", "algo para sentarse", "un fuego para calentarse", "subir al desván", "algo para guardar vino", "una piedra para el jardín", "algo donde comer"],
     fr: ["un endroit pour mes chevaux", "un lieu pour stocker le grain", "une tour pour monter la garde", "un bâtiment où le village se réunit", "un endroit pour puiser de l'eau", "une lumière qui guide les bateaux en mer", "un endroit pour amarrer un bateau", "une petite église", "une forteresse pour un roi", "un endroit pour moudre la farine", "quelque chose pour s'asseoir", "un feu pour se réchauffer", "grimper au grenier", "quelque chose pour garder du vin", "une pierre pour le jardin", "pour prendre les repas"],
@@ -184,8 +186,8 @@ const LIBRARY_ASKED = {
     zh: ["一个养马的地方", "一个储存谷物的地方", "一座用来站岗的塔", "村民聚会的建筑", "一个打水的地方", "在海上为船只引路的灯", "一个停船的地方", "一座小教堂", "国王的要塞", "一个磨面粉的地方", "坐的东西", "取暖的火", "爬上阁楼", "储存葡萄酒的东西", "放在花园里的石头", "吃饭的地方"]
 };
 // Measured 2026-10-28, after wine and meals were added to the Barrel's and
-// the Table's words.
-const LIBRARY_FLOOR = { en: 14, de: 15, es: 16, fr: 16, id: 15, ja: 15, ko: 16, 'pt-BR': 16, zh: 16 };
+// the Table's words; Arabic 2026-12-12, after eating was added to its Table.
+const LIBRARY_FLOOR = { en: 14, ar: 16, de: 15, es: 16, fr: 16, id: 15, ja: 15, ko: 16, 'pt-BR': 16, zh: 16 };
 
 {
     assert(CODES.every((code) => LIBRARY_ASKED[code]?.length === LIBRARY_WANTED.length), '6. every description is asked in every language');
