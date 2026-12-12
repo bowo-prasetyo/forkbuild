@@ -457,9 +457,10 @@ sentence follows with 에. Compass points are 북, 북동, 동, 남동, 남, 남
 
 ## Chinese
 
-`ui/i18n/messages/zh.js` translates every key into Simplified Chinese, and
-is chosen for every Chinese browser (`zh`, `zh-CN`, `zh-SG`, and also
-`zh-TW` and `zh-HK` until there is a Traditional Chinese translation). It
+`ui/i18n/messages/zh.js` translates every key into Simplified Chinese. It is
+the only Chinese translation currently shipped, so Chinese regional and
+script preferences (including `zh-CN`, `zh-SG`, `zh-TW`, `zh-HK` and `zh-Hant`)
+resolve to `zh`. This also applies to a saved regional preference. It
 uses plain, friendly mainland usage: sentences in a neutral 你 register and
 short verb phrases for buttons ("保存", "导出蓝图"), with full-width
 punctuation (，。：？！（）) and “” for quoted titles. A half-width space
@@ -478,12 +479,15 @@ letters, and protocol words use their usual Chinese terms (网关, 中继, 端�
 | My Structures / Build Library | 我的结构 / 积木库 |
 | publish | 发布 |
 | Shared World (a World's signed record) | 共享世界 |
-| Signed Claim / Signed Records | 签名声明 / 签名记录 |
+| Signed Claim | 签名声明（协议中的密码学签名声明） |
+| Attribution Claim | 署名声明（关于作品作者身份或来源的声明） |
+| Signed Records | 签名记录 |
 | remix (fork) | 改编 (…的改编); a copy is 副本 |
+| Place (geographical location) | 地点; use 位置 when referring to a position or coordinate |
 | peer | 对等节点 |
 | identity / passphrase | 身份 / 密码短语 |
 | landmark / region / resident | 地标 / 区域 / 居民 |
-| placement / place | 放置 / 放置 |
+| placement / place | 放置 / 地点（动作 / 地理位置或场所） |
 | anchor / anchoring | 锚定 |
 | undo / redo | 撤销 / 重做 |
 | wallet / gateway / relay | 钱包 / 网关 / 中继 |

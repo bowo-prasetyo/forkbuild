@@ -159,6 +159,13 @@ function placeholders(text) {
     assert(negotiateLocale(PSEUDO_LOCALE, ['en']) === PSEUDO_LOCALE, 'the pseudo-locale can be chosen');
     assert(negotiateLocale('xx', ['en-GB']) === 'en', 'an unshipped saved choice falls back to the browser');
     assert(negotiateLocale(null, ['en-GB', 'fr']) === 'en', 'a regional variant matches its language');
+    assert(negotiateLocale(null, ['zh-CN']) === 'zh', 'Simplified Chinese regional preference');
+    assert(negotiateLocale(null, ['zh-SG']) === 'zh', 'Singapore Chinese falls back to shipped Simplified Chinese');
+    assert(negotiateLocale(null, ['zh-TW']) === 'zh', 'Traditional Chinese region falls back to the shipped Simplified translation');
+    assert(negotiateLocale(null, ['zh-HK']) === 'zh', 'Hong Kong Chinese falls back to the shipped Simplified translation');
+    assert(negotiateLocale(null, ['zh-Hant']) === 'zh', 'Traditional Chinese script preference falls back explicitly');
+    assert(negotiateLocale('zh-TW', []) === 'zh', 'a saved regional Chinese preference resolves without browser languages');
+    assert(negotiateLocale('zh-Hant', []) === 'zh', 'a saved Chinese script preference resolves without browser languages');
     assert(negotiateLocale(null, ['th', 'sv']) === SOURCE_LOCALE, 'no shipped match shows English');
     assert(negotiateLocale(null, ['th', 'de-CH']) === 'de', 'the first shipped language in the list wins');
     assert(negotiateLocale(null, undefined) === SOURCE_LOCALE, 'no browser languages shows English');
