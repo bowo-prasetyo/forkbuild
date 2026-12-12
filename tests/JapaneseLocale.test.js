@@ -17,8 +17,11 @@ assert(LOCALES.filter((entry) => !entry.pseudo).map((entry) => entry.code).inclu
 const translator = new Translator({ locale: 'ja', messages: ja, fallbackMessages: SOURCE_MESSAGES });
 const say = (key, params) => translator.translate(key, params);
 assert(say('app.nav.home') === 'ホーム', '5. Plain text');
-assert(say('history.placeBricks', { count: 1 }) === 'ブロックを配置' && say('history.placeBricks', { count: 3 }) === '3個のブロックを配置',
-    '6. One form for every count, with an exact form for one');
+assert(say('metadataEditor.tagsPlaceholder') === '日本庭園', '5a. User-facing example placeholder is Japanese');
+assert(say('publications.nonce') === 'Nonce' && say('publications.txid', { txid: 'abc123' }) === 'txid abc123', '5b. Protocol field names remain recognizable');
+assert(say('history.placeBricks', { count: 1 }) === 'ブロックを配置' && say('history.placeBricks', { count: 0 }) === '0個のブロックを配置'
+    && say('history.placeBricks', { count: 3 }) === '3個のブロックを配置' && say('history.placeBricks', { count: 12000 }) === '12,000個のブロックを配置',
+    '6. One form for every count, with exact one and localized number formatting');
 assert(say('resident.buildBy', { title: '丘の砦', author: 'taro', where: message('resident.where.north', { distance: message('resident.distance.kilometers', { kilometers: 3.2 }) }) })
     === '北へ約3.2 km行ったところにtaroさんの「丘の砦」という作品があります。',
     '7. A resident speaks Japanese, with the place before the thing');
@@ -26,5 +29,7 @@ assert(say('history.undo', { action: message('history.moveBricks', { count: 12 }
 assert(say('document.forkOf', { title: '柳の村' }) === '柳の村のリミックス', '9. A fork\'s title');
 assert(say('peerConnections.connectingTo', { name: 'hanako' }) === 'hanakoさんに接続中', '10. A name goes before the verb');
 assert(say('compass.ne') === '北東', '11. Compass points');
+assert(say('builtWith.credited', { name: '花子' }) === '花子がこの作品の共作者として記録されました。公開すると、花子と一緒に作ったことが表示されます。',
+    '12. Repeated interpolation is filled consistently');
 
 console.log('✅ All Japanese locale tests passed.');

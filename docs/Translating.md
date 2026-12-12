@@ -352,38 +352,63 @@ points are N, NE, L, SE, S, SO, O, NO.
 
 `ui/i18n/messages/ja.js` translates every key. It uses polite です/ます
 sentences and plain noun phrases for buttons and labels, 「」 for quoted
-titles, and keeps network and product names (ForkBuild, Arweave, Nostr, IPFS,
-Steem, Bitcoin, Base, Kubo, WebRTC, STUN, TURN) in Latin letters. Protocol
-words use their usual katakana (ゲートウェイ, リレー, エンドポイント,
-スナップショット, ハッシュ); nonce and txid stay as they are. The words it uses
-for ForkBuild's own ideas:
+titles, and Japanese punctuation. Keep network and product names (ForkBuild,
+Arweave, Nostr, IPFS, Steem, Bitcoin, Base, Kubo, WebRTC, STUN, TURN) in Latin
+letters. Protocol words use their usual katakana (ゲートウェイ, リレー,
+エンドポイント, スナップショット, ハッシュ). Keep protocol field names
+such as `Nonce` and `txid` in Latin letters when they identify fields in a
+record; explanatory prose around them should still be Japanese.
 
-| English | Japanese |
-|---|---|
-| World | ワールド |
-| brick | ブロック |
-| build (a creation) | 作品 |
-| structure / blueprint | 構造物 / ブループリント |
-| Publication / publish | 公開物 / 公開する |
-| Shared World (a World's signed record) | 共有ワールド |
-| Signed Claim | 署名済みクレーム |
-| remix (fork) | リミックス (…のリミックス); a copy is コピー |
-| peer | ピア |
-| identity / passphrase | アイデンティティ / パスフレーズ |
-| landmark / region / resident | ランドマーク / 地域 / 住人 |
-| placement / place | 配置 / 配置する |
-| anchor / anchoring | アンカー / アンカリング |
-| undo / redo | 元に戻す / やり直す |
-| sign in / sign out | サインイン / サインアウト |
+Use this glossary consistently. Choose the contextual form shown rather than
+translating the same English word mechanically:
 
-Japanese has one plural form, so plural messages give only `other`, with a
-counter word (`{count}個のブロック`, `{count}件`, `{count}人`); the undo labels
-also give `=1` ("ブロックを配置" rather than "1個のブロックを配置"). Another
-person's name takes さん where a sentence talks about them. A place comes
-before what is there, so a resident's `{where}` reads "北へ約3.2 km行ったところ"
-("3.2 km to the north"). Compass points are 北, 北東, 東, 南東, 南, 南西, 西,
-北西.
+| English concept | Preferred Japanese | Usage |
+|---|---|---|
+| World | ワールド | The navigable shared environment; not an individual creation |
+| brick | ブロック | A building piece |
+| build (a creation) | 作品 | A user's creation; use 作る / 建てる for the verb |
+| structure / blueprint | 構造物 / ブループリント | A placed structure / a reusable plan |
+| Publication / publish | 公開物 / 公開する | The published record / the action |
+| Signed Records | 署名付き記録 | The records and their navigation label |
+| Shared World | 共有ワールド | A World's signed record, not a separate physical world |
+| Signed Claim | 署名済みクレーム | A signed assertion in the publication protocol |
+| remix (fork) | リミックス (…のリミックス) | A derivative creation; a plain duplicate is コピー |
+| copy (noun) | コピー | The editable duplicate made from a shared build |
+| peer | ピア | A connected participant or peer connection |
+| identity / passphrase | アイデンティティ / パスフレーズ | Keep distinct from an account or password |
+| landmark / region / resident | ランドマーク / 地域 / 住人 | Place and world-view concepts |
+| placement / place | 配置 / 配置する | The act / the verb |
+| anchor / anchoring | アンカー / アンカリング | Blockchain or external-record anchoring |
+| undo / redo | 元に戻す / やり直す | Editor history actions |
+| sign in / sign out | サインイン / サインアウト | Identity actions |
 
+### Japanese editorial rules
+
+- Keep button and menu labels concise noun or verb phrases; use natural
+  です/ます sentences for explanations, warnings, and error recovery.
+- Prefer the glossary term even when another synonym would also be valid.
+  In particular, do not interchange ワールド and 作品, or リミックス and
+  コピー.
+- Preserve every interpolation exactly, including spelling and case.
+  Japanese may repeat a placeholder when the sentence needs it; it must not
+  introduce a new placeholder. Test names and long user-provided titles too.
+- Japanese has one plural category: use `other` and an appropriate counter
+  (`{count}個のブロック`, `{count}件`, `{count}人`). Use an exact `=1`
+  form only when natural (for example, "ブロックを配置").
+- Another person's name takes さん where a sentence talks about them. Keep
+  a place before what is there: a resident's `{where}` reads
+  "北へ約3.2 km行ったところ". Compass points are 北, 北東, 東, 南東, 南,
+  南西, 西, 北西.
+- Translate user-facing examples and placeholders (for example,
+  `japanese temple garden` becomes `日本庭園`). Leave brand names, protocol
+  identifiers, file formats, units, and symbolic expressions untranslated
+  only when they function as names or data—not as explanatory sentences.
+
+The Japanese localization checks report exact English/Japanese message
+matches. The report has an explicit allowlist for protocol names, placeholders,
+units, file formats, and product names; a new exact English phrase is treated
+as a translation gap. Run `npm run check:localization` when editing Japanese
+messages.
 ## Korean
 
 `ui/i18n/messages/ko.js` translates every key into Korean, for every

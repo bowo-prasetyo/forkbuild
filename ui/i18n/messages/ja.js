@@ -1021,7 +1021,7 @@ export default Object.freeze({
     'metadataEditor.suggestDescription': '説明を提案',
     'metadataEditor.noSuggestions': 'まだ提案できるものがありません。先にブロックを置いてください。',
     'metadataEditor.tags': 'タグ',
-    'metadataEditor.tagsPlaceholder': 'japanese temple garden',
+    'metadataEditor.tagsPlaceholder': '日本庭園',
     'metadataEditor.tagsHint': '作品が何かを表すタグを {count} 個まで、スペースかカンマで区切って入力します。Blurt の投稿では ForkBuild 自身のタグの後に並びます。タグに使えるのは半角英数字とハイフンです。',
     'metadataEditor.tagsSuggestedHint': 'タイトルと説明から提案しました。そのまま使うか、変更または削除してください。{count} 個まで。Blurt の投稿では ForkBuild 自身のタグの後に並びます。',
     'metadataEditor.tagSuggestions': '候補:',

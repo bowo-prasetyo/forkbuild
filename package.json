@@ -14,7 +14,8 @@
     "test:browser": "node tests/run-browser.mjs",
     "test:worker": "node server/rendezvous-worker/worker.test.js",
     "test:bundle": "node tests/run-bundle.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "check:localization": "node scripts/check-japanese-localization.mjs"
   },
   "devDependencies": {
     "@noble/curves": "2.4.0",
