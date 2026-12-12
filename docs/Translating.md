@@ -192,11 +192,12 @@ words it uses for ForkBuild's own ideas:
 | Walk / Explore / Challenge | تجوّل / استكشاف / التحدي |
 | avatar / Following | شخصية / المتابَعون |
 
-Arabic has six plural forms. Plural messages give `one`, `two`, `few`
-(3 to 10) and `other`, which `Intl.PluralRules` also uses for zero and for
-11 to 99 (`many`): Arabic counts with the singular after those, so `other`
-reads right for them. One and two are said without the number, as Arabic
-does: "وضع قطعة", "وضع قطعتين", "وضع 3 قطع", "وضع 11 قطعة". Compass points
+Arabic has six plural forms: `zero`, `one`, `two`, `few`, `many` and
+`other`. History messages use a count-free `zero` form (for example,
+"لم يتم وضع أي قطع"); one and two are said without the number, three to ten
+take the plural, and 11 to 99 (`many`) use the singular noun. `other` covers
+100 and the remaining values. `tests/ArabicLocale.test.js` checks the zero
+forms and the category boundaries. Compass points
 are ش، شق، ق، جق، ج، جغ، غ، شغ, and a resident's `{where}` is a phrase
 like "على بعد نحو 3.2 كم شمالًا".
 
