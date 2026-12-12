@@ -640,7 +640,7 @@ export default Object.freeze({
     'voice.removed': 'أُزيل نموذج الكلام من هذا المتصفح.',
     'voice.close': 'إغلاق',
     'voice.stop': 'إيقاف',
-    'voice.button': 'تحدّث',
+    'voice.button': 'أمر صوتي',
     'worldVoice.buttonHint': 'قل إلى أين تذهب أو ماذا تفعل (V)',
     'worldVoice.goTo': 'الذهاب إلى {place}',
     'worldVoice.camera': 'الكاميرا: {perspective}',
