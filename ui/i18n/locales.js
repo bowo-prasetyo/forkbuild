@@ -53,6 +53,11 @@ export function negotiateLocale(preference, browserLanguages = []) {
     if (chosen) {
         return chosen.code;
     }
+    // Chinese currently ships Simplified Chinese only. Resolve a saved
+    // regional or script-specific preference to zh rather than English.
+    if (typeof preference === 'string' && /^zh(?:-|$)/i.test(preference)) {
+        return 'zh';
+    }
     const candidates = LOCALES.filter((locale) => !locale.pseudo);
     for (const language of browserLanguages || []) {
         if (typeof language !== 'string' || language === '') {
