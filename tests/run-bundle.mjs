@@ -43,6 +43,7 @@ import { Building } from '../core/building/Building.js';
 import { License, LicenseId } from '../core/document/License.js';
 import { embedCode, payloadFromLinkPreviewUrl } from '../core/app/ForkBuildAppLinks.js';
 import { InMemoryStorageProvider } from './support/InMemoryStorageProvider.js';
+import { languagePageLocales } from '../scripts/languagePages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const MIME_TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.map': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -968,6 +969,65 @@ async function offlineAndNotifications(browser, base, precacheFiles, publishedDi
     }
 }
 
+// The language pages (scripts/languagePages.mjs, ui/i18n/languagePage.js), in
+// the published build: each opens the app in its language for a visitor with
+// nothing saved and an English browser, as a search engine sees it, with every
+// file from the site's root. A choice saved there goes on to the root and wins
+// over the page's language afterwards. Once the service worker is in charge,
+// a language page is kept as itself, never as the app's page.
+async function openLanguagePages(browser, base) {
+    for (const locale of languagePageLocales()) {
+        const messages = await locale.loadMessages();
+        const context = await browser.newContext({ locale: 'en-US' });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        try {
+            await page.goto(`${base}/${locale.code}/`);
+            await page.waitForSelector('.home-view', { timeout: 60_000 });
+            const shown = await page.evaluate(() => ({ lang: document.documentElement.lang, title: document.querySelector('.home-title')?.textContent.trim() }));
+            assert(shown.lang === (locale.intlLocale || locale.code) && shown.title === messages['homeView.heroTitle'],
+                `/${locale.code}/ opens the app in its language (${JSON.stringify(shown)})`);
+            assert(errors.length === 0, `/${locale.code}/ opens with no page error: ${errors.join('; ')}`);
+        } finally {
+            await context.close();
+        }
+    }
+
+    const context = await browser.newContext({ locale: 'en-US' });
+    const page = await context.newPage();
+    try {
+        await page.goto(`${base}/ja/#/settings/language`);
+        await page.waitForSelector('#language-settings-select', { timeout: 60_000 });
+        assert(await page.evaluate(() => document.documentElement.lang) === 'ja', 'with nothing saved, the Japanese page shows Japanese');
+        await page.selectOption('#language-settings-select', 'en');
+        await Promise.all([page.waitForURL(`${base}/#/settings/language`, { timeout: 60_000 }), page.click('.language-settings-view .action-btn--primary')]);
+        await page.waitForSelector('#language-settings-select', { timeout: 60_000 });
+        assert(await page.evaluate(() => document.documentElement.lang) === 'en', 'a language saved on the Japanese page goes on to the root, in that language');
+
+        await page.goto(`${base}/ja/`);
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
+        assert(await page.evaluate(() => document.documentElement.lang) === 'en', 'a saved choice wins over the language page\'s language');
+
+        await page.evaluate(async () => {
+            await navigator.serviceWorker.ready;
+            for (let i = 0; i < 100 && !navigator.serviceWorker.controller; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+        });
+        await page.reload();
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
+        const cached = await page.evaluate(async () => {
+            const names = (await caches.keys()).filter((name) => name.startsWith('forkbuild-'));
+            const cache = await caches.open(names[0]);
+            const text = async (url) => { const response = await cache.match(url); return response ? response.text() : null; };
+            return { app: await text('index.html'), ja: await text('ja/index.html') };
+        });
+        assert(cached.app && !cached.app.includes('forkbuild-language-page'), 'the app\'s kept page is still the root\'s after a language page opened');
+        assert(cached.ja && cached.ja.includes('<meta name="forkbuild-language-page" content="ja">'), 'the Japanese page is kept as itself');
+    } finally {
+        await context.close();
+    }
+}
+
 // Home draws without the network runtime (ui/main/composeNetwork.js: peers,
 // publications, World discovery, Steem and Blurt), which then starts on its
 // own: a visitor who only reads Home still gets their peers and notifications.
@@ -1125,6 +1185,13 @@ try {
     console.log('✓ posting to Steem and Blurt is off for a new visitor and offered once switched on; a device that already posted keeps it on');
     await openOperatorPages(browser, `http://127.0.0.1:${server.address().port}`);
     console.log('✓ the Steem operator pages open, bundled');
+    for (const locale of languagePageLocales()) {
+        assert(existsSync(join(published.outdir, locale.code, 'index.html')), `the published site has ${locale.code}/index.html`);
+    }
+    assert(existsSync(join(published.outdir, 'sitemap.xml')) && existsSync(join(published.outdir, 'robots.txt')), 'the published site has its sitemap and robots.txt');
+    assert(html.includes('<link rel="alternate" hreflang="x-default"'), 'the published index.html links to every language\'s page');
+    await openLanguagePages(browser, `http://127.0.0.1:${server.address().port}`);
+    console.log(`✓ the ${languagePageLocales().length} language pages open the app in their language with every file from the root; a choice saved there goes on to the root and wins afterwards; each is kept offline as itself`);
     assert(missingFiles.size === 0, `every file the published site's pages ask for is published:\n  ${[...missingFiles].slice(0, 20).join('\n  ')}`);
     console.log('✓ no page asked for a file the published site left out');
 

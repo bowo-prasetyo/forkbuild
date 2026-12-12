@@ -9,6 +9,7 @@ import { addressWithoutLaunchChannel } from '../core/app/LaunchChannel.js';
 import { applyDocumentLanguage, preloadLocale, setAppLocale } from './i18n/i18n.js';
 import { applyLook } from './look.js';
 import { negotiateLocale } from './i18n/locales.js';
+import { suggestedLanguages } from './i18n/languagePage.js';
 import { importWithRetry } from './importWithRetry.js';
 import { browserPrivacySignals, sendCounterHit } from './counterHit.js';
 import { watchInstallPrompt } from './pwa/installPrompt.js';
@@ -19,9 +20,10 @@ import { watchInstallPrompt } from './pwa/installPrompt.js';
 // storage before it is ready. The browser's offer to install ForkBuild is
 // listened for first, since it can come before the app has loaded.
 watchInstallPrompt();
-// The browser's language is usually the one chosen (chooseLanguage() below),
-// so its messages download while storage opens rather than after.
-preloadLocale(negotiateLocale(null, navigator.languages));
+// The language page's or the browser's language is usually the one chosen
+// (chooseLanguage() below), so its messages download while storage opens
+// rather than after.
+preloadLocale(negotiateLocale(null, suggestedLanguages(navigator.languages)));
 await openBrowserStorage();
 // The chosen look before anything is drawn (following the device needs nothing).
 applyLook(document, new LookSettingsStore({ storageProvider: new LocalStorageProvider() }).get().look);
@@ -34,10 +36,12 @@ countVisit();
 await importWithRetry(() => import('./main.js'), [500, 1500]);
 
 // Also before the app's modules are imported, so text any of them builds
-// while loading is already in the chosen language.
+// while loading is already in the chosen language. The saved choice first,
+// then the language page's language, if this is one (ui/i18n/languagePage.js),
+// then the browser's.
 async function chooseLanguage() {
     const { locale } = new LanguageSettingsStore({ storageProvider: new LocalStorageProvider() }).get();
-    await setAppLocale(negotiateLocale(locale, navigator.languages));
+    await setAppLocale(negotiateLocale(locale, suggestedLanguages(navigator.languages)));
     applyDocumentLanguage(document);
 }
 

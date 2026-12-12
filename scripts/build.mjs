@@ -33,6 +33,11 @@
 // (ui/embed/), is bundled the same way, from its own entry point and
 // stylesheet; it shares the bundle's files with the app where it can.
 //
+// Each shipped translation gets its own page, de/index.html, ja/index.html
+// and so on: index.html with its title, description and link previews in that
+// language, and every page, index.html too, links to all of them, for search
+// engines; so do sitemap.xml and robots.txt (scripts/languagePages.mjs).
+//
 // The built site also gets its service worker, sw.js (from
 // ui/pwa/serviceWorker.js, with the files to keep on install and a version
 // filled in), and a meta tag telling the page to register it, so the
@@ -45,6 +50,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCompilerVersion, templatePlugin } from './templatePlugin.mjs';
+import { buildSearchPages, languagePageLocales } from './languagePages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE_DIR = 'bundle';
@@ -215,7 +221,12 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
     page = replaceOnce(page, /<script type="module" src="ui\/boot\.js"><\/script>/, `<script type="module" src="${relative(entryFile)}"></script>`, 'entry script');
     page = replaceOnce(page, /(<link rel="manifest" href="manifest\.webmanifest">)/,
         `$1\n    <meta name="forkbuild-service-worker" content="${SERVICE_WORKER_FILE}">\n    <meta name="forkbuild-speech-worker" content="${relative(speechWorkerFile)}">`, 'manifest link');
-    writeFileSync(path.join(outdir, 'index.html'), page);
+    // index.html, each language's page, the sitemap and robots.txt.
+    for (const [file, text] of await buildSearchPages(page)) {
+        mkdirSync(path.dirname(path.join(outdir, file)), { recursive: true });
+        writeFileSync(path.join(outdir, file), text);
+        if (file === 'index.html') page = text;
+    }
 
     const embedEntryFile = Object.keys(outputs).find((file) => outputs[file].entryPoint === EMBED_ENTRY);
     let embedPage = withoutEval(withoutImportMap(readFileSync(path.join(ROOT, EMBED_PAGE), 'utf8'), EMBED_PAGE), EMBED_PAGE);
@@ -238,7 +249,8 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
     const version = createHash('sha256').update(page).update(precache.join('\n')).digest('hex').slice(0, 16);
     const worker = readFileSync(path.join(ROOT, 'ui/pwa/serviceWorker.js'), 'utf8')
         .replace("'__FORKBUILD_VERSION__'", JSON.stringify(version))
-        .replace('__FORKBUILD_PRECACHE__', JSON.stringify(precache.map((file) => `./${file}`)));
+        .replace('__FORKBUILD_PRECACHE__', JSON.stringify(precache.map((file) => `./${file}`)))
+        .replace('__FORKBUILD_LANGUAGE_PAGES__', JSON.stringify(languagePageLocales().map((locale) => locale.code)));
     writeFileSync(path.join(outdir, SERVICE_WORKER_FILE), worker);
 
     const jsFiles = Object.keys(outputs).filter((file) => file.endsWith('.js'));
@@ -250,6 +262,7 @@ export async function build(outdir = path.join(ROOT, 'dist'), { developmentVue =
         stylesheet: relative(stylesheet),
         files: jsFiles.length,
         serviceWorker: SERVICE_WORKER_FILE,
+        languagePages: languagePageLocales().map((locale) => `${locale.code}/`),
         speechWorker: relative(speechWorkerFile),
         precacheFiles: precache.length,
         firstLoadFiles: preloads.length,

@@ -5,6 +5,7 @@ import QrCodeImage from '../components/QrCodeImage.js';
 import { devicePairingFailureText } from '../components/devicePairing/devicePairingText.js';
 import { backupGroupRows } from '../i18n/backupGroupLabel.js';
 import { t } from '../i18n/i18n.js';
+import { appAddress } from '../i18n/languagePage.js';
 
 // Copy to another device: shows a one-off code (a QR code and its link) as
 // soon as it opens, which another device opens to copy everything on this one
@@ -15,7 +16,7 @@ export default {
     components: { QrCodeImage },
     setup() {
         const devicePairing = inject('devicePairing', null);
-        const appUrl = inject('appUrl', () => window.location.href);
+        const appUrl = inject('appUrl', () => appAddress());
         const sender = shallowRef(null);
         const state = ref(null);
         const copied = ref(false);

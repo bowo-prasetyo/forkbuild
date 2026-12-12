@@ -1,7 +1,7 @@
 // ForkBuild's service worker: what lets the published site install as an app
 // and open without a connection (docs/Deployment.md, "Installing and working
 // offline"). scripts/build.mjs writes it to the site's root as sw.js, with
-// the two values below filled in; the unbundled repository registers no
+// the three values below filled in; the unbundled repository registers no
 // service worker at all (ui/pwa/serviceWorkerClient.js), so working on
 // ForkBuild never runs into a stale cache.
 //
@@ -24,6 +24,10 @@ const VERSION = '__FORKBUILD_VERSION__';
 const PRECACHE = __FORKBUILD_PRECACHE__;
 const CACHE = `forkbuild-${VERSION}`;
 const PAGE = './index.html';
+// The language pages' folders, 'de', 'ja' and so on (ui/i18n/languagePage.js).
+// Each is a page of its own: kept as itself, never in the app's page's place,
+// since its addresses are its folder's parent's (<base href="../">).
+const LANGUAGE_PAGES = __FORKBUILD_LANGUAGE_PAGES__;
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
@@ -71,13 +75,22 @@ self.addEventListener('fetch', (event) => {
         // Any address in the app is its one page; embed.html (a build embedded
         // on another site, opened here on its own) is a page of its own, kept
         // as itself so it never takes the app's place.
-        event.respondWith(networkFirst(request, url.pathname.endsWith('/embed.html') ? null : PAGE));
+        event.respondWith(networkFirst(request, pageFor(url)));
     } else if (url.pathname.includes('/bundle/')) {
         event.respondWith(cacheFirst(request));
     } else {
         event.respondWith(networkFirst(request, null));
     }
 });
+
+// What a navigation to `url` is kept as: the language page it is in, the app's
+// page for any other address, or itself (null) for embed.html.
+function pageFor(url) {
+    if (url.pathname.endsWith('/embed.html')) return null;
+    const scope = new URL(self.registration.scope).pathname;
+    const folder = url.pathname.startsWith(scope) ? url.pathname.slice(scope.length).split('/')[0] : '';
+    return LANGUAGE_PAGES.includes(folder) ? `./${folder}/index.html` : PAGE;
+}
 
 async function networkFirst(request, fallback) {
     const cache = await caches.open(CACHE);

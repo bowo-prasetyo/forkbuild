@@ -2,6 +2,7 @@ import { computed, inject, onBeforeUnmount, ref } from 'vue';
 import { WalkTogetherStatus } from '../../../application/walkTogether/WalkTogether.js';
 import { readPublishedBuildText } from '../../../application/publication/PublicationShareLink.js';
 import { walkTogetherLink } from '../../../core/social/WalkTogetherCode.js';
+import { appAddress } from '../../i18n/languagePage.js';
 
 // World View's "Walk here with me" (application/walkTogether/WalkTogether.js):
 // the link that brings friends into the World on screen. The link lives as
@@ -17,7 +18,7 @@ export function useWalkTogether({ ownPublication }) {
     const identityUseCase = inject('identityUseCase', null);
     const contentStore = inject('publicationContentStore', null);
     const funnel = inject('funnelEventCounter', null);
-    const appUrl = inject('appUrl', () => window.location.href);
+    const appUrl = inject('appUrl', () => appAddress());
 
     const showWalkDialog = ref(false);
     const signInToWalk = ref(false);
