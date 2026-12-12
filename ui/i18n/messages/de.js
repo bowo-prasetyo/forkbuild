@@ -1752,7 +1752,7 @@ export default Object.freeze({
     'plainCommand.colour.stone': 'grau',
     'plainCommand.colour.slate': 'dunkelgrau, schwarz, anthrazit',
     'plainCommand.colour.brick': 'rostrot, rostbraun',
-    'plainCommand.colour.terracotta': 'Terrakotta',
+    'plainCommand.colour.terracotta': 'Terrakotta, orange',
     'plainCommand.colour.roofRed': 'rot',
     'plainCommand.colour.thatch': 'gold, golden, stroh',
     'plainCommand.colour.oak': 'braun, holz',
