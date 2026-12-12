@@ -1,13 +1,9 @@
-<!-- translation-of: docs/user/README.md source-hash: 0000000000000000 -->
+<!-- translation-of: docs/user/README.md source-hash: 168564d162b23c2b -->
 # دليل مستخدم ForkBuild
 
 <!-- languages -->
 [English](../README.md) · **العربية** · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Bahasa Indonesia](../id/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Português (Brasil)](../pt-BR/README.md) · [中文（简体）](../zh/README.md)
 <!-- /languages -->
-
-<!-- stale -->
-> **ملاحظة:** تغيّرت النسخة الإنجليزية من هذه الصفحة منذ ترجمتها، لذا قد لا تكون هذه الترجمة محدَّثة. راجع [النسخة الإنجليزية](../README.md).
-<!-- /stale -->
 
 أدلة عملية لاستخدام ForkBuild في المتصفح. جديد هنا؟ ابدأ بـ
 **[البدء](01-GettingStarted.md)**: خمس دقائق من فتح التطبيق حتى
