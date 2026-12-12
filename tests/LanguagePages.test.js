@@ -70,7 +70,8 @@ const metaOf = (page, attribute, name) => page.match(new RegExp(`<meta ${attribu
     for (const locale of languagePageLocales()) {
         const page = pages.get(locale.code);
         const text = pageText(await locale.loadMessages());
-        assert(page.includes(`<html lang="${locale.code}">`), `${locale.code}: <html lang> is its language`);
+        const dir = locale.dir && locale.dir !== 'ltr' ? ` dir="${locale.dir}"` : '';
+        assert(page.includes(`<html lang="${locale.code}"${dir}>`), `${locale.code}: <html lang> is its language, and dir its direction`);
         const policy = page.indexOf('http-equiv="Content-Security-Policy"');
         const base = page.indexOf('<base href="../">');
         assert(policy > 0 && base > policy && base < page.indexOf('<link ') && base < page.indexOf('<script'), `${locale.code}: <base href="../"> comes after the policy and before every address`);
