@@ -41,7 +41,7 @@ mencarinya, membukanya, dan me-remix-nya, dengan nama Anda sebagai
 pembuatnya. Orang lain melihatnya setelah Anda membagikan tautannya, atau
 langsung jika Anda memilih **Semua orang** di
 [Siapa yang bisa menemukannya?](#siapa-yang-bisa-menemukannya). Karya itu
-juga diberi tempatnya sendiri di dunia bersama (lihat
+juga diberi tempatnya sendiri di Dunia Bersama (lihat
 [Tempat bangunan berdiri](#tempat-bangunan-berdiri)), sehingga **Jelajahi** selalu
 punya tempat untuk dituju — lihat
 [Menemukan dunia](03-WorldView.md#menemukan-dunia).
@@ -279,7 +279,7 @@ di bawah. Bangunan yang diterbitkan tanpa nama tidak bisa dikirim. Lihat
 
 ### Tempat bangunan berdiri
 
-Bangunan terbitan mendapat tempatnya sendiri di Dunia bersama, dengan
+Bangunan terbitan mendapat tempatnya sendiri di Dunia Bersama, dengan
 ruang di sekelilingnya, sehingga Dunia terasa seperti daratan yang luas dan
 terbuka:
 
@@ -871,7 +871,7 @@ Minggu yang belum punya entri menampilkan contoh keluarga sebagai gantinya (liha
 
 **Jalan-jalan** di menu utama membawamu ke alun-alun minggu ini, begitu
 pula **Jelajahi alun-alun** di halaman tantangan begitu satu minggu punya
-karya. Itulah alun-alun desa di dunia bersama: enam bangunan siap pakai
+karya. Itulah alun-alun desa di Dunia Bersama: enam bangunan siap pakai
 berdiri mengelilinginya untuk semua orang, selalu, masing-masing dengan
 **Remix**, dan karya minggu itu berdiri tepat di luarnya. Berjalanlah di antaranya, atau pilih satu di panel: **Navigasi** terbang ke
 sana, **Buka** membukanya seperti **Jelajahi**, dan **Edit Salinan** memulai

@@ -165,13 +165,14 @@ they are. The words it uses for ForkBuild's own ideas:
 | English | Indonesian |
 |---|---|
 | World | Dunia |
-| brick | balok |
-| build (a creation) | bangunan |
+| brick (generic building component) | balok |
+| build (physical construction) | bangunan |
+| work / creation / contribution | karya |
 | structure / blueprint | struktur / cetak biru |
 | Publication / publish | Publikasi / terbitkan |
 | Shared World (a World's signed record) | Dunia Bersama |
 | Signed Claim | Klaim Bertanda Tangan |
-| remix (fork) | remix (me-remix, Remix dari …); a copy is salinan |
+| Remix (feature) | Remix; verb: me-remix; passive: di-remix; origin: Remix dari …; a copy: salinan |
 | peer | rekan |
 | identity / passphrase | identitas / frasa sandi |
 | landmark / region / resident | penanda / wilayah / penghuni |

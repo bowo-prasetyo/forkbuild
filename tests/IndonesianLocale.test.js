@@ -24,5 +24,10 @@ assert(say('resident.buildBy', { title: 'Benteng Bukit', author: 'budi', where: 
     '7. A resident speaks Indonesian, with the decimal comma');
 assert(say('history.undo', { action: message('history.moveBricks', { count: 12 }) }) === 'Urungkan Pindahkan 12 Balok', '8. Undo labels');
 assert(say('document.forkOf', { title: 'Desa Dedalu' }) === 'Remix dari Desa Dedalu', '9. A fork\'s title');
+assert(say('sound.musicOn') === '♪ Musik aktif', '10. Music-on wording uses the active-state convention');
+assert(say('publicationLink.keepBuilding') === 'Lanjutkan membangun', '11. Continue-building action uses an imperative');
+assert(say('publicationLink.whatIsForkBuild') === 'Kenali ForkBuild', '12. Product introduction uses concise Indonesian');
+assert(say('library.core.brick1x2') === 'Balok 1x2' && say('library.core.brick1x4') === 'Balok 1x4', '13. Generic building components use balok');
+assert(say('firstBuild.hint.own').includes('lima balok'), '14. First-build guidance uses balok');
 
 console.log('✅ All Indonesian locale tests passed.');

@@ -122,7 +122,7 @@ tombol yang belum bisa melakukan apa-apa:
 selesai: dindingnya sudah berdiri dan ruangannya sudah berperabot, tetapi
 belum beratap. Kartu di bagian atas alat memberi Anda tugasnya, satu langkah
 demi satu langkah (**Langkah 1 dari 4**), masing-masing dengan tombol yang
-memilih bata yang dibutuhkan dan beralih ke Tempatkan:
+memilih balok yang dibutuhkan dan beralih ke Tempatkan:
 
 1. **Beri atap**: klik **Ambil atap** (**Atap Limas 6x6**), lalu klik di
    mana saja pada rumah: atapnya terpasang di atas dinding.
@@ -134,12 +134,12 @@ memilih bata yang dibutuhkan dan beralih ke Tempatkan:
    rumah, di mana saja. Semak, pagar, rumput, batu besar, pohon, atau
    lentera dari Pustaka Bangunan semuanya dihitung.
 
-Setiap langkah menghitung bata yang Anda tambahkan, dalam urutan apa pun,
+Setiap langkah menghitung balok yang Anda tambahkan, dalam urutan apa pun,
 dan urungkan mundur satu langkah. Selama tugas terbuka, kartu **Bangunan
 pertama Anda** menunggu terlipat, jadi hanya ada satu petunjuk pada satu
 waktu. Setelah keempat langkah selesai, kartu itu mengatakan bahwa rumah itu
 kini milik Anda, dengan **Terbitkan** (Terbitkan yang sama dengan di bilah
-alat, yang juga bisa Anda pakai kapan saja) dan **Lanjut membangun**, yang
+alat, yang juga bisa Anda pakai kapan saja) dan **Lanjutkan membangun**, yang
 menyimpan kartunya.
 
 Setiap bangunan siap pakai lainnya (kartu di **Beranda**, ide sebuah
@@ -160,7 +160,7 @@ dan menampilkan petunjuk untuk langkah berikutnya:
 
 1. **Tempatkan sebuah balok**
 2. **Tumpuk satu di atas yang lain**: tempatkan balok di atas balok lain.
-3. **Tambahkan sesuatu milik Anda**: pasang lima bata milik Anda, satu per
+3. **Tambahkan sesuatu milik Anda**: pasang lima balok milik Anda, satu per
    satu. Struktur yang ditambahkan dari Pustaka Bangunan tidak dihitung.
 4. **Simpan bangunan Anda**
 5. **Terbitkan dan bagikan tautan**: terbitkan, lalu **Salin tautan** atau
@@ -848,11 +848,11 @@ diunggah):
 - **Untuk cetak 3D (.stl)** — satu warna, dalam milimeter skala 1:100 (pintu
   setinggi 20 mm, kubus 10 mm), dengan Z ke atas dan berdiri di alas cetak,
   sehingga slicer (Cura, PrusaSlicer, Bambu Studio…) membukanya siap cetak;
-  perbesar di sana jika ingin lebih besar. Bata yang bersentuhan atau
+  perbesar di sana jika ingin lebih besar. Balok yang bersentuhan atau
   bertumpuk tetap bagian terpisah, yang disatukan slicer saat slicing.
 - **OBJ (.obj)** — berwarna (sebagai warna verteks), untuk program lama.
 
-Setiap bata mempertahankan bentuk dan warna persisnya di ForkBuild, dan
+Setiap balok mempertahankan bentuk dan warna persisnya di ForkBuild, dan
 struktur yang Anda tempatkan ikut jika ada di perangkat ini (pesannya
 memberi tahu jika ada yang tidak). Setiap berkas menyebut bangunan,
 pembuatnya, lisensinya, dan sumber remix-nya: di copyright dan extras glTF,
