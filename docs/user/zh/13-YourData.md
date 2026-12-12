@@ -2,7 +2,7 @@
 # 13 — 你的数据
 
 <!-- languages -->
-[English](../13-YourData.md) · [Deutsch](../de/13-YourData.md) · [Español](../es/13-YourData.md) · [Français](../fr/13-YourData.md) · [Bahasa Indonesia](../id/13-YourData.md) · [日本語](../ja/13-YourData.md) · [한국어](../ko/13-YourData.md) · [Português (Brasil)](../pt-BR/13-YourData.md) · **中文（简体）**
+[English](../13-YourData.md) · [العربية](../ar/13-YourData.md) · [Deutsch](../de/13-YourData.md) · [Español](../es/13-YourData.md) · [Français](../fr/13-YourData.md) · [Bahasa Indonesia](../id/13-YourData.md) · [日本語](../ja/13-YourData.md) · [한국어](../ko/13-YourData.md) · [Português (Brasil)](../pt-BR/13-YourData.md) · **中文（简体）**
 <!-- /languages -->
 
 ForkBuild 没有账户，也没有保管你作品的服务器。它保存的一切都存在于此设备上的这个浏览器中：你的作品、身份及其私钥、
