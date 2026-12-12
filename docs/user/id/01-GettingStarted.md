@@ -50,7 +50,7 @@ Mengklik desa yang berputar itu sendiri (**Mulai membangun**) sama dengan
 **Coba sekarang**.
 
 Jika perangkat ini menyimpan sebuah bangunan, Beranda dimulai dengan
-**Selamat datang kembali**: **Lanjut membangun** membuka bangunan yang
+**Selamat datang kembali**: **Lanjutkan membangun** membuka bangunan yang
 terakhir Anda ubah di Editor, dan selama Anda belum menerbitkan bangunan apa
 pun, kartu ini mengingatkan Anda untuk menerbitkannya. **Ikut tantangan
 minggu ini** tampil sampai Anda ikut tantangan minggu ini, dan **Bangunan
