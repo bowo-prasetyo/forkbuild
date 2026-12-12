@@ -12,7 +12,7 @@ const canonicalTerms = [
     ['Signed Records', 'app.nav.publications', /السجلات الموقّعة/],
     ['Identities', 'app.nav.myIdentities', /هوياتي/],
     ['Remix', 'document.forkOf', /إعادة مزج/],
-    ['Passphrase', 'passphrase.choose', /عبارة المرور/]
+    ['Passphrase', 'passphrase.choose', /عبارة مرور/]
 ];
 
 for (const [term, key, expected] of canonicalTerms) {
