@@ -3321,6 +3321,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': '무엇이든 리믹스하세요. 작품은 당신의 것입니다.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'ForkBuild에서 블록으로 지은 작은 마을과 로고, 그리고 “{title}”라는 문구',
     'homeView.heroTitle': '브라우저에서 바로 3D로 지으세요',
     'homeView.heroLead': '블록을 맞춰 집과 다리, 마을 전체를 만들어 보세요. 다른 사람이 만든 작품을 리믹스하고, 친구들과 함께 걸어 다녀 보세요.',
     'homeView.tryStarter': '지금 해 보기: 집으로 시작',

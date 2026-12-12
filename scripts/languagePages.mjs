@@ -4,7 +4,8 @@
 //
 // - <code>/index.html for each shipped translation (de/, ja/, pt-BR/, …): the
 //   app's own page, with its language, title, description and link previews
-//   in that language, and a <base href="../"> so that every address in it,
+//   in that language (its link-preview card too: scripts/socialCards.mjs),
+//   and a <base href="../"> so that every address in it,
 //   the bundle's, the manifest's, the user guide's, the service worker's, is
 //   the site's root. The app reads the page's language from a tag
 //   (ui/i18n/languagePage.js) and uses it when nothing is saved on the device.
@@ -32,6 +33,7 @@
 import { LOCALES, SOURCE_LOCALE } from '../ui/i18n/locales.js';
 import { LANGUAGE_PAGE_META } from '../ui/i18n/languagePage.js';
 import { GUIDE_META } from '../ui/i18n/userGuide.js';
+import { cardAlt, socialCardFile } from './socialCards.mjs';
 
 // og:locale wants language_TERRITORY. A language missing here falls back to
 // its own code, which tests/LanguagePages.test.js does not allow.
@@ -163,6 +165,9 @@ export function renderPage(page, locale, messages, { siteUrl = siteUrlOf(page), 
     const root = code === SOURCE_LOCALE;
     const others = searchLocales(locales).filter((other) => other.code !== code);
     page = replaceOnce(page, /(<meta property="og:url" content=")[^"]*(">)/, `$1${metaContent(pageUrl(siteUrl, code))}$2`, 'og:url');
+    // The link-preview card in the page's language, and its description (scripts/socialCards.mjs).
+    page = replaceOnce(page, /(<meta property="og:image" content=")[^"]*(">)/, `$1${metaContent(siteUrl + socialCardFile(code))}$2`, 'og:image');
+    page = replaceOnce(page, /(<meta property="og:image:alt" content=")[^"]*(">)/, `$1${metaContent(cardAlt(messages))}$2`, 'og:image:alt');
     page = replaceOnce(page, /(<meta property="og:site_name" content="ForkBuild">)/,
         ['$1', `<meta property="og:locale" content="${openGraphLocale(code)}">`,
             ...others.map((other) => `<meta property="og:locale:alternate" content="${openGraphLocale(other.code)}">`)].join('\n    '), 'og:site_name');

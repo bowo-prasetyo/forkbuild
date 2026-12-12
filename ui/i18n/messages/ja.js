@@ -3318,6 +3318,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'なんでもリミックス。作品はあなたのもの。',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'ForkBuild でブロックを組んで作った小さな村と、そのロゴ、そして「{title}」という言葉',
     'homeView.heroTitle': 'ブラウザーで、そのまま3Dの建築を',
     'homeView.heroLead': 'ブロックを組み合わせて、家や橋、村全体を作りましょう。ほかの人の作品をリミックスして、友だちと一緒に歩いて回れます。',
     'homeView.tryStarter': '今すぐ試す：家から始める',

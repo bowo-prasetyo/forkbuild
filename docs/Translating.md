@@ -62,7 +62,13 @@ in.
   page's `homeView.heroTitle`, `homeView.heroLead` and
   `homeView.noAccountNeeded`, so those three are what a search result shows
   in your language: keep the title short (it follows "ForkBuild: ") and
-  the lead to a sentence or two.
+  the lead to a sentence or two. The same two, with `homeView.tagline`, are
+  the words on your language's link-preview card
+  (`assets/social/forkbuild-card-<code>.png`), which
+  `homeView.previewImageAlt` describes for people who can't see it. After
+  changing any of them, draw the cards again with
+  `node scripts/brand-icons.mjs` (`tests/SocialCards.test.js` says when),
+  or ask in your pull request for someone to.
 
 ## Messages
 
@@ -627,7 +633,10 @@ synthetic voice is cleaner than a person, so its numbers are a floor.
 6. Add the language's `og:locale` (`language_TERRITORY`, like `ja_JP`) to
    `OPEN_GRAPH_LOCALES` in `scripts/languagePages.mjs`. The build then gives
    it its own page, `<code>/`, linked from every other language's page and
-   listed in the sitemap (`tests/LanguagePages.test.js` checks).
+   listed in the sitemap (`tests/LanguagePages.test.js` checks). Then run
+   `node scripts/brand-icons.mjs` to draw its link-preview card, and commit
+   the card and `assets/social/cards.json` (`tests/SocialCards.test.js`
+   checks).
 7. Choose the language on the **Language** page and look around the app.
 
 Right-to-left languages also need the stylesheet moved to logical

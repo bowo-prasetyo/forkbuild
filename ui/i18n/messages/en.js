@@ -3320,6 +3320,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Remix anything. Own your work.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'A small village of brick houses built in ForkBuild, beside its logo and the words: {title}',
     'homeView.heroTitle': 'Build in 3D, right in your browser',
     'homeView.heroLead': 'Snap bricks into houses, bridges and whole villages. Remix what others have made, then walk through it with friends.',
     'homeView.tryStarter': 'Try it now: start with a house',

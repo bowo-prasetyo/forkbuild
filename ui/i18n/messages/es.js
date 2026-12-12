@@ -3322,6 +3322,8 @@ export default Object.freeze({
 
     // Publications: homeView.
     'homeView.tagline': 'Remezcle lo que quiera. Su obra es suya.',
+    // The description of the link-preview picture (assets/social/), for people who can't see it.
+    'homeView.previewImageAlt': 'Un pequeño pueblo de casas de bloques hecho en ForkBuild, junto a su logotipo y las palabras: {title}',
     'homeView.heroTitle': 'Construya en 3D, directamente en su navegador',
     'homeView.heroLead': 'Encaje bloques para hacer casas, puentes y pueblos enteros. Remezcle lo que otros han creado y luego recórralo con sus amigos.',
     'homeView.tryStarter': 'Probar ahora: empezar con una casa',

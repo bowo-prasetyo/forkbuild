@@ -43,7 +43,8 @@ import { Building } from '../core/building/Building.js';
 import { License, LicenseId } from '../core/document/License.js';
 import { embedCode, payloadFromLinkPreviewUrl } from '../core/app/ForkBuildAppLinks.js';
 import { InMemoryStorageProvider } from './support/InMemoryStorageProvider.js';
-import { languagePageLocales } from '../scripts/languagePages.mjs';
+import { languagePageLocales, searchLocales } from '../scripts/languagePages.mjs';
+import { socialCardFile } from '../scripts/socialCards.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const MIME_TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.map': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -1248,6 +1249,9 @@ try {
         assert(existsSync(join(published.outdir, locale.code, 'index.html')), `the published site has ${locale.code}/index.html`);
     }
     assert(existsSync(join(published.outdir, 'sitemap.xml')) && existsSync(join(published.outdir, 'robots.txt')), 'the published site has its sitemap and robots.txt');
+    for (const locale of searchLocales()) {
+        assert(existsSync(join(published.outdir, socialCardFile(locale.code))), `the published site has ${locale.code}'s link-preview card`);
+    }
     assert(html.includes('<link rel="alternate" hreflang="x-default"'), 'the published index.html links to every language\'s page');
     await openLanguagePages(browser, `http://127.0.0.1:${server.address().port}`);
     await openGuidePages(browser, `http://127.0.0.1:${server.address().port}`);
