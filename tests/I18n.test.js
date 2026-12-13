@@ -17,6 +17,16 @@ function placeholders(text) {
     return [...text.matchAll(PLACEHOLDER)].map((match) => match[1]).sort();
 }
 
+function placeholderCounts(texts) {
+    const counts = new Map();
+    for (const text of texts) {
+        const current = new Map();
+        for (const name of placeholders(text)) current.set(name, (current.get(name) || 0) + 1);
+        for (const [name, count] of current) counts.set(name, Math.max(counts.get(name) || 0, count));
+    }
+    return counts;
+}
+
 // Messages: plain text, parameters, and numbers formatted for the locale.
 {
     const translator = new Translator({
@@ -136,12 +146,15 @@ function placeholders(text) {
             const translatedTexts = typeof translated === 'string' ? [translated] : Object.values(translated);
             // A plural form may leave the count out ("No bricks"), so each
             // form may use fewer of English's placeholders, never others.
-            const allowed = new Set(sourceTexts.flatMap(placeholders));
+            const allowed = placeholderCounts(sourceTexts);
             for (const text of translatedTexts) {
-                const used = placeholders(text);
-                assert(used.every((name) => allowed.has(name)), `${locale.code} "${key}" uses only English's placeholders`);
+                const used = placeholderCounts([text]);
+                assert([...used.keys()].every((name) => allowed.has(name)), 'Translation uses only source placeholders');
+                for (const [name, count] of used) {
+                    assert(count <= allowed.get(name), `${locale.code} \"${key}\" repeats {${name}} ${count} times; English allows at most ${allowed.get(name)}`);
+                }
                 if (typeof translated === 'string') {
-                    assert(new Set(used).size === allowed.size, `${locale.code} "${key}" keeps every placeholder`);
+                    assert([...allowed.keys()].every((name) => used.get(name) === allowed.get(name)), 'Translation preserves every placeholder occurrence');
                 }
             }
             if (typeof translated !== 'string') {

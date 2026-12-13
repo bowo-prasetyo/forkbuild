@@ -5329,7 +5329,7 @@ export default Object.freeze({
     'buildTogether.undoReset': '{name} 님이 참가했습니다. 실행 취소는 여기서부터 다시 시작합니다.',
     'builtWith.line': '{names} 님과 함께 만듦',
     'builtWith.someone': '친구',
-    'builtWith.credited': '{name} 님이 이 작품의 공동 제작자로 기록되었습니다. 공개하면 {name} 님과 함께 만들었다고 표시됩니다.',
+    'builtWith.credited': '{name} 님이 이 작품의 공동 제작자로 기록되었습니다. 공개하면 공동 제작자로 표시됩니다.',
 
     // A builder's page by identity, and the builds you helped make (ui/views/BuilderView.js, ui/views/RecentWorldsView.js).
     'builderView.someone': '어느 빌더',

@@ -288,7 +288,8 @@ billetera, auto). Buttons and menu entries are infinitives ("Guardar",
 "Exportar plano"); quoted titles use “…”. It keeps network and product
 names (ForkBuild, Arweave, Nostr, IPFS, Steem, Bitcoin, Base, Kubo, WebRTC,
 STUN, TURN) and the protocol words Spanish-speaking developers use as they
-are (Snapshot, gateway, relay, endpoint, hash, nonce, txid, pinning). The
+are (Snapshot, gateway, relay, endpoint, backend, hash, nonce, txid, pinning).
+Here, `backend` (plural `backends`) is retained as the established developer term for a storage implementation component; do not alternate it with a literal translation such as `motor` or `servidor`. The
 words it uses for ForkBuild's own ideas:
 
 | English | Spanish |
