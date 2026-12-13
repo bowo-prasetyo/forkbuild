@@ -268,7 +268,7 @@ export default Object.freeze({
     'notificationText.looksLikeYoursOfBody': 'El {percent} % de “{title}” está en su “{yours}”',
     'notificationText.commented': 'Nuevo comentario en su construcción',
     'notificationText.hearted': 'A {author} le encanta su construcción',
-    'notificationText.heartedNoName': 'A alguien le encanta tu construcción',
+    'notificationText.heartedNoName': 'A alguien le encanta su construcción',
     'notificationText.commentedBody': 'Abra la campana para ver en cuál.',
     'toolbar.exportModel': 'Modelo 3D',
     'modelExport.title': 'Descargar como modelo 3D',
