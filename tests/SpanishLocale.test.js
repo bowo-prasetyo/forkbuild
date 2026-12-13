@@ -44,7 +44,7 @@ for (const key of formalAddressKeys) {
     const forms = typeof value === 'string' ? [value] : Object.values(value);
     assert(forms.every((form) => !informalAddress.test(form)), 'Spanish UI copy uses formal address: ' + key);
 }
-assert(say('visitorCount.intro').includes('remezcla') && !/\\bremix\\b/i.test(say('visitorCount.intro')),
+assert(say('visitorCount.intro').includes('remezcla') && !/\bremix\b/i.test(say('visitorCount.intro')),
     'The visitor explanation uses remezcla');
 assert(say('builtWith.credited', { name: 'Ada' }).match(/Ada/g)?.length === 1,
     'The contributor placeholder appears once');
