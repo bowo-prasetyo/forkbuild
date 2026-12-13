@@ -5329,7 +5329,7 @@ export default Object.freeze({
     'buildTogether.undoReset': '{name} vous a rejoint : Annuler repart d’ici.',
     'builtWith.line': 'Construit avec {names}',
     'builtWith.someone': 'un ami',
-    'builtWith.credited': 'Cette construction crédite {name} ; après publication, elle indiquera que cette personne a contribué à sa réalisation.',
+    'builtWith.credited': 'Cette construction crédite {name} ; après publication, elle indiquera que cette personne a contribué à sa réalisation.',
 
     // A builder's page by identity, and the builds you helped make (ui/views/BuilderView.js, ui/views/RecentWorldsView.js).
     'builderView.someone': 'Un bâtisseur',
