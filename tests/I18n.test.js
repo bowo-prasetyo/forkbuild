@@ -151,7 +151,7 @@ function placeholderCounts(texts) {
                 const used = placeholderCounts([text]);
                 assert([...used.keys()].every((name) => allowed.has(name)), 'Translation uses only source placeholders');
                 for (const [name, count] of used) {
-                    assert(count <= allowed.get(name), 'Translation does not repeat a placeholder more often than the source');
+                    assert(count <= allowed.get(name), `${locale.code} \"${key}\" repeats {${name}} ${count} times; English allows at most ${allowed.get(name)}`);
                 }
                 if (typeof translated === 'string') {
                     assert([...allowed.keys()].every((name) => used.get(name) === allowed.get(name)), 'Translation preserves every placeholder occurrence');
