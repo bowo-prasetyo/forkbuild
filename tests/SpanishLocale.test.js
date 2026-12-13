@@ -38,7 +38,7 @@ const formalAddressKeys = [
     'blueprintExchange.importUnverified', 'steemUpload.postingWithCredits',
     'steemUpload.postingResumedWithCredits', 'announcementDiscoveryProviderSettingsView.heartsCostHint'
 ];
-const informalAddress = /\b(?:tú|tu|tus|estás|haz|elige|toca|publicas|pide|usa)\b/i;
+const informalAddress = /\b(?:tú|tu|tus|estás|haz|elige|toca|publicas|usa)\b/i;
 for (const key of formalAddressKeys) {
     const value = es[key];
     const forms = typeof value === 'string' ? [value] : Object.values(value);
