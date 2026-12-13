@@ -5326,7 +5326,7 @@ export default Object.freeze({
     'buildTogether.undoReset': '{name} bergabung: Urungkan dimulai lagi dari sini.',
     'builtWith.line': 'Dibangun bersama {names}',
     'builtWith.someone': 'seorang teman',
-    'builtWith.credited': '{name} dicantumkan di bangunan ini: setelah diterbitkan, tertulis bahwa bangunan ini dibangun bersama {name}.',
+    'builtWith.credited': 'Bangunan ini mencantumkan {name} sebagai kontributor; setelah diterbitkan, keterangan tersebut akan tetap ditampilkan.',
 
     // A builder's page by identity, and the builds you helped make (ui/views/BuilderView.js, ui/views/RecentWorldsView.js).
     'builderView.someone': 'Seorang pembangun',
