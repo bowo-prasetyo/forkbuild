@@ -5326,7 +5326,7 @@ export default Object.freeze({
     'buildTogether.undoReset': '{name}が参加しました。「元に戻す」はここからやり直しです。',
     'builtWith.line': '{names}と一緒に作りました',
     'builtWith.someone': '友だち',
-    'builtWith.credited': '{name}がこの作品の共作者として記録されました。公開すると、{name}と一緒に作ったことが表示されます。',
+    'builtWith.credited': '{name}がこの作品の共作者として記録されました。公開すると、共作者として表示されます。',
 
     // A builder's page by identity, and the builds you helped make (ui/views/BuilderView.js, ui/views/RecentWorldsView.js).
     'builderView.someone': 'ビルダー',
