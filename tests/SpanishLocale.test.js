@@ -28,4 +28,32 @@ assert(say('document.forkOf', { title: 'Aldea de los Sauces' }) === 'Remezcla de
 assert(say('peerConnections.connectingTo', { name: 'jonas' }) === 'Conectando con jonas', '10. A name in a sentence');
 assert(say('compass.sw') === 'SO' && say('compass.w') === 'O' && say('compass.nw') === 'NO', '11. Compass points');
 
+// UI copy uses formal usted/ustedes. Spoken commands and quoted examples are
+// excluded because they describe what players may say to the game.
+const formalAddressKeys = [
+    'visitorCount.intro', 'notificationText.hearted', 'heart.takeBack', 'heart.explain',
+    'worldView.advancedToolsHint', 'worldView.seasonHint', 'worldView.walkingAsGuest',
+    'challenge.theme.winterCabin.twist', 'challenge.seasonHint.spring',
+    'challenge.seasonHint.summer', 'challenge.seasonHint.autumn', 'challenge.seasonHint.winter',
+    'blueprintExchange.importUnverified', 'steemUpload.postingWithCredits',
+    'steemUpload.postingResumedWithCredits', 'announcementDiscoveryProviderSettingsView.heartsCostHint'
+];
+const informalAddress = /\\b(?:tú|tu|tus|estás|haz|elige|toca|publicas|pide|usa)\\b/i;
+for (const key of formalAddressKeys) {
+    const value = es[key];
+    const forms = typeof value === 'string' ? [value] : Object.values(value);
+    assert(forms.every((form) => !informalAddress.test(form)), 'Spanish UI copy uses formal address: ' + key);
+}
+assert(say('visitorCount.intro').includes('remezcla') && !/\\bremix\\b/i.test(say('visitorCount.intro')),
+    'The visitor explanation uses remezcla');
+assert(say('builtWith.credited', { name: 'Ada' }).match(/Ada/g)?.length === 1,
+    'The contributor placeholder appears once');
+
+// Keep the developer-facing loanword backend documented and consistent.
+const { readFile } = await import('node:fs/promises');
+const translationGuide = await readFile(new URL('../docs/Translating.md', import.meta.url), 'utf8');
+const spanishGuide = translationGuide.split('## Spanish')[1]?.split('\\n## ')[0] || '';
+assert(/backend/.test(spanishGuide) && /backend/.test(es['publications.storageBackends'].other),
+    'backend is retained as established Spanish developer terminology');
+
 console.log('✅ All Spanish locale tests passed.');
