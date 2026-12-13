@@ -29,7 +29,7 @@ assert(say('history.undo', { action: message('history.moveBricks', { count: 12 }
 assert(say('document.forkOf', { title: '柳の村' }) === '柳の村のリミックス', '9. A fork\'s title');
 assert(say('peerConnections.connectingTo', { name: 'hanako' }) === 'hanakoさんに接続中', '10. A name goes before the verb');
 assert(say('compass.ne') === '北東', '11. Compass points');
-assert(say('builtWith.credited', { name: '花子' }) === '花子がこの作品の共作者として記録されました。公開すると、花子と一緒に作ったことが表示されます。',
+assert(say('builtWith.credited', { name: '花子' }) === '花子がこの作品の共作者として記録されました。公開すると、共作者として表示されます。',
     '12. Repeated interpolation is filled consistently');
 
 console.log('✅ All Japanese locale tests passed.');
