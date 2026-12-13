@@ -5328,7 +5328,7 @@ export default Object.freeze({
     'buildTogether.undoReset': '{name} entrou: Desfazer recomeça a partir daqui.',
     'builtWith.line': 'Construída com {names}',
     'builtWith.someone': 'um amigo',
-    'builtWith.credited': '{name} aparece nos créditos desta construção: quando publicada, ela vai dizer que foi construída com {name}.',
+    'builtWith.credited': 'Esta construção dá crédito a {name}; quando publicada, essa pessoa será reconhecida como colaboradora.',
 
     // A builder's page by identity, and the builds you helped make (ui/views/BuilderView.js, ui/views/RecentWorldsView.js).
     'builderView.someone': 'Um construtor',
