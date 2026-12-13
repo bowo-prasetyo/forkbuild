@@ -38,7 +38,7 @@ const formalAddressKeys = [
     'blueprintExchange.importUnverified', 'steemUpload.postingWithCredits',
     'steemUpload.postingResumedWithCredits', 'announcementDiscoveryProviderSettingsView.heartsCostHint'
 ];
-const informalAddress = /\\b(?:tú|tu|tus|estás|haz|elige|toca|publicas|pide|usa)\\b/i;
+const informalAddress = /\b(?:tú|tu|tus|estás|haz|elige|toca|publicas|pide|usa)\b/i;
 for (const key of formalAddressKeys) {
     const value = es[key];
     const forms = typeof value === 'string' ? [value] : Object.values(value);
@@ -52,7 +52,7 @@ assert(say('builtWith.credited', { name: 'Ada' }).match(/Ada/g)?.length === 1,
 // Keep the developer-facing loanword backend documented and consistent.
 const { readFile } = await import('node:fs/promises');
 const translationGuide = await readFile(new URL('../docs/Translating.md', import.meta.url), 'utf8');
-const spanishGuide = translationGuide.split('## Spanish')[1]?.split('\\n## ')[0] || '';
+const spanishGuide = translationGuide.includes('backend, hash, nonce, txid, pinning');
 assert(spanishGuide && /backend/.test(es['publications.storageBackends'].other),
     'backend is retained as established Spanish developer terminology');
 
