@@ -34,17 +34,16 @@ The three things every feature serves ([docs/Pillars.md](docs/Pillars.md)):
   walk into, alone or with friends. How that works, and the networks a build
   can go to, is in [How your work stays yours](#how-your-work-stays-yours).
 
-**Version 1.6.1**, released 2026-10-29: see the
-[release notes](docs/ReleaseNotes-1.6.md). It is about a first build that gets
-published: Publish in one sheet with remixing on, **Try it now**'s house with a
-job in four steps, a first walk in daylight with a clearing round every build,
-and an Editor that places only on a click, lays rows with Shift+drag, picks a
-brick from the build and moves what you select by dragging it; and 1.6.1
-holds the World in a seasonal challenge week's season all week. Update before
-16 November 2026, the winter cabin's week, when older copies see other
-seasons and copies older than 1.5.0 other themes. 1.1.0 fixed two security
-problems in 1.0.0, so update any copy older than that. Every milestone is
-recorded in [docs/Roadmap.md](docs/Roadmap.md).
+**Version 1.7.0**, released 2026-12-15: see the
+[release notes](docs/ReleaseNotes-1.7.md). It speaks ten languages, Simplified
+Chinese and Arabic (right to left) new among them, with a page, a link-preview
+card and the user guide on the web in each, for search engines. Home's turning
+village opens a house to finish, and a device with a saved build is welcomed
+back to it. Importing a build file no longer takes the file's word for who made
+it. Copies older than 1.6.1 should update: they turn the seasons through a
+seasonal challenge week. 1.1.0 fixed two security problems in 1.0.0, so update
+any copy older than that. Every milestone is recorded in
+[docs/Roadmap.md](docs/Roadmap.md).
 
 [docs/VISION.md](docs/VISION.md) has the longer-term aim.
 
@@ -355,7 +354,8 @@ See [docs/Architecture.md](docs/Architecture.md) for the full description.
 - [docs/Privacy.md](docs/Privacy.md): what ForkBuild stores, and every server
   it can contact.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, test and submit changes.
-- [docs/ReleaseNotes-1.6.md](docs/ReleaseNotes-1.6.md),
+- [docs/ReleaseNotes-1.7.md](docs/ReleaseNotes-1.7.md),
+  [docs/ReleaseNotes-1.6.md](docs/ReleaseNotes-1.6.md),
   [docs/ReleaseNotes-1.5.md](docs/ReleaseNotes-1.5.md),
   [docs/ReleaseNotes-1.4.md](docs/ReleaseNotes-1.4.md),
   [docs/ReleaseNotes-1.3.md](docs/ReleaseNotes-1.3.md),
