@@ -10501,3 +10501,34 @@ the app lays itself out right to left, on the work of the right-to-left changes 
 - Tests: tests/ArabicLocale.test.js, tests/SearchRelevance.test.js (Arabic questions, floor 13),
   tests/LanguagePages.test.js (the Arabic page is `dir="rtl"`), and the existing guide, message and page tests,
   which cover every language.
+
+## Release 1.7.0 (unnumbered, 2026-12-15)
+
+**Version 1.7.0 is released** (the owner's yes, 2026-12-15: "Yes, please prepare the new 1.7 release. Then open a PR
+and watch it."). Everything since 1.6.1 ships under its own version number: Simplified Chinese and Arabic, right to
+left everywhere, a page, a link-preview card and the user guide as web pages in every language, Home's way in and
+Welcome back, import that doesn't take a file's word for its maker, voice prompts and guards, and the fixes the
+entries above name. It is a minor release. `PROTOCOL_VERSION` is unchanged and peers exchange the same messages as in
+1.6; the weekly challenge's themes are unchanged from 1.6.1.
+
+**The filter.**
+1. **Pillar:** all three, through who can find and return to them: players reach ForkBuild in their own language and
+   from search, and a returning builder lands back in their build.
+2. **First ten minutes:** no harder. A player meets ForkBuild in their language; Home's two new ways in lead to the
+   Editor; nothing new is asked.
+3. **Building first:** yes. The release leads with reaching and returning to building, and adds no side system.
+4. **Counts:** visits from China were the top country in the week of 8 December 2026 (Chinese 24% of hits by
+   language), with Editor opens, first edits and a publish; Arabic visitors appeared the week Arabic shipped. The
+   step to move is `/e/editor-edit` → `/e/publish-start`, about 1 in 8 that week; a release gives the devlogs and
+   launch posts news to bring players to it.
+
+- `package.json`, `package-lock.json` and `core/app/version.js` say 1.7.0; so does the Game Jolt guide's version
+  number.
+- `docs/ReleaseNotes-1.7.md` is new: what's new, changed and fixed; privacy (`/e/publish-start`, `/e/keep-building`,
+  the six new launch channels, the unverified-origin mark); upgrading from 1.6.1; known limitations (right to left
+  checked by tests, not yet by screenshots; voice). `docs/ReleaseNotes-1.6.md` points to it, and the README names
+  1.7.0 and links all eight sets of notes.
+- docs/Privacy.md needed nothing: the entries that added the new counts and channels updated it in every language.
+- Not done: the GitHub release (`v1.7.0` on the merge of this pull request), which the owner publishes from the notes
+  once it is merged. This part of the roadmap is past the 800 KB at which a new part should start; starting it is
+  left to its own change.

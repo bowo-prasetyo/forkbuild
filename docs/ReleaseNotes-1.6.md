@@ -1,7 +1,8 @@
 # ForkBuild 1.6 release notes
 
 *Released 2026-10-29 as version 1.6.0, and as 1.6.1 the same day* (see
-"1.6.1" below). For 1.5, see [ReleaseNotes-1.5.md](ReleaseNotes-1.5.md).
+"1.6.1" below). For 1.5, see [ReleaseNotes-1.5.md](ReleaseNotes-1.5.md); for what came
+after, see [ReleaseNotes-1.7.md](ReleaseNotes-1.7.md).
 
 1.6, "First publish", is about the stretch where 1.5's first players
 stopped: between a first brick and a published build. In the launch week,
