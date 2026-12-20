@@ -10532,3 +10532,38 @@ entries above name. It is a minor release. `PROTOCOL_VERSION` is unchanged and p
 - Not done: the GitHub release (`v1.7.0` on the merge of this pull request), which the owner publishes from the notes
   once it is merged. This part of the roadmap is past the 800 KB at which a new part should start; starting it is
   left to its own change.
+
+## Try it now's job, counted step by step (unnumbered, 2026-12-20)
+
+**Each step of Try it now's job is counted, and the card after it** (the owner's yes, 2026-12-20: "Yes, please add the
+job-step counts. Then open a PR and watch it."), so the counts say where newcomers stop between a first edit and
+Publish.
+
+**The filter.**
+1. **Pillar:** building, through the counts that steer it; a player notices nothing.
+2. **First ten minutes:** no change for a player: the job, its card and Publish are as they were.
+3. **Building first:** yes. It measures the first build, the stretch every newcomer goes through.
+4. **Counts:** `/e/editor-edit` → `/e/publish-start`. In the week of 8 December 2026, 19 visits made a first edit and
+   2 pressed Publish; in the five days after 1.7, 9 and none. 28 of 30 Editor opens that week started from a ready-made
+   build, but nothing counted between the first edit and Publish, so which step of the job they stop at wasn't known.
+
+- **Six new counts** (core/app/VisitorCount.js, `FunnelEvent.JOB_…`), each at most once a page load, under the
+  visitor count's own rules and setting: `/e/job-roof`, `/e/job-chimney`, `/e/job-path` and `/e/job-garden`, each the
+  first time that step of the House's job is done (out of turn too: a garden planted first is the garden);
+  `/e/job-publish-card`, when the card saying the build is theirs, with its Publish button, appears, after the job or
+  after a first brick of one's own in another ready-made build; `/e/job-card-hidden`, when that card is closed with
+  Keep building. Nothing about the build or where a brick went is sent.
+- FunnelEventCounter#noteStarterJob(progress, stage) takes the job's progress (starterJobProgress()) and the card's
+  stage after every change and counts what is new; #hidStarterCard() counts the card closed. The Editor
+  (ui/views/EditorView.js) calls them from a watcher on the job's state, set up after `documentVersion`, which that
+  state reads. The counter names the job's steps (`job-<step>`) rather than import core/challenge/StarterJob.js, so the
+  first load stays as it was.
+- The scorecard's FIRST STEPS read them between the first edit and Publish pressed (core/app/LaunchTargets.js);
+  docs/launch/README.md says how. docs/Privacy.md and its nine translations list the six paths.
+- Tests: tests/StarterJobCounts.test.js (new: the job's real progress as bricks are added, each step counted as it is
+  done and the card after the last; undo and redo count nothing more; a step done out of turn; another ready-made
+  build's card after a first brick; nothing when the count is off), tests/FunnelEventCounter.test.js (the six paths,
+  once a page load, an unknown step sending nothing), tests/LaunchTargets.test.js (the steps in order). Checked in the
+  running app served as the official site: Try it now's job done with real clicks sent `/`, `/e/editor-open`,
+  `/e/starter-open`, `/e/editor-edit`, the four steps, the card and the card closed, in that order, with no page error.
+- Not done: the steps of the card in other ready-made builds (Pick a tree) aren't counted apart from the card itself.

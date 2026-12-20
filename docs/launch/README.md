@@ -108,14 +108,20 @@ the week after, by day:
 - **Where do newcomers stop?** Against the daily count `/`, in the order a
   newcomer takes them: `/e/editor-open` (the Editor opened, any way in),
   `/e/starter-open` (a ready-made build opened from Home's main button or a
-  challenge), `/e/editor-edit` (a first edit made), `/e/publish-start`
+  challenge), `/e/editor-edit` (a first edit made), then **Try it now**'s
+  job step by step, `/e/job-roof`, `/e/job-chimney`, `/e/job-path` and
+  `/e/job-garden`, then `/e/job-publish-card` (the card saying the build is
+  theirs, with its Publish button, shown after the job or after a first
+  brick of one's own in another ready-made build), `/e/publish-start`
   (Publish pressed, whether or not a build is then published), then the
   builds published (the five `/e/publish-bricks-…` paths). Each Editor step
   counts at most once a page load. The biggest drop between two of them is
   where to look first: few opening the Editor is Home's page; many opening
-  it but few editing is the Editor's first minute; many editing but few
-  pressing Publish is that nothing asks them to; many pressing it but few
-  publishing is the questions Publish asks on the way. The scorecard prints these first as FIRST STEPS.
+  it but few editing is the Editor's first minute; a drop between two of the
+  job's steps is that step; many reaching the card but few pressing Publish
+  is the card, and `/e/job-card-hidden` counts those who closed it with
+  Keep building; many pressing it but few publishing is the questions
+  Publish asks on the way. The scorecard prints these first as FIRST STEPS.
 - **How much did they build?** The five `/e/publish-bricks-…` paths, one per
   build published for the first time, so together they are the builds
   published. The range holding the middle one is the median build's size:

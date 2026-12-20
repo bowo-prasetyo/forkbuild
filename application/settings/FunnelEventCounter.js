@@ -1,5 +1,9 @@
 import { FunnelEvent, funnelEventHitUrl, isFunnelEvent, publishedBuildEvents, shouldCountFunnelEvent } from '../../core/app/VisitorCount.js';
 
+// A step's event is `job-<step id>`; this counter loads with the first page,
+// so it names the job's steps rather than import core/challenge/StarterJob.js.
+const JOB_STEP_EVENTS = new Set([FunnelEvent.JOB_ROOF, FunnelEvent.JOB_CHIMNEY, FunnelEvent.JOB_PATH, FunnelEvent.JOB_GARDEN]);
+
 // Tells the visitor counter about a few moments in sharing a build
 // (core/app/VisitorCount.js, FunnelEvent), under the daily count's own rules and
 // setting. Remembers, for this page only, which builds were opened from a
@@ -122,6 +126,34 @@ export class FunnelEventCounter {
     // not a build is then published; once a page load.
     startedPublish() {
         return this.countOnce(FunnelEvent.PUBLISH_START);
+    }
+
+    // A step of Try it now's job done (core/challenge/StarterJob.js,
+    // StarterStepId), the card offering Publish shown, and that card closed;
+    // once a page load each. An unknown step sends nothing.
+    finishedJobStep(stepId) {
+        const event = `job-${stepId}`;
+        return JOB_STEP_EVENTS.has(event) ? this.countOnce(event) : false;
+    }
+
+    reachedPublishCard() {
+        return this.countOnce(FunnelEvent.JOB_PUBLISH_CARD);
+    }
+
+    // Where the open build's job has got to: `progress` from
+    // core/challenge/StarterJob.js's starterJobProgress() (null with no job),
+    // and its card's stage (StarterCardStage; 'publish' once the card offers
+    // Publish). Each step done, and that card, is counted once a page load,
+    // so calling this after every edit is safe.
+    noteStarterJob(progress, stage) {
+        for (const step of progress?.steps ?? []) {
+            if (step?.done) this.finishedJobStep(step.id);
+        }
+        if (stage === 'publish') this.reachedPublishCard();
+    }
+
+    hidStarterCard() {
+        return this.countOnce(FunnelEvent.JOB_CARD_HIDDEN);
     }
 
     keptBuilding() {
