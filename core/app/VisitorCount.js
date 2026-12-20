@@ -66,7 +66,8 @@ export function visitorCountHitUrl(random) {
 // it together; a build published and sent to everyone, or kept to its link
 // (each publish, core/publication/BuildNote.js); World View opened, and someone else's
 // build seen there (once a visit); the Editor opened, a ready-made build
-// opened in it from a link, a first edit made there, Publish pressed, and a returning builder's
+// opened in it from a link, a first edit made there, each step of Try it now's job and the
+// card that follows it (shown, or closed), Publish pressed, and a returning builder's
 // Keep building on Home (once a page load each); each kept side system used (once a page
 // load: swimming, an animal caught or decorated with, the inventory, chat,
 // voice, a public lobby); and, when
@@ -124,6 +125,19 @@ export const FunnelEvent = Object.freeze({
     EDITOR_OPEN: 'editor-open',
     STARTER_OPEN: 'starter-open',
     EDITOR_EDIT: 'editor-edit',
+    // Try it now's job (core/challenge/StarterJob.js), each step the first
+    // time it is done, at most once a page load: the roof, the chimney, the
+    // path and the garden. Then the card saying the build is theirs, with
+    // its Publish button (shown after the job, or after a first brick of
+    // one's own in another ready-made build), and that card closed with
+    // Keep building. Read in turn, they say which step a newcomer stops at.
+    // Nothing about the build or where a brick went is sent.
+    JOB_ROOF: 'job-roof',
+    JOB_CHIMNEY: 'job-chimney',
+    JOB_PATH: 'job-path',
+    JOB_GARDEN: 'job-garden',
+    JOB_PUBLISH_CARD: 'job-publish-card',
+    JOB_CARD_HIDDEN: 'job-card-hidden',
     // Publish pressed (the toolbar's, or a ready-made build's card), at most
     // once a page load, whether or not a build is then published: read
     // against the publish-bricks totals, it tells a visitor who never tries

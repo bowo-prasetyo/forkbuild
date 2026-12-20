@@ -1,4 +1,4 @@
-<!-- translation-of: docs/Privacy.md source-hash: ece1558a54bc924d -->
+<!-- translation-of: docs/Privacy.md source-hash: 6bb2a67bcf250bdb -->
 # 隐私
 
 <!-- languages -->
@@ -135,7 +135,7 @@ ForkBuild 会在一个单独的 `forkbuild-backup` IndexedDB 数据库中保存�
 不会发送任何关于他们走到哪里的信息。每次打开 ForkBuild 最多一次，当编辑器打开时：`/e/editor-open`；当从首页或挑战页面上的链接把现成作品
 作为你自己的副本在其中打开时：`/e/starter-open`；当你在那里做出第一次编辑时：`/e/editor-edit`；当你在首页的**欢迎回来**中按下
 **继续搭建**回到你的上一个作品时：`/e/keep-building`。每次打开 ForkBuild 最多一次，当你按下**发布**（在工具栏中，或在现成作品的卡片上）时，
-无论之后是否真的发布了作品：`/e/publish-start`。这些都不会说明是哪个作品，也不会说明改了什么。每次打开 ForkBuild 最多一次，
+无论之后是否真的发布了作品：`/e/publish-start`。此外，每次打开 ForkBuild 时各最多一次：完成**马上试试**那座房子的每一步时——屋顶（`/e/job-roof`）、烟囱（`/e/job-chimney`）、小路（`/e/job-path`）和花园（`/e/job-garden`）；在房子的最后一步之后，或在另一个现成作品里放下第一块自己的积木之后，出现告诉你作品归你、带有**发布它**按钮的卡片时（`/e/job-publish-card`）；以及你用**继续搭建**关闭那张卡片时（`/e/job-card-hidden`）。这些都不会说明是哪个作品，也不会说明改了什么。每次打开 ForkBuild 最多一次，
 当有人使用某个附属系统时：游泳（`/e/swam`）、捕捉动物（`/e/animal-caught`）、用动物装饰作品（`/e/animal-decorated`）、
 携带东西（动物或存放的载具，`/e/inventory-used`）、发送聊天消息（`/e/chat-sent`）、发起或接听语音通话（`/e/voice-call`），
 或加入公共大厅（`/e/lobby-joined`）。这些都不会说明捕捉了什么、说了什么、打给谁或加入了哪里。当有人在世界视图中生成
@@ -196,7 +196,7 @@ ForkBuild 会在一个单独的 `forkbuild-backup` IndexedDB 数据库中保存�
 | 在官方网站上，你参加每周搭建挑战，或打开它的广场（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 一个固定路径为 `/e/challenge-join` 或 `/e/plaza-visit` 的图片请求，没有来源页，也没有 Cookie |
 | 在官方网站上，你打开世界视图，并且那里有别人的作品出现在视野中（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 一个固定路径为 `/e/world-visit` 的图片请求，以及每次访问最多一个 `/e/world-neighbour`，没有来源页，也没有 Cookie |
 | 在官方网站上，你在取名字之前在世界视图中漫步（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 每次打开 ForkBuild 最多一个固定路径为 `/e/guest-walk` 的图片请求，没有来源页，也没有 Cookie |
-| 在官方网站上，你打开编辑器、从首页或挑战在其中打开现成作品、在那里做出编辑，或在首页按下**继续搭建**（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 每次打开 ForkBuild，每种最多一个图片请求，各有固定路径（`/e/editor-open`、`/e/starter-open`、`/e/editor-edit`、`/e/keep-building`、`/e/publish-start`），没有来源页，也没有 Cookie |
+| 在官方网站上，你打开编辑器、从首页或挑战在其中打开现成作品、在那里做出编辑，或在首页按下**继续搭建**（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 每次打开 ForkBuild，每种最多一个图片请求，各有固定路径（`/e/editor-open`、`/e/starter-open`、`/e/editor-edit`、`/e/keep-building`、`/e/publish-start`、`/e/job-roof`、`/e/job-chimney`、`/e/job-path`、`/e/job-garden`、`/e/job-publish-card`、`/e/job-card-hidden`），没有来源页，也没有 Cookie |
 | 在官方网站上，你游泳、捕捉动物、用动物装饰作品、携带东西、发送聊天消息、发起或接听语音通话，或加入公共大厅（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 每次加载页面，每种最多一个图片请求，各有固定路径（`/e/swam`、`/e/animal-caught`、`/e/animal-decorated`、`/e/inventory-used`、`/e/chat-sent`、`/e/voice-call`、`/e/lobby-joined`），没有来源页，也没有 Cookie |
 | 在官方网站上，你生成**和我一起在这里漫步**链接，或通过它到达（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 一个固定路径为 `/e/walk-link` 或 `/e/walk-joined` 的图片请求，没有来源页，也没有 Cookie |
 | 在官方网站上，你生成**和我一起搭建**链接，或通过它加入（见“访客计数”） | GoatCounter（`forkbuild.goatcounter.com`） | 一个固定路径为 `/e/build-link` 或 `/e/build-joined` 的图片请求（一起搭建的作品第一次发布并为他们署名时还有 `/e/publish-together`），没有来源页，也没有 Cookie |

@@ -84,6 +84,28 @@ function counter({ origin = VISITOR_COUNT_SITE_ORIGIN, privacySignals = {}, enab
     console.log('✓ Publish pressed, once a page load');
 }
 
+// Try it now's job: each step the first time it is done, the card offering
+// Publish shown, and that card closed; once a page load each, under the setting.
+{
+    const { instance, hits } = counter();
+    for (let i = 0; i < 2; i++) {
+        for (const step of ['roof', 'chimney', 'path', 'garden']) instance.finishedJobStep(step);
+        instance.reachedPublishCard();
+        instance.hidStarterCard();
+    }
+    const paths = hits.map((url) => url.match(/p=%2Fe%2F([a-z-]+)/)[1]);
+    assert(paths.join() === 'job-roof,job-chimney,job-path,job-garden,job-publish-card,job-card-hidden',
+        `each step and the card once a page load, as fixed paths (${paths})`);
+    assert(hits.every((url) => /^https:\/\/forkbuild\.goatcounter\.com\/count\?p=%2Fe%2Fjob-[a-z-]+&rnd=5$/.test(url)), 'with nothing about the build or where a brick went');
+    assert(instance.finishedJobStep('door') === false && instance.finishedJobStep(undefined) === false && hits.length === 6, 'an unknown step sends nothing');
+    const off = counter({ enabled: false });
+    off.instance.finishedJobStep('roof');
+    off.instance.reachedPublishCard();
+    off.instance.hidStarterCard();
+    assert(off.hits.length === 0, 'not when the visitor count is turned off');
+    console.log('✓ Try it now\'s steps and the card after them, once a page load');
+}
+
 // A returning builder's Keep building on Home: once a page load, under the setting.
 {
     const { instance, hits } = counter();

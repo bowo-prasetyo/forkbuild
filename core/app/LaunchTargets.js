@@ -201,7 +201,8 @@ export function evaluateSideSystems(counts) {
 }
 
 // The first steps between arriving and publishing (core/app/VisitorCount.js,
-// EDITOR_OPEN, STARTER_OPEN, EDITOR_EDIT), watched rather than aimed at, in
+// EDITOR_OPEN, STARTER_OPEN, EDITOR_EDIT, the JOB_ steps, PUBLISH_START),
+// watched rather than aimed at, in
 // the order a newcomer takes them: each step's total, and its share of the
 // daily visits, says where visitors stop. The three Editor steps are counted
 // once a page load and the daily count once a day, so a share can pass 100%
@@ -211,6 +212,12 @@ export const FIRST_STEPS = Object.freeze([
     Object.freeze({ id: 'editor', question: 'Do visitors open the Editor?', paths: Object.freeze([path(FunnelEvent.EDITOR_OPEN)]) }),
     Object.freeze({ id: 'ready-made', question: 'Do they open a ready-made build from Home or a challenge?', paths: Object.freeze([path(FunnelEvent.STARTER_OPEN)]) }),
     Object.freeze({ id: 'edit', question: 'Do they make an edit?', paths: Object.freeze([path(FunnelEvent.EDITOR_EDIT)]) }),
+    // Try it now's job, step by step, then the card offering Publish.
+    Object.freeze({ id: 'job-roof', question: 'Do they put the House\'s roof on?', paths: Object.freeze([path(FunnelEvent.JOB_ROOF)]) }),
+    Object.freeze({ id: 'job-chimney', question: 'Do they add the chimney?', paths: Object.freeze([path(FunnelEvent.JOB_CHIMNEY)]) }),
+    Object.freeze({ id: 'job-path', question: 'Do they lay the path?', paths: Object.freeze([path(FunnelEvent.JOB_PATH)]) }),
+    Object.freeze({ id: 'job-garden', question: 'Do they plant the garden?', paths: Object.freeze([path(FunnelEvent.JOB_GARDEN)]) }),
+    Object.freeze({ id: 'publish-card', question: 'Do they reach the card that offers Publish?', paths: Object.freeze([path(FunnelEvent.JOB_PUBLISH_CARD)]) }),
     Object.freeze({ id: 'publish-start', question: 'Do they press Publish?', paths: Object.freeze([path(FunnelEvent.PUBLISH_START)]) }),
     Object.freeze({ id: 'publish', question: 'Do they publish a build?', paths: Object.freeze(BRICK_RANGES.map((range) => range.path)) })
 ]);

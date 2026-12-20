@@ -998,7 +998,9 @@ export default {
             return stageOfStarterCard({ job, jobDone: starterJobDone.value, placedCount, published, hidden });
         });
         function hideStarterCard() {
-            if (starterJob.value) starterJob.value = { ...starterJob.value, hidden: true };
+            if (!starterJob.value) return;
+            starterJob.value = { ...starterJob.value, hidden: true };
+            funnelEventCounter?.hidStarterCard();
         }
         // The same Publish as the toolbar's, with its questions.
         function publishFromStarterCard() {
@@ -1242,6 +1244,13 @@ export default {
         // Each step's brick to its place; done, or another build opened, and
         // bricks go wherever they are put.
         watch(starterGuide, (guide) => editorContext.setPlacementGuide(guide));
+        // Each step done, and the card offering Publish shown, is counted as it
+        // happens (/e/job-…, once a page load each; hideStarterCard() counts the
+        // card closed), so the counts say which step a newcomer stops at. Here,
+        // after documentVersion, which the job's state reads as it is set up.
+        watch([starterJobState, starterCardStage], ([state, stage]) => {
+            funnelEventCounter?.noteStarterJob(starterJobShown.value ? state : null, stage);
+        });
         const { buildPlot, buildPlotPublished, startBuildPlot, onBuildPlotPublished, forgetBuildPlot, visitBuildPlot } = useBuildPlot({
             documentManager, documentVersion, router, feedback
         });
