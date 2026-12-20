@@ -4,7 +4,7 @@ import {
     OPEN_GRAPH_LOCALES, buildSearchPages, introOf, languagePageLocales, pageText, renderIntro, renderPage,
     renderRobots, renderSitemap, searchLocales, siteUrlOf
 } from '../scripts/languagePages.mjs';
-import { LANGUAGE_PAGE_META, appAddress, languagePageLocale, reloadApp, suggestedLanguages } from '../ui/i18n/languagePage.js';
+import { LANGUAGE_PAGE_META, appAddress, languagePageAddress, languagePageLocale, reloadApp, startPreference, suggestedLanguages } from '../ui/i18n/languagePage.js';
 import { assert } from './support/Assert.js';
 
 // What the published site gives search engines in every language
@@ -114,8 +114,9 @@ const metaOf = (page, attribute, name) => page.match(new RegExp(`<meta ${attribu
     console.log('✓ buildSearchPages() writes every page, a sitemap with each page\'s alternates, and robots.txt naming it');
 }
 
-// The app's side: a language page's language comes after a saved choice and
-// before the browser's; links for other people and a language change go to the root.
+// The app's side: a language page's language wins over a saved choice, which
+// the root uses; links for other people go to the root, and a language change
+// on a language page to the chosen language's page.
 {
     const fakeDocument = (code, baseURI) => ({
         baseURI,
@@ -125,6 +126,9 @@ const metaOf = (page, attribute, name) => page.match(new RegExp(`<meta ${attribu
     const japanese = fakeDocument('ja', `${SITE}`);
 
     assert(languagePageLocale(plain) === null && languagePageLocale(japanese) === 'ja', 'a language page names its language; another page none');
+    assert(startPreference('id', japanese) === 'ja', 'on a language page, its language wins over a saved choice');
+    assert(startPreference(null, japanese) === 'ja', 'on a language page with nothing saved, its language');
+    assert(startPreference('id', plain) === 'id' && startPreference(null, plain) === null, 'at the root, the saved choice, if any');
     assert(JSON.stringify(suggestedLanguages(['de-DE', 'en'], japanese)) === '["ja","de-DE","en"]', 'the page\'s language comes before the browser\'s');
     assert(JSON.stringify(suggestedLanguages(['de-DE'], plain)) === '["de-DE"]', 'elsewhere, only the browser\'s');
     assert(JSON.stringify(suggestedLanguages(undefined, plain)) === '[]', 'no browser languages, none');
@@ -140,11 +144,19 @@ const metaOf = (page, attribute, name) => page.match(new RegExp(`<meta ${attribu
     assert(appAddress(at(`${SITE}ja/`), japanese) === SITE, 'from the language page\'s home, the root');
     assert(appAddress(at(`${SITE}?x=1#/walk`), plain) === `${SITE}?x=1#/walk`, 'elsewhere, the address as it is');
 
-    const fromLanguagePage = at(`${SITE}ja/#/settings/language`);
-    reloadApp(fromLanguagePage, japanese);
-    assert(fromLanguagePage.assigned === `${SITE}#/settings/language` && !fromLanguagePage.reloaded, 'a language change on a language page goes on to the root');
+    const toIndonesian = at(`${SITE}ja/#/settings/language`);
+    reloadApp('id', toIndonesian, japanese);
+    assert(toIndonesian.assigned === `${SITE}id/#/settings/language` && !toIndonesian.reloaded, 'a language change on a language page goes on to that language\'s page, keeping the route');
+    const toEnglish = at(`${SITE}ja/#/settings/language`);
+    reloadApp('en', toEnglish, japanese);
+    assert(toEnglish.assigned === `${SITE}#/settings/language`, 'English, which has no folder, goes on to the root');
+    const toBrowser = at(`${SITE}ja/#/settings/language`);
+    reloadApp(null, toBrowser, japanese);
+    assert(toBrowser.assigned === `${SITE}#/settings/language`, '"Match this browser" goes on to the root');
+    assert(languagePageAddress('en-XA', at(`${SITE}ja/`), japanese) === SITE, 'a pseudo-locale, which has no page, goes on to the root');
+    assert(languagePageAddress('pt-br', at(`${SITE}ja/#/walk`), japanese) === `${SITE}pt-BR/#/walk`, 'a language\'s page is named by its code as shipped');
     const fromRoot = at(`${SITE}#/settings/language`);
-    reloadApp(fromRoot, plain);
+    reloadApp('ja', fromRoot, plain);
     assert(fromRoot.reloaded && fromRoot.assigned === null, 'elsewhere, the page reloads');
-    console.log('✓ a language page\'s language comes after a saved choice and before the browser\'s, and links and language changes go to the root');
+    console.log('✓ a language page\'s language wins over a saved choice, links for others go to the root, and a language change goes to the chosen language\'s page');
 }

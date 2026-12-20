@@ -9,7 +9,7 @@ import { addressWithoutLaunchChannel } from '../core/app/LaunchChannel.js';
 import { applyDocumentLanguage, preloadLocale, setAppLocale } from './i18n/i18n.js';
 import { applyLook } from './look.js';
 import { negotiateLocale } from './i18n/locales.js';
-import { suggestedLanguages } from './i18n/languagePage.js';
+import { startPreference, suggestedLanguages } from './i18n/languagePage.js';
 import { importWithRetry } from './importWithRetry.js';
 import { browserPrivacySignals, sendCounterHit } from './counterHit.js';
 import { watchInstallPrompt } from './pwa/installPrompt.js';
@@ -36,12 +36,12 @@ countVisit();
 await importWithRetry(() => import('./main.js'), [500, 1500]);
 
 // Also before the app's modules are imported, so text any of them builds
-// while loading is already in the chosen language. The saved choice first,
-// then the language page's language, if this is one (ui/i18n/languagePage.js),
-// then the browser's.
+// while loading is already in the chosen language. On a language page, its
+// language, whatever is saved (ui/i18n/languagePage.js); elsewhere, the saved
+// choice; then the browser's.
 async function chooseLanguage() {
     const { locale } = new LanguageSettingsStore({ storageProvider: new LocalStorageProvider() }).get();
-    await setAppLocale(negotiateLocale(locale, suggestedLanguages(navigator.languages)));
+    await setAppLocale(negotiateLocale(startPreference(locale), suggestedLanguages(navigator.languages)));
     applyDocumentLanguage(document);
 }
 

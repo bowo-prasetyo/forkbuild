@@ -6,17 +6,23 @@
 // <base href="../"> so that every address in it is the site's root, and a
 // tag naming its language, which this module reads.
 //
-// The page's language is a suggestion, not a setting: it is used when this
-// device has no saved choice, before the browser's languages, so a visitor
-// arriving from a search in Japanese sees Japanese, and so does a search
-// engine, which has neither. A saved choice still wins, and saving one on a
-// language page goes on to the site's root, so "Match this browser" means
-// what it says. Links the app makes for other people (Walk together, Build
-// with me, pairing a device) point at the root, not at the language page, so
-// the person opening one sees their own language, as before.
+// A language page's address names its language, so the page shows that
+// language whatever this device has saved: /id/ is Indonesian for everyone,
+// a visitor, a search engine and someone who last chose Japanese, and its
+// address, its canonical link and the language on screen always agree. The
+// saved choice is for the site's root, the page for no language in
+// particular (hreflang x-default), and the browser's languages after it.
+// Choosing a language on a language page saves it and goes on to that
+// language's page, with the same route; choosing English, a pseudo-locale or
+// "Match this browser", which have no page, goes on to the root, where the
+// saved choice applies. Links the app makes for other people (Walk together,
+// Build with me, pairing a device) point at the root, not at the language
+// page, so the person opening one sees their own language.
 //
 // The unbundled repository has no language pages: there, none of this
 // changes anything.
+
+import { SOURCE_LOCALE, findLocale } from './locales.js';
 
 export const LANGUAGE_PAGE_META = 'forkbuild-language-page';
 
@@ -26,8 +32,15 @@ export function languagePageLocale(doc = globalThis.document) {
     return typeof content === 'string' && content ? content : null;
 }
 
-// The languages to try, in order, when nothing is saved: the page's own,
-// then the browser's.
+// The preference the app starts with: the language page's language, which
+// its address names, over the choice saved on this device; elsewhere, the
+// saved choice.
+export function startPreference(saved, doc = globalThis.document) {
+    return languagePageLocale(doc) || saved;
+}
+
+// The languages to try, in order, when there is no preference the app ships:
+// the page's own, then the browser's.
 export function suggestedLanguages(browserLanguages = [], doc = globalThis.document) {
     const page = languagePageLocale(doc);
     return page ? [page, ...(browserLanguages || [])] : [...(browserLanguages || [])];
@@ -41,11 +54,21 @@ export function appAddress(location = globalThis.location, doc = globalThis.docu
     return new URL(location.hash || '', doc.baseURI).href;
 }
 
-// Shows the app again after its language was changed: the same page, or, on
-// a language page, the root with the same route.
-export function reloadApp(location = globalThis.location, doc = globalThis.document) {
+// The address of `code`'s language page with the current route, from a
+// language page: its folder under the site's root, or the root itself for a
+// language with no page (English, a pseudo-locale, or null: the browser's).
+export function languagePageAddress(code, location = globalThis.location, doc = globalThis.document) {
+    const locale = findLocale(code);
+    const folder = locale && !locale.pseudo && locale.code !== SOURCE_LOCALE ? `${locale.code}/` : '';
+    return new URL(`${folder}${location.hash || ''}`, doc.baseURI).href;
+}
+
+// Shows the app again after its language was changed to `code` (null: the
+// browser's): elsewhere, the same page; on a language page, the chosen
+// language's page, or the root, with the same route.
+export function reloadApp(code = null, location = globalThis.location, doc = globalThis.document) {
     if (languagePageLocale(doc)) {
-        location.assign(appAddress(location, doc));
+        location.assign(languagePageAddress(code, location, doc));
     } else {
         location.reload();
     }

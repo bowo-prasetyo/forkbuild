@@ -1008,8 +1008,9 @@ async function openRightToLeft(browser, base) {
 // The language pages (scripts/languagePages.mjs, ui/i18n/languagePage.js), in
 // the published build: each opens the app in its language for a visitor with
 // nothing saved and an English browser, as a search engine sees it, with every
-// file from the site's root. A choice saved there goes on to the root and wins
-// over the page's language afterwards. Once the service worker is in charge,
+// file from the site's root. A language page shows its own language whatever
+// is saved; choosing another there goes on to that language's page (or the
+// root, for English) and the root shows the saved choice. Once the service worker is in charge,
 // a language page is kept as itself, never as the app's page.
 async function openLanguagePages(browser, base) {
     for (const locale of languagePageLocales()) {
@@ -1043,7 +1044,21 @@ async function openLanguagePages(browser, base) {
 
         await page.goto(`${base}/ja/`);
         await page.waitForSelector('.home-view', { timeout: 60_000 });
-        assert(await page.evaluate(() => document.documentElement.lang) === 'en', 'a saved choice wins over the language page\'s language');
+        assert(await page.evaluate(() => document.documentElement.lang) === 'ja', 'a language page shows its own language, whatever is saved');
+
+        await page.goto(`${base}/ja/#/settings/language`);
+        await page.waitForSelector('#language-settings-select', { timeout: 60_000 });
+        assert(await page.inputValue('#language-settings-select') === 'ja', 'on the Japanese page, Japanese is the language selected');
+        await page.selectOption('#language-settings-select', 'id');
+        await Promise.all([page.waitForURL(`${base}/id/#/settings/language`, { timeout: 60_000 }), page.click('.language-settings-view .action-btn--primary')]);
+        await page.waitForSelector('#language-settings-select', { timeout: 60_000 });
+        assert(await page.evaluate(() => document.documentElement.lang) === 'id', 'a language chosen on the Japanese page goes on to that language\'s page');
+
+        await page.goto(`${base}/`);
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
+        assert(await page.evaluate(() => document.documentElement.lang) === 'id', 'the root shows the saved choice');
+        await page.goto(`${base}/ja/`);
+        await page.waitForSelector('.home-view', { timeout: 60_000 });
 
         await page.evaluate(async () => {
             await navigator.serviceWorker.ready;
@@ -1293,7 +1308,7 @@ try {
     await openRightToLeft(browser, `http://127.0.0.1:${server.address().port}`);
     console.log('✓ in the right-to-left pseudo-locale the bundled site is mirrored: the logo on the right, the More menu inside the page from the left');
     console.log(`✓ the user guide's ${published.guidePages.length} pages open with their stylesheet and pictures and no script, Home's guide link opens them in the app's language, and each is kept offline as itself`);
-    console.log(`✓ the ${languagePageLocales().length} language pages open the app in their language with every file from the root; a choice saved there goes on to the root and wins afterwards; each is kept offline as itself`);
+    console.log(`✓ the ${languagePageLocales().length} language pages open the app in their language with every file from the root, whatever is saved; a choice made there goes on to its language's page, and the root shows it; each is kept offline as itself`);
     assert(missingFiles.size === 0, `every file the published site's pages ask for is published:\n  ${[...missingFiles].slice(0, 20).join('\n  ')}`);
     console.log('✓ no page asked for a file the published site left out');
 

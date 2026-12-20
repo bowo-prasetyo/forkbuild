@@ -213,11 +213,16 @@ page of its own (`scripts/languagePages.mjs`):
 The addresses are absolute, made from `og:url` (see "Link previews and
 installing"): a copy hosted elsewhere changes that line and gets its own.
 
-In the app, a language page's language is used when nothing is saved on the
-device, before the browser's languages: someone arriving from a search in
-Japanese, and a search engine, sees Japanese (`ui/i18n/languagePage.js`).
-A language saved on the **Language** page still wins, and saving one on a
-language page goes on to the root. Links the app makes for other people
+In the app, a language page always shows its own language, whatever is saved
+on the device (`ui/i18n/languagePage.js`): `/ja/` is Japanese for a visitor
+arriving from a search, for a search engine and for someone who last chose
+another language, so the address, its canonical link and the language on
+screen always agree. The language saved on the **Language** page is for the
+root, the page for no language in particular (`x-default`), before the
+browser's languages. Choosing a language on a language page saves it and goes
+on to that language's page with the same route; English, a pseudo-locale and
+"Match this browser", which have no page, go on to the root. The root never
+redirects to a language page. Links the app makes for other people
 (Walk together, Build with me, pairing a device) point at the root, so whoever
 opens one sees their own language. The service worker keeps each language
 page as itself, never in place of the app's page. Adding a language to
