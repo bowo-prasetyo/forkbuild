@@ -63,8 +63,8 @@ export function visitorCountHitUrl(random) {
 // challenge joined, and its plaza visited; a "Walk here with me" link made,
 // and a friend arriving through one; a "Build with me" link made, and a
 // friend joining through one; a build published crediting friends who built
-// it together; a build published and sent to everyone, or kept to its link
-// (each publish, core/publication/BuildNote.js); World View opened, and someone else's
+// it together; a build published and sent to everyone, kept to its link, or meant
+// for everyone and reaching no relay (each publish, core/publication/BuildNote.js); World View opened, and someone else's
 // build seen there (once a visit); the Editor opened, a ready-made build
 // opened in it from a link, a first edit made there, each step of Try it now's job and the
 // card that follows it (shown, or closed), Publish pressed, and a returning builder's
@@ -107,6 +107,11 @@ export const FunnelEvent = Object.freeze({
     PUBLISH_TOGETHER: 'publish-together',
     PUBLISH_FOUND: 'publish-found',
     PUBLISH_LINK_ONLY: 'publish-link-only',
+    // A build published for everyone whose note no relay took (or that could
+    // not be made into one): it is published, but nobody else can find it
+    // yet. Once per build however often it is tried again; a later try that
+    // gets through counts as publish-found too.
+    PUBLISH_FIND_FAILED: 'publish-find-failed',
     // World View opened, and, once a visit, someone else's build standing in
     // view there (docs/reviews/CreativeDirection-2026-10-12b.md, finding 1):
     // the village's ready-made builds don't count, a build published by this

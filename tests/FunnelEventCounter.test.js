@@ -106,6 +106,16 @@ function counter({ origin = VISITOR_COUNT_SITE_ORIGIN, privacySignals = {}, enab
     console.log('✓ Try it now\'s steps and the card after them, once a page load');
 }
 
+// A build meant for everyone that no relay took: a fixed path, under the setting.
+{
+    const { instance, hits } = counter();
+    assert(instance.publishedFindFailed() === true && instance.publishedFindFailed() === true && hits.length === 2, 'counted for each build it is called for');
+    assert(hits[0] === 'https://forkbuild.goatcounter.com/count?p=%2Fe%2Fpublish-find-failed&rnd=5', `as /e/publish-find-failed, with nothing about the build (${hits[0]})`);
+    const off = counter({ enabled: false });
+    assert(off.instance.publishedFindFailed() === false && off.hits.length === 0, 'not when the visitor count is turned off');
+    console.log('✓ a build no relay took, as a fixed path');
+}
+
 // A returning builder's Keep building on Home: once a page load, under the setting.
 {
     const { instance, hits } = counter();
