@@ -244,7 +244,7 @@ when a friend arrives through one: `/e/walk-joined`. And when someone makes a
 through one: `/e/build-joined`; and the first time a build is published
 crediting friends who built it together: `/e/publish-together`. And each time
 a build is published: `/e/publish-found` when it was sent to everyone, or
-`/e/publish-link-only` when it was kept to its link.
+`/e/publish-link-only` when it was kept to its link. And once per build, when a build meant for everyone reached no relay, so nobody else can find it yet: `/e/publish-find-failed`.
 
 And the first time a build is published from this browser (publishing it
 again later sends nothing):

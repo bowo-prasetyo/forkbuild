@@ -10567,3 +10567,30 @@ Publish.
   running app served as the official site: Try it now's job done with real clicks sent `/`, `/e/editor-open`,
   `/e/starter-open`, `/e/editor-edit`, the four steps, the card and the card closed, in that order, with no page error.
 - Not done: the steps of the card in other ready-made builds (Pick a tree) aren't counted apart from the card itself.
+
+## A build meant for everyone that reaches no relay, counted (unnumbered, 2026-12-27)
+
+**A publish whose build note no relay took is counted** (the owner's yes, 2026-12-27: "Yes, please add the
+failed-send count."), so the counts can say how often a build meant for everyone reaches nobody, and from where.
+
+**The filter.**
+1. **Pillar:** remix and the shared village, through the counts that steer them: a build nobody else can find can't
+   be walked through or remixed. A player notices nothing.
+2. **First ten minutes:** no change for a player: Publish, its notice and Try again are as they were.
+3. **Building first:** yes. It is about the end of a first build: whether it reaches anyone.
+4. **Counts:** in the week of 20 December 2026, four builds were published for the first time: one from Mexico,
+   counted as `/e/publish-found`, and three from China, counted as neither found nor kept to a link, which is what a
+   note no relay took looks like. The default relays may be unreachable from mainland China, where most of the week's
+   builders were; the counts couldn't tell a failed send from no count at all.
+
+- **One new count**, `/e/publish-find-failed` (core/app/VisitorCount.js, `FunnelEvent.PUBLISH_FIND_FAILED`;
+  FunnelEventCounter#publishedFindFailed()): a build published for everyone whose build note no relay took, or that
+  couldn't be made into one (`BuildNoteSendOutcome.FAILED`), once per build however often it is tried again
+  (ui/views/editorView/useBuildNoteSend.js). A later try that gets through counts as `/e/publish-found` too. Too large
+  and unsigned keep their own notices and aren't counted as failed. Nothing about the build is sent.
+- docs/Privacy.md and its nine translations list it; docs/launch/README.md says how to read it, by country.
+- Tests: tests/BuildNoteSendCountsBrowser.test.js (new, real Vue: a send no relay took counted once, also when tried
+  again; a retry that gets through counted as found; each build on its own; sent, too large, unsigned and kept to its
+  link not counted as failed), tests/FunnelEventCounter.test.js (the fixed path, under the setting).
+- Not done: a relay reachable from mainland China, or sending build notes through ForkBuild's own servers; that waits
+  for a week of this count.

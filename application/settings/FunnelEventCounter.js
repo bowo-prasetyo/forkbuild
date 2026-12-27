@@ -199,6 +199,11 @@ export class FunnelEventCounter {
         return this.count(FunnelEvent.PUBLISH_LINK_ONLY);
     }
 
+    // A build just published for everyone that couldn't be sent to anyone.
+    publishedFindFailed() {
+        return this.count(FunnelEvent.PUBLISH_FIND_FAILED);
+    }
+
     // Counted once per build opened from a link.
     forked(sourceDocumentId) {
         if (!this._openedFromLink.delete(sourceDocumentId)) return false;

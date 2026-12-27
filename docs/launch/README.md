@@ -154,6 +154,12 @@ the week after, by day:
   `/e/share-link-short` counts the links made that were short ones (a build
   sent to everyone, `/n/…`): set against `/e/share-link`, it says how many
   links could be pasted into Discord or Telegram at all.
+- **Did a build meant for everyone reach anyone?** `/e/publish-found` (sent
+  to the relays), `/e/publish-link-only` (kept to its link) and
+  `/e/publish-find-failed` (meant for everyone, but no relay took it, so
+  nobody else can find it yet; once per build). Read `/e/publish-find-failed`
+  by country on the dashboard: many from one country point at relays that
+  can't be reached from there.
 
 Each of these has a number to reach (docs/Pillars.md, "The numbers to
 reach"). For a week, export the hits from GoatCounter (or write the totals

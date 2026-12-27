@@ -17,6 +17,7 @@ export function useBuildNoteSend() {
     const noteStatus = ref(null);
     let lastPublication = null;
     let counted = null;
+    let countedFailed = null;
 
     function findability() {
         try {
@@ -42,6 +43,11 @@ export function useBuildNoteSend() {
         if (noteStatus.value === 'sent' && counted !== publication.id) {
             counted = publication.id;
             funnel?.publishedFound?.();
+        } else if (noteStatus.value === 'failed' && countedFailed !== publication.id) {
+            // No relay took it: counted once per build, so the counts say how
+            // often a build meant for everyone reaches nobody.
+            countedFailed = publication.id;
+            funnel?.publishedFindFailed?.();
         }
     }
 

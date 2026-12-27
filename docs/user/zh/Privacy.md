@@ -1,4 +1,4 @@
-<!-- translation-of: docs/Privacy.md source-hash: 6bb2a67bcf250bdb -->
+<!-- translation-of: docs/Privacy.md source-hash: 1785c2a1dac455bc -->
 # 隐私
 
 <!-- languages -->
@@ -141,7 +141,7 @@ ForkBuild 会在一个单独的 `forkbuild-backup` IndexedDB 数据库中保存�
 或加入公共大厅（`/e/lobby-joined`）。这些都不会说明捕捉了什么、说了什么、打给谁或加入了哪里。当有人在世界视图中生成
 **和我一起在这里漫步**链接时：`/e/walk-link`；当朋友通过它到达时：`/e/walk-joined`。当有人在编辑器中生成**和我一起搭建**链接时：
 `/e/build-link`；当朋友通过它加入时：`/e/build-joined`；当一个一起搭建的作品第一次发布并为朋友署名时：`/e/publish-together`。
-每次发布作品时：发送给所有人时为 `/e/publish-found`，仅限链接访问时为 `/e/publish-link-only`。
+每次发布作品时：发送给所有人时为 `/e/publish-found`，仅限链接访问时为 `/e/publish-link-only`。面向所有人发布的作品没能送达任何中继、因而别人暂时还找不到它时，每个作品发送一次 `/e/publish-find-failed`。
 
 当一个作品第一次从这个浏览器发布时（之后再次发布不会发送任何东西）：
 
