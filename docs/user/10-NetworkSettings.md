@@ -184,7 +184,10 @@ rejected the transaction.
 Relays for everything ForkBuild publishes or discovers over Nostr:
 records (Shared Worlds, Blueprint Attributions and place-name
 claims), Snapshots and comments. One `ws://` or `wss://` URL per line; the defaults are `wss://relay.damus.io`,
-`wss://nos.lol` and `wss://relay.primal.net`. **Save** replaces the whole
+`wss://nos.lol` and `wss://relay.primal.net`, plus ForkBuild's own
+relay, `wss://forkbuild-rendezvous.prazjp.workers.dev/relay`, which keeps nothing and
+carries only ForkBuild's events to and from those three, for networks that block
+them. **Save** replaces the whole
 list, and rejects it if any line isn't a valid URL.
 
 Unlike gateways, relays aren't tried in order: announcements go to every

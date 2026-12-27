@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — إعدادات الشبكة
 
 <!-- languages -->
@@ -157,7 +157,9 @@ Bitcoin.
 
 مرحّلات لكل ما ينشره ForkBuild أو يكتشفه عبر Nostr: السجلات (العوالم المشتركة، ونسب المخططات،
 ومطالبات أسماء الأماكن)، واللقطات والتعليقات. عنوان `ws://` أو `wss://` واحد في كل سطر؛
-والقيم الافتراضية `wss://relay.damus.io` و`wss://nos.lol` و`wss://relay.primal.net`. ويستبدل
+والقيم الافتراضية `wss://relay.damus.io` و`wss://nos.lol` و`wss://relay.primal.net`، إضافةً إلى مرحّل ForkBuild الخاص
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay`، الذي لا يحتفظ بشيء ولا ينقل إلا أحداث
+ForkBuild من تلك الثلاثة وإليها، للشبكات التي تحجبها. ويستبدل
 **حفظ** القائمة كلها، ويرفضها إن لم يكن أي سطر عنوان URL صالحًا.
 
 وعلى خلاف البوابات، لا تُجرَّب المرحّلات بالترتيب: تذهب الإعلانات إلى كل المرحّلات دفعة واحدة

@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — ネットワーク設定
 
 <!-- languages -->
@@ -193,7 +193,9 @@ ForkBuild が Nostr で公開・発見するすべてのもの、つまり署名
 ワールド、ブループリントの作者情報、地名のクレーム）、スナップショット、
 コメントに使うリレーです。`ws://` または `wss://` の URL を 1 行に 1 つ
 書きます。既定は `wss://relay.damus.io`、`wss://nos.lol`、
-`wss://relay.primal.net` です。**保存** は一覧全体を置き換え、有効な
+`wss://relay.primal.net`、それに ForkBuild 自身のリレー
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay` です。このリレーは何も保存せず、ForkBuild
+のイベントだけをほかの 3 つとのあいだで受け渡します。それらをブロックするネットワークのためのものです。**保存** は一覧全体を置き換え、有効な
 URL でない行が 1 つでもあれば拒否します。
 
 ゲートウェイと違い、リレーは順番には試されません。告知はすべての

@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — 网络设置
 
 <!-- languages -->
@@ -124,7 +124,7 @@ Arweave 锚定使用列表中的第一个网关来创建和验证。
 ## Nostr 中继
 
 ForkBuild 通过 Nostr 发布或发现的一切所用的中继：记录（共享世界、蓝图署名和地名提议）、快照和评论。
-每行一个 `ws://` 或 `wss://` URL；默认值是 `wss://relay.damus.io`、`wss://nos.lol` 和 `wss://relay.primal.net`。
+每行一个 `ws://` 或 `wss://` URL；默认值是 `wss://relay.damus.io`、`wss://nos.lol` 和 `wss://relay.primal.net`，以及 ForkBuild 自己的中继 `wss://forkbuild-rendezvous.prazjp.workers.dev/relay`：它不保存任何内容，只为 ForkBuild 的事件与那三个中继往来转递，供屏蔽它们的网络使用。
 **保存**会替换整个列表，如果有任何一行不是有效的 URL 就会拒绝。
 
 与网关不同，中继不是按顺序尝试的：公告会同时发到每个中继，发现也会询问每个中继，所以每多一个中继，

@@ -301,6 +301,65 @@ signature and hash check out gets one; anything else, and a link to another
 host, is 404, and `format=xml` is 501. The `/b/` page of a build that checks
 out names its oEmbed with a `<link rel="alternate">` tag. Nothing is kept.
 
+## A relay for ForkBuild's own events (`/relay`)
+
+`wss://<worker>/relay` is a Nostr relay that keeps nothing (`relayProxy.js`):
+it passes what the app sends on to the public relays (`NOSTR_RELAYS`, else
+`relay.damus.io`, `nos.lol` and `relay.primal.net`) and answers as one relay
+would. The app lists it as its fourth default relay
+(`core/networks/NostrRelayConfiguration.js`'s `RELAY_PROXY_URL`), so a
+player whose network blocks the public relays, but not this worker, still
+sends builds to everyone and still sees everyone else's.
+
+- **ForkBuild's only.** An event goes through only if it is a kind the app
+  sends (1, 5, 7 and 30078) and carries a `t` or `d` tag starting with
+  `forkbuild`; a query only if it asks for such tags, or for events by id.
+  Everything else is refused as a relay refuses (`OK false` with
+  `blocked: …`, or `CLOSED` then `EOSE`), without reaching any relay. So
+  the worker can't be used as a general relay, or as a way around another
+  relay's rules.
+- **Answers:** `OK true` as soon as one public relay takes an event; each
+  event of a query once, then `EOSE` when every relay has said `EOSE` or
+  failed (6 seconds at most, within the app's own 8).
+- **Limits** (`RELAY_PROXY_LIMITS` in `relayProxy.js`): frames up to 96 KB,
+  16 subscriptions and bursts of 60 frames, then 4 a second, per
+  connection; a query's `limit` is lowered to 500.
+- **Origin:** like the rendezvous socket, only `ALLOWED_ORIGINS` may open it.
+- **Nothing is stored.** It never connects to itself, even if `NOSTR_RELAYS`
+  names it.
+- **Plan:** it runs in the stateless Worker, not the Durable Object. On the
+  free plan a Worker request has very little CPU time, and one connection is
+  one request, so a player who reads many builds over one connection can hit
+  that limit and be cut off. Their client then just counts this relay as
+  failed, like any other relay. If the worker's logs show such errors, the
+  Workers Paid plan lifts the limit.
+
+### Reaching it from networks that block `workers.dev`
+
+Some networks, mainland China's among them by many reports, block every
+`*.workers.dev` address. There, the relay above can't help, and neither can
+**Be Discoverable**, **Walk here with me**, **Build with me** or short links.
+A domain of your own pointed at the worker usually gets through:
+
+1. Buy a domain and add it to Cloudflare (**Websites → Add a domain**; the
+   free plan is enough).
+2. Open the worker → **Settings → Domains & Routes → Add → Custom domain**,
+   and enter a name on it, for example `rendezvous.example.com`.
+   Cloudflare makes its DNS record and certificate.
+3. In the app, change the address in **one place each**:
+   `peer/RendezvousConfig.js`'s `DEFAULT_RENDEZVOUS_URLS` and
+   `core/networks/NostrRelayConfiguration.js`'s `RELAY_PROXY_URL` (the same
+   address plus `/relay`; `tests/RelayProxyInterop.test.js` checks they
+   agree), and the server's address in `docs/Privacy.md` and its
+   translations.
+4. Keep the `workers.dev` address working too: older copies of the app
+   still use it.
+
+Cloudflare promises nothing about reaching mainland China from its normal
+network (its China Network needs an ICP licence), so check from there if
+you can: open `https://rendezvous.example.com/` and look for "ForkBuild
+rendezvous worker is running".
+
 ## Cost
 
 Cloudflare Workers' free tier currently includes Durable Objects (on
@@ -370,6 +429,11 @@ is unsigned and is refused; their entries simply expire instead.
 **Deploy this version before the app that shares `/b/` links:** an older
 worker answers such a link with its plain "is running" text instead of
 sending people on to the build.
+
+**Deploy this version before the app that lists `/relay` as a relay.** An
+older worker takes `/relay` for a rendezvous connection and silently ignores
+Nostr frames, so the app would wait out its whole timeout on that relay
+every time: about 6 seconds longer for each publish and 8 for each search.
 
 The answer mailbox, the public lobby and the Steem image relay need this
 version of the worker. Against an older one, the app falls back to handing

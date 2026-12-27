@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — 네트워크 설정
 
 <!-- languages -->
@@ -169,7 +169,9 @@ fetch"로 실패하면, 사용하는 고정 서비스의 게이트웨이를 맨 
 ForkBuild가 Nostr로 게시하거나 발견하는 모든 것 — 서명된 기록(공유 월드, 설계도
 저작자 표시, 장소 이름 클레임), 스냅샷, 댓글 — 에 쓰는 릴레이입니다. 한 줄에
 `ws://` 또는 `wss://` URL 하나씩이며, 기본값은 `wss://relay.damus.io`,
-`wss://nos.lol`, `wss://relay.primal.net`입니다. **저장**은 목록 전체를 교체하며,
+`wss://nos.lol`, `wss://relay.primal.net`, 그리고 ForkBuild 자체 릴레이
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay`입니다. 이 릴레이는 아무것도 저장하지 않고 ForkBuild의
+이벤트만 나머지 세 릴레이와 주고받습니다. 그 릴레이들을 막는 네트워크를 위한 것입니다. **저장**은 목록 전체를 교체하며,
 올바른 URL이 아닌 줄이 있으면 거부합니다.
 
 게이트웨이와 달리 릴레이는 순서대로 시도하지 않습니다: 공지는 모든 릴레이에 동시에

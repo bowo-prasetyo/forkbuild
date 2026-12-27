@@ -9,7 +9,7 @@ import {
     BUILD_NOTE_CANDIDATE_LIMIT, BUILD_NOTE_KIND, MAX_BUILD_NOTE_PAYLOAD_LENGTH, buildNoteFilterForPublication, buildNoteTemplate,
     buildNotesForPublication
 } from '../core/publication/BuildNote.js';
-import { DEFAULT_NOSTR_RELAY_URLS } from '../core/networks/NostrRelayConfiguration.js';
+import { DEFAULT_NOSTR_RELAY_URLS, RELAY_PROXY_URL } from '../core/networks/NostrRelayConfiguration.js';
 import {
     FORKBUILD_LINK_PREVIEW_URL, isNoteLinkPublicationId, noteLinkUrl, noteLinkViewPath, publicationIdFromNoteLinkUrl
 } from '../core/app/ForkBuildAppLinks.js';
@@ -122,7 +122,8 @@ const castlePayload = await payloadOf(castle);
     assert(JSON.stringify(noteFilter(castleId)) === JSON.stringify(buildNoteFilterForPublication(castleId)), 'the same relay filter');
     assert(noteFilter(castleId).kinds[0] === BUILD_NOTE_KIND, 'the same kind');
     assert(MAX_NOTE_PAYLOAD_LENGTH === MAX_BUILD_NOTE_PAYLOAD_LENGTH && NOTE_CANDIDATE_LIMIT === BUILD_NOTE_CANDIDATE_LIMIT, 'the same limits');
-    assert(JSON.stringify(DEFAULT_NOTE_RELAYS) === JSON.stringify(DEFAULT_NOSTR_RELAY_URLS), 'the app\'s default relays');
+    assert(JSON.stringify(DEFAULT_NOTE_RELAYS) === JSON.stringify(DEFAULT_NOSTR_RELAY_URLS.filter((url) => url !== RELAY_PROXY_URL)),
+        'the app\'s default public relays (its own relay is the worker itself)');
     assert(buildNoteFilterForPublication('') === null, 'no filter for no id');
 
     const events = [
