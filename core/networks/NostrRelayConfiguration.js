@@ -1,12 +1,21 @@
+// ForkBuild's own relay: the rendezvous server's /relay (peer/RendezvousConfig.js's
+// first DEFAULT_RENDEZVOUS_URLS, plus /relay; tests/RelayProxyInterop.test.js keeps
+// the two together). It keeps nothing: it carries ForkBuild's own events to and
+// from the three public relays below (server/rendezvous-worker/relayProxy.js), for
+// players whose network blocks those relays but not the rendezvous server.
+export const RELAY_PROXY_URL = 'wss://forkbuild-rendezvous.prazjp.workers.dev/relay';
+
 // The deployment default relays. Publishing fans out to all of them and
 // discovery queries all of them, so an event published by one replica is
-// still found by another when any one relay is down. Each is a long-running
-// free relay that accepts writes without payment, NIP-42 auth or proof of
-// work. Kept to three: every extra relay is another socket per publish.
+// still found by another when any one relay is down. Each public one is a
+// long-running free relay that accepts writes without payment, NIP-42 auth or
+// proof of work; the fourth is ForkBuild's own, above, which reaches the same
+// three. Kept to four: every extra relay is another socket per publish.
 const DEFAULT_NOSTR_RELAY_URLS = Object.freeze([
     'wss://relay.damus.io',
     'wss://nos.lol',
-    'wss://relay.primal.net'
+    'wss://relay.primal.net',
+    RELAY_PROXY_URL
 ]);
 const DEFAULT_NOSTR_RELAY_URL = DEFAULT_NOSTR_RELAY_URLS[0];
 

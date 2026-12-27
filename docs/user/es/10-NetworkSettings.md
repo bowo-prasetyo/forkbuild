@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — Configuración de red
 
 <!-- languages -->
@@ -204,7 +204,10 @@ Relays para todo lo que ForkBuild publica o descubre a través de Nostr:
 registros (Mundos compartidos, Atribuciones de plano y declaraciones de
 nombres de lugares), Snapshots y comentarios. Una URL `ws://` o `wss://`
 por línea; los predeterminados son `wss://relay.damus.io`, `wss://nos.lol`
-y `wss://relay.primal.net`. **Guardar** reemplaza toda la lista, y la
+y `wss://relay.primal.net`, además del relay propio de ForkBuild,
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay`, que no guarda nada y solo
+lleva los eventos de ForkBuild a esos tres y desde ellos, para las redes que los
+bloquean. **Guardar** reemplaza toda la lista, y la
 rechaza si alguna línea no es una URL válida.
 
 A diferencia de los gateways, los relays no se prueban en orden: los

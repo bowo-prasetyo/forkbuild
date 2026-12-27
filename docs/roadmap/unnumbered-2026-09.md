@@ -10594,3 +10594,45 @@ failed-send count."), so the counts can say how often a build meant for everyone
   link not counted as failed), tests/FunnelEventCounter.test.js (the fixed path, under the setting).
 - Not done: a relay reachable from mainland China, or sending build notes through ForkBuild's own servers; that waits
   for a week of this count.
+
+## ForkBuild's own relay, for networks that block the public ones (unnumbered, 2026-12-27)
+
+**The rendezvous server carries ForkBuild's own Nostr events to and from the public relays, and the app lists it
+as a fourth relay** (the owner's yes, 2026-12-27: "Build relay route", after choosing between a relay reachable from
+China and routing build notes through ForkBuild's own server), so a player whose network blocks the public relays
+can still send a build to everyone and see everyone else's.
+
+**The filter.**
+1. **Pillar:** remix and the shared village: a build sent to everyone is found in Explore, the challenge and the
+   World by players anywhere, and they find others'. A player behind such a network notices that their build reaches
+   everyone ("Anyone can find it now") instead of "it couldn't reach everyone yet".
+2. **First ten minutes:** no change where the public relays work. Where they don't, a first publish can end on the
+   notice it was meant to end on.
+3. **Building first:** yes. It is about the end of a first build: whether it reaches anyone.
+4. **Counts:** in the week of 20 December 2026, three of the four first publishes came from China, which made 45% of
+   the week's visits, and none of the three was counted as sent to everyone or kept to its link, which is what a note
+   no relay took looks like. The default relays are reported unreachable from mainland China. `/e/publish-find-failed`
+   (the entry above) says next how often, and from where.
+
+- **`/relay` on the rendezvous worker** (server/rendezvous-worker/relayProxy.js): a Nostr relay that keeps nothing and
+  passes on only what the app sends: events of kinds 1, 5, 7 and 30078 carrying a `t` or `d` tag starting with
+  `forkbuild`, and queries for such tags or for events by id. Anything else is refused as a relay refuses, without
+  reaching a relay. `OK true` once one public relay takes an event (5 seconds at most, within the app's 6); each event
+  of a query once, then `EOSE` when every relay is done (6 seconds at most, within the app's 8). Frames, rate and
+  subscriptions are bounded per connection; only `ALLOWED_ORIGINS` may open it, and it never connects to itself.
+- **The app's fourth default relay**, `RELAY_PROXY_URL` (core/networks/NostrRelayConfiguration.js), the rendezvous
+  server's address plus `/relay`. A player who saved their own relay list keeps it.
+- docs/user/10-NetworkSettings.md and docs/Privacy.md, with their nine translations, name it. The worker's README says
+  what it carries and how to put the worker on a domain of its own, since `workers.dev` itself is reported blocked in
+  mainland China.
+- **Deploy order:** the worker first. An older worker ignores Nostr frames, and the app would wait out its timeout
+  on the fourth relay for each publish and search.
+- Tests: server/rendezvous-worker/relayProxy.test.js (new, in `test:worker`: what counts as ForkBuild's, OK on the
+  first relay that takes an event, refusals that never reach a relay, each event once and EOSE when every relay is
+  done or on time, limits, the relays closed with the client, the origin check, never itself),
+  tests/RelayProxyInterop.test.js (new: the app's own carrier-key publisher and query client send a build note through
+  it to two relays that check signatures, read it back once, and are refused anything else; the app's relay is the
+  rendezvous server's `/relay`, and the worker answers within the app's timeouts), tests/ShortLinks.test.js (short
+  links ask the public relays, not the worker itself).
+- Not done: a domain of ForkBuild's own (the owner's to buy); until then the relay is at `workers.dev` and helps only
+  where `workers.dev` is reachable but the public relays aren't. Not checked from mainland China.

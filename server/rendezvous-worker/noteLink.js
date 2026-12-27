@@ -22,7 +22,8 @@ export const BUILD_NOTE_D_PREFIX = 'forkbuild-build:';
 export const MAX_NOTE_PAYLOAD_LENGTH = 48000;
 export const NOTE_CANDIDATE_LIMIT = 10;
 // The relays asked when the deployment names none (NOSTR_RELAYS): the app's
-// own defaults (core/networks/NostrRelayConfiguration.js).
+// own public defaults (core/networks/NostrRelayConfiguration.js), without the
+// app's fourth, which is this worker's own /relay (relayProxy.js).
 export const DEFAULT_NOTE_RELAYS = Object.freeze(['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net']);
 // How long one relay may take to answer; a short link's preview waits for
 // the slowest relay at most this long.

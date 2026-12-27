@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — Paramètres réseau
 
 <!-- languages -->
@@ -211,7 +211,10 @@ Les relais de tout ce que ForkBuild publie ou découvre via Nostr :
 enregistrements (Mondes partagés, Attributions de plans et propositions de
 noms de lieux), Snapshots et commentaires. Une URL `ws://` ou `wss://` par
 ligne ; les valeurs par défaut sont `wss://relay.damus.io`, `wss://nos.lol`
-et `wss://relay.primal.net`. **Enregistrer** remplace toute la liste, et
+et `wss://relay.primal.net`, plus le relais propre à ForkBuild,
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay`, qui ne garde rien et ne
+transmet que les événements de ForkBuild vers ces trois-là et depuis eux, pour les
+réseaux qui les bloquent. **Enregistrer** remplace toute la liste, et
 la refuse si une ligne n’est pas une URL valide.
 
 Contrairement aux passerelles, les relais ne sont pas essayés dans

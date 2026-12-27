@@ -1,4 +1,4 @@
-<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: 22cbbdb4844c4278 -->
+<!-- translation-of: docs/user/10-NetworkSettings.md source-hash: e1c61b55a7050788 -->
 # 10 — Pengaturan Jaringan
 
 <!-- languages -->
@@ -200,7 +200,10 @@ Relay untuk semua yang diterbitkan atau ditemukan ForkBuild melalui Nostr:
 catatan bertanda tangan (Dunia Bersama, Atribusi Cetak Biru, dan klaim nama tempat),
 Snapshot, dan komentar. Satu URL `ws://` atau `wss://` per baris;
 bawaannya adalah `wss://relay.damus.io`, `wss://nos.lol`, dan
-`wss://relay.primal.net`. **Simpan** mengganti seluruh daftar, dan
+`wss://relay.primal.net`, ditambah relay milik ForkBuild sendiri,
+`wss://forkbuild-rendezvous.prazjp.workers.dev/relay`, yang tidak menyimpan apa pun dan
+hanya meneruskan event ForkBuild ke dan dari ketiga relay itu, untuk jaringan yang
+memblokirnya. **Simpan** mengganti seluruh daftar, dan
 menolaknya jika ada baris yang bukan URL yang valid.
 
 Tidak seperti gateway, relay tidak dicoba secara berurutan: pengumuman

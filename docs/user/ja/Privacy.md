@@ -1,4 +1,4 @@
-<!-- translation-of: docs/Privacy.md source-hash: 1785c2a1dac455bc -->
+<!-- translation-of: docs/Privacy.md source-hash: 522da850ce7e15ac -->
 # プライバシー
 
 <!-- languages -->
@@ -315,7 +315,7 @@ ForkBuild が想定するファイルと完全に一致しなければ拒否さ�
 | アプリが開いていてタブが表示されているとき（バックグラウンドでの告知の同期） | Nostr リレー（`relay.damus.io`）、Arweave ゲートウェイ（`arweave.net`）、Steem ノード（`api.steemit.com`）、Blurt ノード（`rpc.blurt.blog`） | ForkBuild の発見用タグの問い合わせ: 共有のスナップショットとコメントのタグ、あなたが訪れた地名の地域と地図のセル |
 | 「さがす」または作者ページを開いたとき | Nostr リレー（`relay.damus.io`）、Arweave ゲートウェイ（`arweave.net`）、Steem ノード（`api.steemit.com`）、Blurt ノード（`rpc.blurt.blog`） | 共有の公開物タグ（`forkbuild-publication`）の問い合わせ。続いて、新しく告知された公開物それぞれの署名付きの記録の要求（1 回の訪問または **もう一度確認** ごとに最大 20 件） |
 | ある週の建築チャレンジ（**チャレンジ**）を開いたとき | Nostr リレー（`relay.damus.io`）、Arweave ゲートウェイ（`arweave.net`）、Steem ノード（`api.steemit.com`）、Blurt ノード（`rpc.blurt.blog`） | その週のタグ（`forkbuild-tag:<tag>`）の問い合わせ。続いて、新しくお知らせされた応募作品ごとの署名済みレコードの要求（1 回の表示または **もう一度確認** につき最大 20 件） |
-| **だれが見つけられますか？** で **みんな** を選んだうえで作品を公開する | **ネットワーク設定** のすべての Nostr リレー（`relay.damus.io`、`nos.lol`、`relay.primal.net`） | 作品ノート：署名済みの作品そのもの、そのタグ、公開した人の署名済みの配置。この端末のキャリア鍵で署名されます |
+| **だれが見つけられますか？** で **みんな** を選んだうえで作品を公開する | **ネットワーク設定** のすべての Nostr リレー（`relay.damus.io`、`nos.lol`、`relay.primal.net`、`forkbuild-rendezvous.prazjp.workers.dev/relay`） | 作品ノート：署名済みの作品そのもの、そのタグ、公開した人の署名済みの配置。この端末のキャリア鍵で署名されます |
 | 「さがす」、だれかのページ、ある週のチャレンジやその広場を開く | **ネットワーク設定** のすべての Nostr リレー | 作品ノートの問い合わせ（`forkbuild-build`、またはその週の `forkbuild-tag:<tag>`）。新しいノートはこの端末で確かめてから開き、1 回の訪問で最大 40 件です |
 | Nostr で公開物を配信または発見するとき | Nostr リレー（`relay.damus.io`） | あなたが公開する署名済みの告知。あなたの問い合わせ |
 | Arweave にコンテンツを保存または取得するとき | Arweave ゲートウェイ（`arweave.net`） | あなたが公開するコンテンツ。取得するもの |
@@ -328,6 +328,7 @@ ForkBuild が想定するファイルと完全に一致しなければ拒否さ�
 | 作品を中に持つリンク（`/b/…`）を誰かが開いたとき、またはサイトがそのプレビューを表示したとき | ランデブーサーバー（`forkbuild-rendezvous.prazjp.workers.dev`） | 作品と署名済みクレームを含むリンク。サーバーは何も保存しません |
 | だれかが、みんなに送った作品への短いリンク（`/n/…`）を開いたとき、またはサイトがそのプレビューを表示したとき | ランデブーサーバー（`forkbuild-rendezvous.prazjp.workers.dev`）。サーバーは Nostr リレー（`relay.damus.io`、`nos.lol`、`relay.primal.net`）に作品のノートを問い合わせます | 作品の公開記録を指すリンク。サーバーは何も保存せず、見つかった作品のページと画像は Cloudflare のキャッシュに 1 日残ります |
 | 短いリンク（`#/n/…`）を開いたとき | **ネットワーク設定** のすべての Nostr リレー | その作品だけのノートの問い合わせ（`forkbuild-build:<id>`）。確認を通った最新のものがこのデバイスで開かれます |
+| 既定のリレーで Nostr を使って何かを公開したり見つけたりしたとき | ランデブーサーバー上の ForkBuild 自身のリレー（`forkbuild-rendezvous.prazjp.workers.dev/relay`）。`relay.damus.io`、`nos.lol`、`relay.primal.net` へ受け渡します | それらのリレーが受け取るのと同じイベントと問い合わせだけ。ForkBuild のもの以外はすべて拒否し、何も保存しません |
 | 作品が埋め込まれたページ（`embed.html#…`）を誰かが開いたとき | ForkBuild を配信しているサイト（`bowo-prasetyo.github.io`） | 埋め込みのファイルのリクエスト。リファラーなし。作品はブラウザーが送らないアドレスの部分にあるため、送られません |
 | サイトやエディターが `/b/…`（`/n/…`） リンクの埋め込み方法を問い合わせたとき（oEmbed） | ランデブーサーバーの `/oembed`（`forkbuild-rendezvous.prazjp.workers.dev`） | 作品と署名済みクレームを含むリンク。サーバーは何も保存しません |
 | 公開物への共有リンク（`#/view/…`）を開いたとき | リンクが示す Steem または Blurt のノード、Arweave ゲートウェイ、または IPFS ゲートウェイ。次に、その作品を見つけるための告知の基盤 | どの投稿、トランザクション、CID を開いたか |

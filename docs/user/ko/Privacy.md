@@ -1,4 +1,4 @@
-<!-- translation-of: docs/Privacy.md source-hash: 1785c2a1dac455bc -->
+<!-- translation-of: docs/Privacy.md source-hash: 522da850ce7e15ac -->
 # 개인정보 보호
 
 <!-- languages -->
@@ -278,7 +278,7 @@ jsDelivr에서 한 번만 내려받습니다. 둘 다 ForkBuild가 기대하는 
 | 앱이 열려 있고 탭이 보일 때(백그라운드 공지 동기화) | Nostr 릴레이(`relay.damus.io`), Arweave 게이트웨이(`arweave.net`), Steem 노드(`api.steemit.com`), Blurt 노드(`rpc.blurt.blog`) | ForkBuild 발견 태그에 대한 조회: 공유 스냅샷과 댓글 태그, 내가 방문한 장소 이름 지역과 지도 칸 |
 | 둘러보기나 작성자 페이지를 열 때 | Nostr 릴레이(`relay.damus.io`), Arweave 게이트웨이(`arweave.net`), Steem 노드(`api.steemit.com`), Blurt 노드(`rpc.blurt.blog`) | 공유 게시물 태그(`forkbuild-publication`)에 대한 조회, 그다음 새로 공지된 게시물마다 서명된 기록 요청(방문 또는 **다시 확인** 한 번에 최대 20개) |
 | 어떤 주의 건축 챌린지(**챌린지**)를 열 때 | Nostr 릴레이(`relay.damus.io`), Arweave 게이트웨이(`arweave.net`), Steem 노드(`api.steemit.com`), Blurt 노드(`rpc.blurt.blog`) | 그 주의 태그(`forkbuild-tag:<tag>`) 조회, 그다음 새로 알려진 참가작마다 서명된 레코드 요청(방문 또는 **다시 확인** 한 번에 최대 20개) |
-| **누가 찾을 수 있나요?**에서 **모두**를 고른 뒤 작품을 게시할 때 | **네트워크 설정**의 모든 Nostr 릴레이(`relay.damus.io`, `nos.lol`, `relay.primal.net`) | 작품 노트: 서명된 작품 자체, 그 태그, 게시한 사람의 서명된 배치. 이 기기의 운반 키로 서명합니다 |
+| **누가 찾을 수 있나요?**에서 **모두**를 고른 뒤 작품을 게시할 때 | **네트워크 설정**의 모든 Nostr 릴레이(`relay.damus.io`, `nos.lol`, `relay.primal.net`, `forkbuild-rendezvous.prazjp.workers.dev/relay`) | 작품 노트: 서명된 작품 자체, 그 태그, 게시한 사람의 서명된 배치. 이 기기의 운반 키로 서명합니다 |
 | 둘러보기, 누군가의 페이지, 어떤 주의 챌린지나 그 광장을 열 때 | **네트워크 설정**의 모든 Nostr 릴레이 | 작품 노트 조회(`forkbuild-build` 또는 그 주의 `forkbuild-tag:<tag>`). 새 노트는 이 기기에서 확인한 뒤 열며, 한 번 방문에 최대 40개입니다 |
 | Nostr로 게시물을 배포하거나 발견할 때 | Nostr 릴레이(`relay.damus.io`) | 내가 게시하는 서명된 공지, 내 조회 |
 | Arweave에 콘텐츠를 저장하거나 가져올 때 | Arweave 게이트웨이(`arweave.net`) | 내가 게시하는 콘텐츠, 내가 가져오는 것 |
@@ -291,6 +291,7 @@ jsDelivr에서 한 번만 내려받습니다. 둘 다 ForkBuild가 기대하는 
 | 누군가 작품을 담은 링크(`/b/…`)를 열거나, 사이트가 그 미리 보기를 만들 때 | 랑데부 서버(`forkbuild-rendezvous.prazjp.workers.dev`) | 작품과 서명 클레임을 담은 링크. 서버는 아무것도 저장하지 않음 |
 | 누군가 모두에게 보낸 작품의 짧은 링크(`/n/…`)를 열거나, 사이트가 그 미리 보기를 만들 때 | 랑데부 서버(`forkbuild-rendezvous.prazjp.workers.dev`). 서버가 Nostr 릴레이(`relay.damus.io`, `nos.lol`, `relay.primal.net`)에 작품의 노트를 묻습니다 | 작품의 게시 기록을 가리키는 링크. 서버는 아무것도 저장하지 않으며, 찾은 작품의 페이지와 그림은 Cloudflare 캐시에 하루 동안 남습니다 |
 | 짧은 링크(`#/n/…`)를 열 때 | **네트워크 설정**의 모든 Nostr 릴레이 | 그 작품 하나의 노트에 대한 질의(`forkbuild-build:<id>`). 확인을 통과한 가장 최근 것을 이 기기에서 엽니다 |
+| 기본 릴레이로 Nostr에서 무언가를 게시하거나 찾을 때 | 랑데부 서버의 ForkBuild 자체 릴레이(`forkbuild-rendezvous.prazjp.workers.dev/relay`). `relay.damus.io`, `nos.lol`, `relay.primal.net`에 전달합니다 | 그 릴레이들이 받는 것과 같은 이벤트와 질의뿐. ForkBuild의 것이 아니면 모두 거부하고, 아무것도 저장하지 않습니다 |
 | 누군가 작품이 임베드된 페이지(`embed.html#…`)를 열 때 | ForkBuild를 제공하는 사이트(`bowo-prasetyo.github.io`) | 임베드 파일 요청, 리퍼러 없음. 작품은 브라우저가 보내지 않는 주소 부분에 있으므로 보내지 않음 |
 | 사이트나 편집기가 `/b/…` (`/n/…`) 링크를 임베드하는 방법을 물을 때(oEmbed) | 랑데부 서버의 `/oembed`(`forkbuild-rendezvous.prazjp.workers.dev`) | 작품과 서명된 주장을 담은 링크. 서버는 아무것도 보관하지 않음 |
 | 게시물의 공유 링크(`#/view/…`)를 열 때 | 링크가 가리키는 Steem이나 Blurt 노드, Arweave 게이트웨이, IPFS 게이트웨이, 그다음 작품을 찾기 위한 공지 기반 | 내가 여는 게시물, 트랜잭션, CID |

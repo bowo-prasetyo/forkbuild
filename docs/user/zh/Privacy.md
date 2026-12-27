@@ -1,4 +1,4 @@
-<!-- translation-of: docs/Privacy.md source-hash: 1785c2a1dac455bc -->
+<!-- translation-of: docs/Privacy.md source-hash: 522da850ce7e15ac -->
 # 隐私
 
 <!-- languages -->
@@ -212,7 +212,7 @@ ForkBuild 会在一个单独的 `forkbuild-backup` IndexedDB 数据库中保存�
 | 应用打开且它的标签页可见（后台公告同步） | Nostr 中继（`relay.damus.io`）、一个 Arweave 网关（`arweave.net`）、Steem 节点（`api.steemit.com`）、Blurt 节点（`rpc.blurt.blog`） | 对 ForkBuild 发现标签的查询：共享的快照和评论标签，以及你访问过的地名区域和地图格子 |
 | 你打开“探索”或作者页面 | Nostr 中继（`relay.damus.io`）、一个 Arweave 网关（`arweave.net`）、Steem 节点（`api.steemit.com`）、Blurt 节点（`rpc.blurt.blog`） | 对共享发布标签（`forkbuild-publication`）的查询；然后对每个新公告的发布内容的签名记录的请求，每次访问或每次**再次检查**最多 20 个 |
 | 你打开某一周的搭建挑战（**挑战**） | Nostr 中继（`relay.damus.io`）、一个 Arweave 网关（`arweave.net`）、Steem 节点（`api.steemit.com`）、Blurt 节点（`rpc.blurt.blog`） | 对那一周标签（`forkbuild-tag:<标签>`）的查询；然后对每个新公告的参赛作品的签名记录的请求，每次访问或每次**再次检查**最多 20 个 |
-| 你在**谁能找到它？**下选择**所有人**后发布作品 | **网络设置**下的每个 Nostr 中继（`relay.damus.io`、`nos.lol`、`relay.primal.net`） | 一条作品笔记：已签名的作品本身、它的标签以及发布者签名的放置，用此设备的载体密钥签名 |
+| 你在**谁能找到它？**下选择**所有人**后发布作品 | **网络设置**下的每个 Nostr 中继（`relay.damus.io`、`nos.lol`、`relay.primal.net`、`forkbuild-rendezvous.prazjp.workers.dev/relay`） | 一条作品笔记：已签名的作品本身、它的标签以及发布者签名的放置，用此设备的载体密钥签名 |
 | 你打开“探索”、作者页面、某一周的挑战或其广场 | **网络设置**下的每个 Nostr 中继 | 对作品笔记的查询（`forkbuild-build`，或那一周的 `forkbuild-tag:<标签>`）；每条新笔记都会在此设备上被检查和打开，每次访问最多 40 条 |
 | 你通过 Nostr 分发或发现发布内容 | Nostr 中继（`relay.damus.io`） | 你发布的签名公告；你的查询 |
 | 你在 Arweave 上存储或获取内容 | 一个 Arweave 网关（`arweave.net`） | 你发布的内容；你获取的东西 |
@@ -225,6 +225,7 @@ ForkBuild 会在一个单独的 `forkbuild-backup` IndexedDB 数据库中保存�
 | 有人打开或某个网站预览一个携带作品的作品链接（`/b/…`） | 会合服务器（`forkbuild-rendezvous.prazjp.workers.dev`） | 这个链接，其中包含作品及其签名声明；它不保存任何东西 |
 | 有人打开或某个网站预览一个已发送给所有人的作品的短链接（`/n/…`） | 会合服务器（`forkbuild-rendezvous.prazjp.workers.dev`），它会向 Nostr 中继（`relay.damus.io`、`nos.lol`、`relay.primal.net`）请求作品的笔记 | 这个链接，它指向作品的发布内容；服务器不保存任何东西，Cloudflare 会把找到的作品页面和图片在缓存中保留一天 |
 | 你打开一个短链接（`#/n/…`） | **网络设置**下的每个 Nostr 中继 | 对那一个作品笔记的查询（`forkbuild-build:<id>`）；通过检查的最新一条会在此设备上打开 |
+| 你用默认中继通过 Nostr 发布或发现任何内容 | 会合服务器上 ForkBuild 自己的中继（`forkbuild-rendezvous.prazjp.workers.dev/relay`），它会转交给 `relay.damus.io`、`nos.lol` 和 `relay.primal.net` | 与那些中继收到的相同的事件和查询，别无其他：它拒绝一切不属于 ForkBuild 的内容，也不保存任何东西 |
 | 有人打开一个嵌入了作品的页面（`embed.html#…`） | 提供 ForkBuild 的网站（`bowo-prasetyo.github.io`） | 对嵌入文件的请求，没有来源页；从不包含作品，作品在浏览器不会发送的那部分地址中 |
 | 某个网站或编辑器询问如何嵌入 `/b/…` 或 `/n/…` 链接（oEmbed） | 会合服务器的 `/oembed`（`forkbuild-rendezvous.prazjp.workers.dev`） | 这个链接，其中包含作品及其签名声明；它不保存任何东西 |
 | 你打开一个发布内容的分享链接（`#/view/…`） | 链接所指的 Steem 或 Blurt 节点、Arweave 网关或 IPFS 网关，然后是用于查找其作品的公告载体 | 你打开的是哪篇帖子、哪笔交易或哪个 CID |

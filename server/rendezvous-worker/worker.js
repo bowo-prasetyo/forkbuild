@@ -1,4 +1,5 @@
 import { handleBuildPreview, handleOEmbed, isBuildPreviewPath, isOEmbedPath } from './buildPreview.js';
+import { RELAY_PROXY_PATH, handleRelayProxy } from './relayProxy.js';
 
 // The ForkBuild rendezvous server: a Cloudflare Worker plus one Durable
 // Object that keeps, for each identity, where it can currently be reached.
@@ -1131,6 +1132,16 @@ export default {
         }
         if (isOEmbedPath(pathname)) {
             return handleOEmbed(request, env, { verifySignature });
+        }
+        // A relay for ForkBuild's own Nostr events (relayProxy.js), for
+        // players who can't reach the public relays themselves. Stateless,
+        // and only for the app's own origin when ALLOWED_ORIGINS is set.
+        if (pathname === RELAY_PROXY_PATH) {
+            const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
+            if (allowedOrigins && !allowedOrigins.includes(request.headers.get('Origin') || '')) {
+                return new Response('Origin not allowed', { status: 403 });
+            }
+            return handleRelayProxy(request, env);
         }
         const isTurnRequest = pathname === '/turn-credentials';
         if (!isTurnRequest && request.headers.get('Upgrade') !== 'websocket') {
