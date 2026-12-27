@@ -238,6 +238,32 @@ function session({ urls = ['wss://one.example', 'wss://two.example'], unreachabl
     console.log('✓ frame size, rate and subscriptions are bounded, and the relays close with the client');
 }
 
+// Cloudflare's runtime refuses setTimeout and clearTimeout called on any other
+// object ("Illegal invocation"), which once ended every connection with 1006
+// at its first query. Node allows it, so the check is made here.
+{
+    const original = { setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout };
+    const strict = (fn) => function (...args) {
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation: function called with incorrect `this` reference');
+        return fn(...args);
+    };
+    globalThis.setTimeout = strict(original.setTimeout);
+    globalThis.clearTimeout = strict(original.clearTimeout);
+    try {
+        const out = [];
+        const proxy = new RelayProxySession({ upstreamUrls: ['wss://one.example'], openUpstream: async () => null, send: (text) => out.push(JSON.parse(text)), close() {} });
+        proxy.receive(JSON.stringify(['REQ', 'q', { '#t': ['forkbuild'] }]));
+        proxy.receive(JSON.stringify(['EVENT', event()]));
+        await flush();
+        assert(out.some((f) => f[0] === 'EOSE') && out.some((f) => f[0] === 'OK'), `answered with the runtime's own timers (${JSON.stringify(out)})`);
+        proxy.closeAll();
+    } finally {
+        globalThis.setTimeout = original.setTimeout;
+        globalThis.clearTimeout = original.clearTimeout;
+    }
+    console.log('✓ the timers work under Cloudflare\'s rules for setTimeout');
+}
+
 // The upstream relays, and the route itself.
 {
     assert(upstreamRelaysOf({}).join() === 'wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net', 'the app\'s public relays by default');
@@ -252,7 +278,7 @@ function session({ urls = ['wss://one.example', 'wss://two.example'], unreachabl
 
     // Status 101 can't be built in Node; the handler's Response is checked by its fields.
     const listeners = {};
-    const server = { accepted: false, sent: [], accept() { this.accepted = true; }, send(text) { this.sent.push(JSON.parse(text)); }, close() {}, addEventListener(type, fn) { listeners[type] = fn; } };
+    const server = { accepted: false, sent: [], closedWith: null, accept() { this.accepted = true; }, send(text) { this.sent.push(JSON.parse(text)); }, close(code) { this.closedWith = code; }, addEventListener(type, fn) { listeners[type] = fn; } };
     const client = { side: 'client' };
     const OriginalResponse = globalThis.Response;
     globalThis.Response = class extends OriginalResponse {
@@ -272,6 +298,8 @@ function session({ urls = ['wss://one.example', 'wss://two.example'], unreachabl
         listeners.message({ data: JSON.stringify(['REQ', 'q', { '#t': ['forkbuild'] }]) });
         await flush();
         assert(opened.length === 3 && server.sent.at(-1)[0] === 'EOSE', `the relays asked, and unreachable ones end the query (${JSON.stringify(server.sent)})`);
+        listeners.close({ code: 1005 });
+        assert(server.closedWith === 1000, 'a client\'s close is answered with one');
     } finally {
         globalThis.Response = OriginalResponse;
     }
