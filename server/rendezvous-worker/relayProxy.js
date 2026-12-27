@@ -149,7 +149,13 @@ export function upstreamRelaysOf(env, ownHost = '') {
 // frame that needs them and closed with the client's. Timers and the clock
 // are injected for tests.
 export class RelayProxySession {
-    constructor({ upstreamUrls, openUpstream, send, close, now = () => Date.now(), setTimer = setTimeout, clearTimer = clearTimeout }) {
+    // The timer defaults are wrapped: Cloudflare's runtime refuses setTimeout
+    // and clearTimeout called on any other object (`this._setTimer(...)`), with
+    // "Illegal invocation".
+    constructor({
+        upstreamUrls, openUpstream, send, close, now = () => Date.now(),
+        setTimer = (fn, ms) => setTimeout(fn, ms), clearTimer = (id) => clearTimeout(id)
+    }) {
         this._upstreamUrls = [...upstreamUrls];
         this._openUpstream = openUpstream;
         this._send = send;
@@ -459,8 +465,30 @@ export function handleRelayProxy(request, env, {
             }
         }
     });
-    server.addEventListener('message', (message) => session.receive(message.data));
-    server.addEventListener('close', () => session.closeAll());
+    // An error here would otherwise end the whole connection with 1006 and
+    // nothing said; the client is told instead, and the worker's log says why.
+    server.addEventListener('message', (message) => {
+        try {
+            session.receive(message.data);
+        } catch (error) {
+            console.error('relay:', String((error && error.stack) || error));
+            try {
+                server.send(JSON.stringify(['NOTICE', 'error: the relay failed on that message']));
+            } catch {
+                // The client is gone.
+            }
+        }
+    });
+    // A client's close is answered with one, so its socket ends at once
+    // rather than at its own timeout.
+    server.addEventListener('close', (event) => {
+        session.closeAll();
+        try {
+            server.close(event?.code === 1005 || !event?.code ? 1000 : event.code, 'bye');
+        } catch {
+            // Already closed.
+        }
+    });
     server.addEventListener('error', () => session.closeAll());
     return new Response(null, { status: 101, webSocket: client });
 }
